@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.canonlibrary.app.TestEnv
+import com.canonlibrary.app.data.LibraryTest.Companion.BSB
 import com.canonlibrary.app.data.LibraryTest.Companion.EVANGELION
 import com.canonlibrary.app.data.LibraryTest.Companion.LETTERS
 import com.canonlibrary.app.data.LibraryTest.Companion.PSALTER
@@ -73,7 +74,7 @@ class UpgradeTest {
         assertNull(c.startupError.value)
 
         val uids = c.library.collections().map { it.uid }.toSet()
-        assertEquals(setOf(EVANGELION, LETTERS, PSALTER, "my-own-text"), uids)
+        assertEquals(setOf(EVANGELION, LETTERS, PSALTER, BSB, "my-own-text"), uids)
         assertTrue(c.annotations.orphanGroups().first().isEmpty())
 
         val evAnn = c.annotations.chapterAnnotations(EVANGELION, "Evangelion", 1).first()

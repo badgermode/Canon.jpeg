@@ -57,6 +57,51 @@ object JsonImporter {
         return CollectionValidator.validate(ParsedCollection(meta, books, issues))
     }
 
+    /**
+     * Reads only the `"collection": { … }` object found near the start of [head] (the
+     * first few kilobytes of a file), or returns null if it is not there in full.
+     */
+    fun collectionHeader(head: String): ParsedMeta? {
+        val key = head.indexOf("\"collection\"")
+        if (key < 0) return null
+        val start = head.indexOf('{', key)
+        if (start < 0) return null
+        var depth = 0
+        var inString = false
+        var escaped = false
+        var end = -1
+        for (i in start until head.length) {
+            val ch = head[i]
+            if (inString) {
+                when {
+                    escaped -> escaped = false
+                    ch == '\\' -> escaped = true
+                    ch == '"' -> inString = false
+                }
+            } else when (ch) {
+                '"' -> inString = true
+                '{' -> depth++
+                '}' -> if (--depth == 0) { end = i; break }
+            }
+        }
+        if (end < 0) return null
+        val obj = try {
+            json.parseToJsonElement(head.substring(start, end + 1)) as? JsonObject
+        } catch (e: Exception) {
+            null
+        } ?: return null
+        val name = obj.str("name") ?: return null
+        return ParsedMeta(
+            id = obj.str("id"),
+            name = name.trim(),
+            abbreviation = obj.str("abbreviation"),
+            language = obj.str("language"),
+            edition = obj.str("edition"),
+            description = obj.str("description"),
+            source = obj.str("source"),
+        )
+    }
+
     private fun parseNested(arr: JsonArray, issues: MutableList<ImportIssue>): List<ParsedBook> =
         arr.mapIndexedNotNull { bi, el ->
             val where = "books[$bi]"

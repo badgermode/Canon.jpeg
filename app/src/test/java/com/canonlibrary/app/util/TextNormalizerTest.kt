@@ -11,6 +11,9 @@ class TextNormalizerTest {
         assertEquals("you are the son of god", TextNormalizer.normalize("“You are the Son of God!”"))
         assertEquals("cafe naive", TextNormalizer.normalize("Café  Naïve"))
         assertEquals("lord how long", TextNormalizer.normalize("LORD—how long?"))
+        // narrow no-break and thin spaces (". . .", "Him.’ ”") are spaces like any other
+        assertEquals("forgive sins then he said", TextNormalizer.normalize("forgive sins.\u202f.\u202f.\u202f” Then He said"))
+        assertEquals("him", TextNormalizer.normalize("Him.’\u2009”"))
     }
 
     @Test fun polytonicGreekMatchesPlainGreek() {

@@ -151,6 +151,22 @@ class AppUiTest {
         assertEquals(ReadingPosition("marcionite-psalter-1", "Core Psalms", 23, "4"), runBlocking { c.settings.position.first() })
     }
 
+    @Test fun bsbNewTestamentWithPoetryHeadingsAndFootnotes() {
+        compose.setContent { Host() }
+        waitForText("Continue reading")
+        requests.value = OpenVerseRequest(com.canonlibrary.app.data.LibraryTest.BSB, "Matthew", 5, "3")
+        waitForText("Blessed are the poor in spirit", substring = true)
+        waitForText("Matthew 5")
+        waitForText("The Beatitudes", substring = true)
+        shot("15-reader-bsb")
+        // a verse's footnotes appear in its panel
+        compose.onNodeWithContentDescription("Verse 5.", substring = true).performClick()
+        waitForText("Footnotes")
+        waitForText("exercise strength under", substring = true)
+        shot("16-bsb-footnotes")
+        assertEquals(ReadingPosition(com.canonlibrary.app.data.LibraryTest.BSB, "Matthew", 5, "5"), runBlocking { c.settings.position.first() })
+    }
+
     @Test fun searchRandomLibraryAndSettings() {
         compose.setContent { Host() }
         waitForText("Continue reading")
@@ -218,6 +234,6 @@ class AppUiTest {
         await(15_000) { vm.state.value is ImportState.Done }
         val saved = (vm.state.value as ImportState.Done).collection
         assertEquals(766, saved.verseCount)
-        assertTrue(runBlocking { c.library.collections().size } == 4) // added alongside the built-in copy
+        assertTrue(runBlocking { c.library.collections().size } == 5) // added alongside the built-in copy
     }
 }

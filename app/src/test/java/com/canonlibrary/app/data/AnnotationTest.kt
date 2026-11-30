@@ -114,6 +114,6 @@ class AnnotationTest {
         assertEquals("${LibraryTest.EVANGELION}~2", saved.uid)
         assertEquals("Evangelion (2)", saved.name)
         assertEquals(558, c.library.collection(LibraryTest.EVANGELION)!!.verseCount)
-        assertEquals(4, c.library.collections().size)
+        assertEquals(5, c.library.collections().size)
     }
 }

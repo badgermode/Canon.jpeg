@@ -79,7 +79,7 @@ identifier `canon-collection` dates from the app's first name and is kept for co
 | `intro` | no | Shown at the top of the chapter (collapsed if long). |
 | `summary` | no | Shown after the last verse. Line breaks are kept. |
 | `verses` | yes | May be empty (`[]`) for a chapter that has no verses in this edition. |
-| `commentary` | no | Editor's notes: `{ "from": "2", "to": "3", "text": "…" }`. `to` may be omitted for a single verse. Shown when a covered verse is tapped, and collapsed at the end of the chapter. |
+| `commentary` | no | Footnotes or editor's notes: `{ "from": "2", "to": "3", "text": "…" }`. `to` may be omitted for a single verse. Shown under *Footnotes* when a covered verse is tapped, and collapsed at the end of the chapter. |
 
 ### `verses[]` — in reading order
 

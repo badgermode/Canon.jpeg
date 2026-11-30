@@ -10,11 +10,12 @@ with no account, no network access, no ads and no tracking.
 <p>
 <img src="docs/screenshots/01-home.png" width="200" alt="Home screen">
 <img src="docs/screenshots/02-reader-true-testament.png" width="200" alt="Reading the True Testament">
-<img src="docs/screenshots/05-reader-psalter.png" width="200" alt="A psalm, set as poetry">
+<img src="docs/screenshots/15-reader-bsb.png" width="200" alt="The Beatitudes in the New Testament (BSB)">
 <img src="docs/screenshots/10-reader-dark.png" width="200" alt="Dark theme">
 </p>
 <p>
-<img src="docs/screenshots/03-verse-actions.png" width="200" alt="Verse actions">
+<img src="docs/screenshots/16-bsb-footnotes.png" width="200" alt="A verse's footnotes">
+<img src="docs/screenshots/05-reader-psalter.png" width="200" alt="A psalm, set as poetry">
 <img src="docs/screenshots/11-import-review.png" width="200" alt="Reviewing a PDF import">
 <img src="docs/screenshots/12-widget.png" width="300" alt="Daily verse widget">
 </p>
@@ -45,7 +46,7 @@ with no account, no network access, no ads and no tracking.
 |---|---|
 | **Home** | Continue Reading card; translation/collection selector; Book, Chapter and Verse selectors; Random Verse; Search; links to Bookmarks, Notes, Highlights and Library. |
 | **Reading** | Serif typography (system serif, EB Garamond or sans), adjustable size and line spacing, clear verse numbers, section headings, chapter introductions, poetry set line by line, previous/next chapter across books, switch translation without losing your place. Reading position (collection, book, chapter, verse) is remembered. |
-| **Verse actions** | Tap a verse: bookmark, add or edit notes, highlight (olive, amber, brown, blue), copy, share. Editor's commentary for that verse is shown too. Nothing is permanently on screen. |
+| **Verse actions** | Tap a verse: bookmark, add or edit notes, highlight (olive, amber, brown, blue), copy, share. The text's own footnotes for that verse are shown too. Nothing is permanently on screen. |
 | **Search** | Whole collection, as you type. All words must match (any order); put a phrase in "quotes" to match it exactly. Ignores case, accents and punctuation (works for polytonic Greek too). Matches are highlighted; tap to open the passage. |
 | **Random verse** | Every verse of the selected collection is equally likely. Open it in its chapter, or draw another. |
 | **Bookmarks / Notes / Highlights** | Lists with reference, collection and verse; newest-first or Bible order; tap to open; remove/edit/delete. Notes can be long, multi-paragraph, several per verse, and are searchable. |
@@ -56,11 +57,12 @@ with no account, no network access, no ads and no tracking.
 
 ## Built-in texts
 
-Gospel ships with the texts converted from the two PDFs supplied for this project.
+Gospel ships with the texts converted from the PDFs supplied for this project.
 They are installed on first launch and are ready immediately.
 
 | Collection | Contents | Verses |
 |---|---|---|
+| **New Testament (BSB)** | The New Testament of the *Berean Standard Bible*, Matthew to Revelation, as one text with its 27 books separate (260 chapters), from the Bible Hub print edition. With its section headings and its 1,311 footnotes. | 7,941 |
 | **Evangelion** | The Evangelion (16 chapters) from *True Testament: The Restored Marcionite Canon*, Seventh Edition (v7.6), W. C. Muenchow IV. | 558 |
 | **Letters** | The ten letters of Paul from the same edition: Galatians, 1 & 2 Corinthians, Romans, 1 & 2 Thessalonians, Laodiceans (Ephesians), Colossians, Philippians, Philemon (72 chapters). | 963 |
 | **The Marcionite Psalter** | Core Psalms (25) and Secondly Psalms (28), World English Bible text, with each psalm's title, themes and description; psalm numbers as in the WEB. | 766 |
@@ -71,8 +73,20 @@ edition's section headings, the Orthodox cross-reference and attestation mark pr
 with each verse (e.g. `[Lk. 3:1] (A)`), doctrine marks, book and chapter introductions,
 chapter summaries and the verse commentary. The Greek printed in the PDF is not included.
 
+The New Testament (BSB) is the Berean Standard Bible exactly as printed from Matthew 1:1
+to Revelation 22:21; nothing before Matthew or after Revelation was taken. Its section
+headings (with their parallel passages) and its footnotes come with it: tap a verse to see
+its footnotes, or open the list at the end of each chapter. Poetry and Old Testament
+quotations keep their printed line breaks. The BSB leaves out 16 verses that are absent
+from the earliest manuscripts (for example Matthew 17:21 and Acts 8:37) and gives their
+wording in a footnote on the verse before, so those verse numbers are skipped, as in print.
+
 How these were extracted and checked is described in
-[docs/EXTRACTION_REPORT.md](docs/EXTRACTION_REPORT.md). In short: every verse was
+[docs/EXTRACTION_REPORT.md](docs/EXTRACTION_REPORT.md). For the BSB: the verse numbering
+was compared chapter by chapter with the standard numbering (all 16 differences are the
+omitted verses, each explained by its footnote), and every character printed on the
+New Testament pages was accounted for by a second, independent PDF engine. For the True
+Testament and the Psalter: every verse was
 matched against the counts printed in the edition itself (each True Testament chapter
 states its number of verses; the edition states 1,521 in total) and confirmed word for
 word with a second, independent PDF engine. Numbering peculiarities of the edition are
@@ -82,10 +96,10 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-A ready-built, signed APK is in this repository: **[`apk/Gospel-1.1.0.apk`](apk/Gospel-1.1.0.apk)**
+A ready-built, signed APK is in this repository: **[`apk/Gospel-1.2.0.apk`](apk/Gospel-1.2.0.apk)**
 (or build your own — see below). Android 8.0 or newer is required.
 
-1. **Get the APK onto the phone** — either open `apk/Gospel-1.1.0.apk` on GitHub in the
+1. **Get the APK onto the phone** — either open `apk/Gospel-1.2.0.apk` on GitHub in the
    phone's browser and tap the download button, or download it on a computer and copy
    it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
@@ -99,6 +113,11 @@ A ready-built, signed APK is in this repository: **[`apk/Gospel-1.1.0.apk`](apk/
 
 To add the widget: long-press an empty part of the home screen → **Widgets** →
 **Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
+
+**Updating from version 1.1.0**: install the new APK over the old one. On first start
+the New Testament (BSB) is added to your library (this takes a few seconds once);
+everything else — your texts, bookmarks, notes, highlights and reading position — stays
+as it was.
 
 **Updating from version 1.0.0** (when the app was called Canon): install the new APK over
 the old one. The app is renamed, gets its new icon, and on first start replaces the old
@@ -176,8 +195,9 @@ refused.
   Verses with a note show a small note mark; bookmarked verses a small ribbon.
 - **Text size, font, line spacing, theme**: the *TT* icon in the reader, or Settings.
   Settings can also hide section headings and verse references/marks for a plainer page.
-- **Commentary**: where a text has editor's notes (the True Testament does), they appear
-  when you tap a verse, and collapsed at the end of each chapter.
+- **Footnotes**: where a text has footnotes (the BSB's translation and manuscript notes,
+  the True Testament's commentary), they appear when you tap a verse, and collapsed at
+  the end of each chapter.
 
 ## Adding texts (PDF and JSON)
 
@@ -275,9 +295,10 @@ Kotlin 2.4, Gradle 9.9 (via the wrapper).
 ./gradlew testDebugUnitTest
 ```
 
-53 tests run on the JVM (with Robolectric providing Android), covering: the built-in
-library against the editions' own counts; spot-checked verses; numbering
-peculiarities; no duplicate or empty verses; chapter navigation across books;
+58 tests run on the JVM (with Robolectric providing Android), covering: the built-in
+library against the editions' own counts; spot-checked verses (including the BSB's
+headings, poetry, footnotes, whole words at line ends and the verses it gives only in
+footnotes); numbering peculiarities; no duplicate or empty verses; chapter navigation across books;
 translation switching; statistical uniformity of the random verse; search; bookmarks,
 notes and highlights; orphaned annotations and moving them; re-attachment on reinstall;
 backup and idempotent restore; the upgrade from 1.0.0 (collections replaced,
@@ -309,6 +330,8 @@ Regenerating the built-in texts from the PDFs: see
   True Testament Publishing, licensed CC BY-NC-ND 4.0 (truetestament.org). Included for
   personal, non-commercial use.
 - **The Marcionite Psalter**: compiled from the World English Bible (public domain).
+- **New Testament (BSB)**: the Berean Standard Bible, produced by Bible Hub and dedicated
+  to the public domain (BereanBible.com).
 - **EB Garamond** © 2010–2012 Georg Duffner, SIL Open Font License 1.1
   (`app/src/main/assets/licenses/EB-Garamond-OFL.txt`).
 - **Material Symbols** icons © Google, Apache License 2.0.

@@ -47,10 +47,11 @@ object TextNormalizer {
     }
 
     /** Bump when normalisation changes, so stored search text is rebuilt on the next start. */
-    const val VERSION = 2
+    const val VERSION = 3
 
     private fun mapCodePoint(cp: Int): String {
-        if (Character.isWhitespace(cp) || cp == 0x00A0) return " "
+        // every kind of space, including no-break and narrow no-break spaces (". . .")
+        if (Character.isWhitespace(cp) || Character.isSpaceChar(cp)) return " "
         when (cp) {
             // apostrophes vanish, so "dont", "don't" and "don’t" all match
             0x27, 0x2018, 0x2019, 0x201B, 0x02BC, 0x2032, 0x0060, 0x00B4 -> return ""

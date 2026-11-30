@@ -112,4 +112,16 @@ class JsonImporterTest {
         assertTrue(CollectionValidator.compareLabels("0a", "1") < 0)
         assertTrue(CollectionValidator.compareLabels("10", "9") > 0)
     }
+
+    @Test fun collectionHeaderIsReadFromTheStartOfAFile() {
+        val head = """{ "format": "canon-collection", "collection": { "id": "x-1", "name": "A {braced} \"name\"",
+            "description": "ends with a backslash \\" }, "books": [ { "name": "Gen"""
+        val meta = JsonImporter.collectionHeader(head)!!
+        assertEquals("x-1", meta.id)
+        assertEquals("A {braced} \"name\"", meta.name)
+        assertEquals("ends with a backslash \\", meta.description)
+        // cut off before the object ends, or no collection object: null (the caller parses the whole file)
+        assertNull(JsonImporter.collectionHeader("""{ "collection": { "id": "x", "name": "Cut"""))
+        assertNull(JsonImporter.collectionHeader("""{ "books": [] }"""))
+    }
 }

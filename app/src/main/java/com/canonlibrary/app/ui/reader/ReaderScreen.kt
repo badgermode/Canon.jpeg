@@ -426,7 +426,7 @@ private fun CommentaryBlock(notes: List<CommentaryEntity>, settings: ReaderSetti
     ) {
         Column(Modifier.clickable { open = !open }.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel("Commentary on this chapter (${notes.size})", Modifier.weight(1f))
+                SectionLabel("Footnotes in this chapter (${notes.size})", Modifier.weight(1f))
                 CIcon(if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more, if (open) "Collapse" else "Expand", Modifier.size(20.dp))
             }
             if (open) {
@@ -545,7 +545,7 @@ private fun VerseActionsSheet(
             }
             if (commentary.isNotEmpty()) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                SectionLabel("Commentary")
+                SectionLabel("Footnotes")
                 commentary.forEach { n ->
                     Text(
                         if (n.fromLabel == n.toLabel) "v. ${n.fromLabel}" else "vv. ${n.fromLabel}–${n.toLabel}",

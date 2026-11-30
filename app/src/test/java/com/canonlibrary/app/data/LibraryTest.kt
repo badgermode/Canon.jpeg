@@ -29,7 +29,7 @@ class LibraryTest {
 
     @Test fun builtInCollectionsAreInstalledWithExactCounts() = runBlocking {
         val cols = c.library.collections().associateBy { it.uid }
-        assertEquals(setOf(EVANGELION, LETTERS, PSALTER), cols.keys)
+        assertEquals(setOf(EVANGELION, LETTERS, PSALTER, BSB), cols.keys)
         val ev = cols.getValue(EVANGELION)
         assertEquals("Evangelion", ev.name)
         assertEquals(1, ev.bookCount); assertEquals(16, ev.chapterCount); assertEquals(558, ev.verseCount)
@@ -44,6 +44,12 @@ class LibraryTest {
         assertEquals(558, c.db.libraryDao().countVerses(ev.id))
         assertEquals(963, c.db.libraryDao().countVerses(lt.id))
         assertEquals(766, c.db.libraryDao().countVerses(ps.id))
+        // the BSB New Testament: one text, its 27 books separate; 7,957 standard verses less
+        // the 16 the BSB gives only in footnotes
+        val nt = cols.getValue(BSB)
+        assertEquals("New Testament (BSB)", nt.name)
+        assertEquals(27, nt.bookCount); assertEquals(260, nt.chapterCount); assertEquals(7941, nt.verseCount)
+        assertEquals(7941, c.db.libraryDao().countVerses(nt.id))
         // the Evangelion is selected by default; no Greek collection is installed
         assertEquals(EVANGELION, c.settings.currentCollectionUid.first())
         assertTrue(cols.values.none { it.language == "grc" || it.name.contains("Greek") })
@@ -55,6 +61,13 @@ class LibraryTest {
             listOf("Galatians", "1 Corinthians", "2 Corinthians", "Romans", "1 Thessalonians",
                 "2 Thessalonians", "Laodiceans (Ephesians)", "Colossians", "Philippians", "Philemon"),
             c.library.books(col(LETTERS).id).map { it.name },
+        )
+        assertEquals(
+            listOf("Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians", "2 Corinthians",
+                "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians",
+                "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter",
+                "1 John", "2 John", "3 John", "Jude", "Revelation"),
+            c.library.books(col(BSB).id).map { it.name },
         )
         val psalter = c.library.books(col(PSALTER).id)
         assertEquals(listOf("Core Psalms", "Secondly Psalms"), psalter.map { it.name })
@@ -76,6 +89,70 @@ class LibraryTest {
         val ps = col(PSALTER)
         assertEquals("The LORD is my shepherd;\nI shall lack nothing.", c.library.findVerse(ps.id, "Core Psalms", 23, "1")!!.verse.text)
         assertEquals("Help when enemies multiply", c.library.loadChapter(ps, "Core Psalms", 3)!!.chapter.title)
+    }
+
+    @Test fun bsbNewTestamentMatchesThePdf() = runBlocking {
+        val nt = col(BSB)
+        fun verse(book: String, ch: Int, v: String) = runBlocking { c.library.findVerse(nt.id, book, ch, v)!!.verse }
+        assertEquals(
+            "For God so loved the world that He gave His one and only Son, that everyone who believes in Him " +
+                "shall not perish but have eternal life.",
+            verse("John", 3, "16").text,
+        )
+        val first = verse("Matthew", 1, "1")
+        assertEquals("This is the record of the genealogy of Jesus Christ, the son of David, the son of Abraham:", first.text)
+        assertEquals("The Genealogy of Jesus (Ruth 4:18–22; Luke 3:23–38)", first.heading)
+        // quotations set as verse keep their lines; footnote markers are not in the text
+        assertEquals(
+            "“Behold, the virgin will be with child\nand will give birth to a son,\n" +
+                "and they will call Him Immanuel”\n(which means, “God with us”).",
+            verse("Matthew", 1, "23").text,
+        )
+        // words the typesetter hyphenated at line ends are whole again; real compounds keep their hyphen
+        assertTrue(verse("Matthew", 1, "20").text.contains("an angel of the Lord appeared"))
+        assertTrue(verse("Romans", 8, "17").text.contains("co-heirs with Christ"))
+        // footnotes are attached to the verse whose text carries the marker
+        val ch1 = c.library.loadChapter(nt, "Matthew", 1)!!
+        assertEquals(7, ch1.commentary.size)
+        val v21 = ch1.verses.single { it.label == "21" }
+        assertTrue(ch1.commentary.any { v21.ordinal in it.fromOrdinal..it.toOrdinal && it.text.contains("The LORD saves") })
+        // the one-chapter books and the last verse
+        assertEquals(listOf(1), c.library.chapters(c.library.books(nt.id).single { it.name == "Jude" }.id).map { it.number })
+        assertEquals("The grace of the Lord Jesus be with all the saints. Amen.", verse("Revelation", 22, "21").text.replace("\n", " "))
+    }
+
+    @Test fun bundledHeadersAreReadWithoutParsingTheBooks() = runBlocking {
+        val assets = c.bundled.available()
+        assertEquals(setOf(EVANGELION, LETTERS, PSALTER, BSB), assets.map { it.id }.toSet())
+        for (b in assets) {
+            val full = com.canonlibrary.app.importer.JsonImporter.parse(
+                ApplicationProvider.getApplicationContext<android.content.Context>().assets
+                    .open("library/${b.asset}").bufferedReader().use { it.readText() },
+            ).meta
+            assertEquals(b.asset, full, c.bundled.header(b.asset))
+        }
+        // a later start finds nothing new to install
+        assertEquals(0, c.bundled.installNew())
+    }
+
+    @Test fun bsbOmitsTheVersesItGivesInFootnotes() = runBlocking {
+        val nt = col(BSB)
+        val omitted = listOf("Matthew" to 17 to "21", "Matthew" to 18 to "11", "Matthew" to 23 to "14", "Mark" to 7 to "16",
+            "Mark" to 9 to "44", "Mark" to 9 to "46", "Mark" to 11 to "26", "Mark" to 15 to "28", "Luke" to 17 to "36",
+            "Luke" to 23 to "17", "John" to 5 to "4", "Acts" to 8 to "37", "Acts" to 15 to "34", "Acts" to 24 to "7",
+            "Acts" to 28 to "29", "Romans" to 16 to "24")
+        for ((bc, v) in omitted) assertNull("${bc.first} ${bc.second}:$v", c.library.findVerse(nt.id, bc.first, bc.second, v))
+        val m17 = c.library.loadChapter(nt, "Matthew", 17)!!
+        assertEquals((1..27).filter { it != 21 }.map { it.toString() }, m17.verses.map { it.label })
+        val v20 = m17.verses.single { it.label == "20" }
+        assertTrue(m17.commentary.any { v20.ordinal in it.fromOrdinal..it.toOrdinal && it.text.startsWith("BYZ and TR include 21 But this kind") })
+        // the passages the BSB prints with a note are included
+        assertNotNull(c.library.findVerse(nt.id, "Mark", 16, "20"))
+        assertNotNull(c.library.findVerse(nt.id, "John", 8, "11"))
+        // moving between books of the one text
+        assertEquals("Mark 1", c.library.loadChapter(nt, "Matthew", 28)!!.next!!.title)
+        // switching from Letters to the BSB keeps the place
+        assertEquals(ReadingPosition(nt.uid, "Romans", 8, "3"), c.library.resolve(nt, "Romans", 8, "3"))
     }
 
     @Test fun editionNumberingIsPreservedAsPrinted() = runBlocking {
@@ -171,5 +248,6 @@ class LibraryTest {
         const val EVANGELION = "true-testament-v7.6-evangelion"
         const val LETTERS = "true-testament-v7.6-letters"
         const val PSALTER = "marcionite-psalter-1"
+        const val BSB = "bsb-new-testament"
     }
 }

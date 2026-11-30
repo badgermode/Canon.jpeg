@@ -74,11 +74,12 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-You need the file `app-release.apk` (either the one provided, or one you built — see
-below). Android 8.0 or newer is required.
+A ready-built, signed APK is in this repository: **[`apk/Canon-1.0.0.apk`](apk/Canon-1.0.0.apk)**
+(or build your own — see below). Android 8.0 or newer is required.
 
-1. **Copy the APK to the phone** — for example with a USB cable (the phone appears as
-   a drive; copy the file into *Download*), by Nearby Share / Quick Share, or by any
+1. **Get the APK onto the phone** — either open `apk/Canon-1.0.0.apk` on GitHub in the
+   phone's browser and tap the download button, or download it on a computer and copy
+   it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
 2. **Open it** on the phone, e.g. from the *Files* app → *Downloads*.
 3. Android will ask you to **allow installs from this source** (the Files app or
@@ -244,6 +245,7 @@ app/src/test/                  unit, integration and UI tests (Robolectric)
 tools/pdf-extraction/          the development-time extraction pipeline (Python)
 docs/                          JSON format, extraction report, screenshots, examples
 keystore/                      personal signing key (see "Signing and updating")
+apk/                           a ready-built release APK
 ```
 
 Technology: Kotlin, Jetpack Compose with Material 3, Room, DataStore, WorkManager,

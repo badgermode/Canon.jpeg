@@ -123,7 +123,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
                 style = MaterialTheme.typography.bodyMedium, color = muted,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = { exportLauncher.launch("canon-backup-${LocalDate.now()}.json") }, modifier = Modifier.weight(1f)) {
+                OutlinedButton(onClick = { exportLauncher.launch("gospel-backup-${LocalDate.now()}.json") }, modifier = Modifier.weight(1f)) {
                     CIcon(R.drawable.ic_backup, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Back up")
                 }
                 OutlinedButton(onClick = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, modifier = Modifier.weight(1f)) {
@@ -133,13 +133,13 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             SectionLabel("About")
-            Text("Canon ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
+            Text("Gospel ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.titleMedium)
             Text(
                 "A private library of sacred texts. Works entirely offline: no account, no advertising, no analytics, no tracking. The app has no permission to use the internet.",
                 style = MaterialTheme.typography.bodyMedium, color = muted,
             )
             Text(
-                "Built-in texts: True Testament, Seventh Edition (v7.6), © 2026 True Testament Publishing, CC BY-NC-ND 4.0; The Marcionite Psalter, compiled from the World English Bible. " +
+                "Built-in texts: Evangelion and Letters, from True Testament, Seventh Edition (v7.6), © 2026 True Testament Publishing, CC BY-NC-ND 4.0; The Marcionite Psalter, compiled from the World English Bible. " +
                     "EB Garamond font: SIL Open Font License 1.1. Icons: Material Symbols, Apache License 2.0. PDF reading: PdfBox-Android, Apache License 2.0.",
                 style = MaterialTheme.typography.bodySmall, color = muted,
             )

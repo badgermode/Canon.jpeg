@@ -60,6 +60,7 @@ import com.canonlibrary.app.ui.components.CanonTopBar
 import com.canonlibrary.app.ui.components.CollectionPickerDialog
 import com.canonlibrary.app.ui.components.ConfirmDialog
 import com.canonlibrary.app.ui.components.SectionLabel
+import com.canonlibrary.app.ui.components.countOf
 import com.canonlibrary.app.ui.theme.LocalCanonColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -174,7 +175,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                     Column(Modifier.weight(1f).padding(start = 6.dp)) {
                         Text(col.name, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${col.bookCount} books · ${col.chapterCount} chapters · ${"%,d".format(col.verseCount)} verses",
+                            "${countOf(col.bookCount, "book")} · ${countOf(col.chapterCount, "chapter")} · ${countOf(col.verseCount, "verse")}",
                             style = MaterialTheme.typography.bodySmall, color = muted,
                         )
                         Text(sourceLine(col), style = MaterialTheme.typography.bodySmall, color = muted)

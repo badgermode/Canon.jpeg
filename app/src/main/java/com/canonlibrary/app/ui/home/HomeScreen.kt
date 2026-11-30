@@ -119,7 +119,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
 
     Scaffold(
         topBar = {
-            CanonTopBar(title = "Canon", actions = {
+            CanonTopBar(title = "Gospel", actions = {
                 IconButton(onClick = nav::search) { CIcon(R.drawable.ic_search, "Search") }
                 IconButton(onClick = nav::settings) { CIcon(R.drawable.ic_settings, "Settings") }
             })

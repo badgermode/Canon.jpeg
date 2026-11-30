@@ -9,7 +9,7 @@ order in poppler's text. A word lost, duplicated or attached to the wrong verse
 by the extractor would make the check fail.
 
 Usage:
-  python crosscheck_poppler.py tt <pdf> <true-testament-en.json> <true-testament-grc.json>
+  python crosscheck_poppler.py tt <pdf> <true-testament-evangelion.json> <true-testament-letters.json>
   python crosscheck_poppler.py psalter <pdf> <psalter.json>
 """
 from __future__ import annotations
@@ -32,23 +32,20 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def check_tt(pdf: str, en_path: str, gr_path: str) -> int:
+def check_tt(pdf: str, *paths: str) -> int:
+    """Checks the English verses (label, text and marker) of the given collections, in order."""
     text = poppler_text(pdf)
-    en = json.load(open(en_path))
-    gr = json.load(open(gr_path))
+    books = [b for p in paths for b in json.load(open(p))["books"]]
     failures, checked, pos = [], 0, 0
-    for be, bg in zip(en["books"], gr["books"]):
-        for ce, cg in zip(be["chapters"], bg["chapters"]):
-            for ve, vg in zip(ce["verses"], cg["verses"]):
-                ref = f"{be['name']} {ce['number']}:{ve['number']}"
-                needle = norm(f"TT {ce['number']}:{ve['number']} {ve['text']} {ve.get('marker', '')}")
+    for b in books:
+        for c in b["chapters"]:
+            for v in c["verses"]:
+                ref = f"{b['name']} {c['number']}:{v['number']}"
+                needle = norm(f"TT {c['number']}:{v['number']} {v['text']} {v.get('marker', '')}")
                 i = text.find(needle, pos)
                 if i < 0:
                     failures.append(f"{ref}: English text not found verbatim in poppler output")
                     continue
-                j = text.find(norm(vg["text"]), i + len(needle))
-                if j < 0 or j - (i + len(needle)) > 5:
-                    failures.append(f"{ref}: Greek text does not follow the English verse")
                 pos = i + len(needle)
                 checked += 1
     print(f"True Testament: {checked} verses confirmed in reading order by poppler; "
@@ -99,5 +96,5 @@ def check_psalter(pdf: str, path: str) -> int:
 
 if __name__ == "__main__":
     if sys.argv[1] == "tt":
-        sys.exit(check_tt(*sys.argv[2:5]))
+        sys.exit(check_tt(*sys.argv[2:]))
     sys.exit(check_psalter(*sys.argv[2:4]))

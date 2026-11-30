@@ -70,7 +70,10 @@ class PdfImportTest {
 
     @Test fun trueTestamentPdfImportsFaithfully() {
         val parsed = import("true-testament-v7.6-print-with-greek.pdf")
-        val ref = reference("true-testament-en.json")
+        // The app ships the True Testament as two collections; a PDF import keeps it as one.
+        val ref = reference("true-testament-evangelion.json").let { ev ->
+            ev.copy(books = ev.books + reference("true-testament-letters.json").books)
+        }
         val report = compare(ref, parsed)
         println("TRUE TESTAMENT: $report")
         assertTrue(parsed.warnings.toString(), parsed.canImport)

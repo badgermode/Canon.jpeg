@@ -36,7 +36,7 @@ class DailyVerseTest {
         c1.start().join()
         val first = c1.dailyVerse.ensureToday()!!
         assertEquals("2026-12-01", first.date)
-        assertEquals("true-testament-v7.6-en", first.collectionUid)
+        assertEquals(com.canonlibrary.app.data.LibraryTest.EVANGELION, first.collectionUid)
         // later the same day: unchanged
         now = LocalDateTime.of(2026, 12, 1, 23, 59).atZone(zone).toInstant()
         assertEquals(first, c1.dailyVerse.ensureToday())
@@ -65,13 +65,23 @@ class DailyVerseTest {
     @Test fun switchingCollectionKeepsTheDaysReference() = runBlocking {
         val c = TestEnv.container(context, clock)
         c.start().join()
-        val en = c.dailyVerse.ensureToday()!!
-        c.settings.setCurrentCollection("true-testament-v7.6-grc")
-        val gr = c.dailyVerse.ensureToday()!!
-        assertEquals("true-testament-v7.6-grc", gr.collectionUid)
-        assertEquals(en.reference, gr.reference)
-        assertNotEquals(en.text, gr.text)
-        assertEquals(en.date, gr.date)
+        val ev = c.dailyVerse.ensureToday()!!
+        // a second copy of the Evangelion (same references) — the day's reference is kept
+        val evangelion = c.library.collection(com.canonlibrary.app.data.LibraryTest.EVANGELION)!!
+        val copy = c.writer.write(
+            com.canonlibrary.app.importer.JsonImporter.parse(c.exporter.export(evangelion.id)),
+            com.canonlibrary.app.data.db.SourceType.JSON, "copy.json", preferredUid = "evangelion-copy",
+        )
+        c.settings.setCurrentCollection(copy.uid)
+        val same = c.dailyVerse.ensureToday()!!
+        assertEquals(copy.uid, same.collectionUid)
+        assertEquals(ev.reference, same.reference)
+        assertEquals(ev.date, same.date)
+        // a collection without that book (Letters): a verse from Letters instead
+        c.settings.setCurrentCollection(com.canonlibrary.app.data.LibraryTest.LETTERS)
+        val letter = c.dailyVerse.ensureToday()!!
+        assertEquals(com.canonlibrary.app.data.LibraryTest.LETTERS, letter.collectionUid)
+        assertNotEquals("Evangelion", letter.bookName)
     }
 
     @Test fun manualRefreshPicksAnotherVerseForToday() = runBlocking {

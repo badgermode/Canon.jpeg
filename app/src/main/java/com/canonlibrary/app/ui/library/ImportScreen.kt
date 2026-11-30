@@ -59,6 +59,7 @@ import com.canonlibrary.app.ui.Nav
 import com.canonlibrary.app.ui.components.CIcon
 import com.canonlibrary.app.ui.components.CanonTopBar
 import com.canonlibrary.app.ui.components.SectionLabel
+import com.canonlibrary.app.ui.components.countOf
 import com.canonlibrary.app.ui.theme.LocalCanonColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -217,7 +218,7 @@ fun ImportContent(
                     CIcon(R.drawable.ic_check_circle, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.secondary)
                     Text("${s.collection.name} was added", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "${s.collection.bookCount} books · ${s.collection.chapterCount} chapters · ${"%,d".format(s.collection.verseCount)} verses. The original file is no longer needed by Canon.",
+                        "${countOf(s.collection.bookCount, "book")} · ${countOf(s.collection.chapterCount, "chapter")} · ${countOf(s.collection.verseCount, "verse")}. The original file is no longer needed.",
                         color = LocalCanonColors.current.muted,
                     )
                     Button(onClick = { onRead(s.collection) }, modifier = Modifier.fillMaxWidth()) { Text("Read now") }
@@ -275,7 +276,7 @@ private fun ReviewContent(s: ImportState.Review, onCancel: () -> Unit, onConfirm
                     b.chapters.forEach { ch ->
                         val first = ch.verses.firstOrNull()
                         Text(
-                            "${b.chapterLabel ?: "Chapter"} ${ch.number}: ${ch.verses.size} verses" +
+                            "${b.chapterLabel ?: "Chapter"} ${ch.number}: ${countOf(ch.verses.size, "verse")}" +
                                 (first?.let { " — ${it.label} ${it.text.replace('\n', ' ')}" } ?: ""),
                             style = MaterialTheme.typography.bodySmall,
                             color = muted,

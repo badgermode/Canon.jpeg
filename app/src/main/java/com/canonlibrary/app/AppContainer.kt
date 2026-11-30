@@ -8,6 +8,7 @@ import com.canonlibrary.app.data.AnnotationRepository
 import com.canonlibrary.app.data.LibraryRepository
 import com.canonlibrary.app.data.SettingsRepository
 import com.canonlibrary.app.data.db.CanonDatabase
+import com.canonlibrary.app.data.db.SourceType
 import com.canonlibrary.app.importer.BundledLibrary
 import com.canonlibrary.app.importer.CollectionExporter
 import com.canonlibrary.app.importer.LibraryWriter
@@ -63,6 +64,7 @@ class AppContainer(
             try {
                 reindexSearchIfNeeded()
                 bundled.installNew()
+                retireReplacedBuiltIns()
                 ensureCurrentCollection()
             } catch (e: Exception) {
                 _startupError.value = e.message ?: e.toString()
@@ -91,7 +93,33 @@ class AppContainer(
         settings.setSearchVersion(TextNormalizer.VERSION)
     }
 
-    /** Makes sure a valid collection is selected (preferring the English True Testament). */
+    /**
+     * Removes built-in texts from earlier versions that have been replaced (see
+     * [BundledLibrary.RETIRED]). Annotations move, book by book, to the replacement that
+     * contains the same book, and the reading position follows, so nothing is lost.
+     * Texts the user imported are never touched.
+     */
+    private suspend fun retireReplacedBuiltIns() {
+        val dao = db.libraryDao()
+        for ((oldUid, newUids) in BundledLibrary.RETIRED) {
+            val old = dao.getCollectionByUid(oldUid) ?: continue
+            if (old.sourceType != SourceType.BUNDLED) continue
+            val replacements = newUids.mapNotNull { dao.getCollectionByUid(it) }
+            val booksOf = replacements.associateWith { r -> dao.getBooks(r.id).map { it.name } }
+            for ((r, books) in booksOf) annotations.moveAnnotationsOfBooks(oldUid, r, books)
+            val pos = settings.position.first()
+            if (pos != null && pos.collectionUid == oldUid) {
+                val target = booksOf.entries.firstOrNull { (_, books) -> books.any { it.equals(pos.bookName, ignoreCase = true) } }?.key
+                if (target != null) settings.setPosition(pos.copy(collectionUid = target.uid))
+            }
+            if (settings.currentCollectionUid.first() == oldUid) {
+                replacements.firstOrNull()?.let { settings.setCurrentCollection(it.uid) }
+            }
+            dao.deleteCollection(old.id)
+        }
+    }
+
+    /** Makes sure a valid collection is selected (preferring the Evangelion). */
     suspend fun ensureCurrentCollection() {
         val all = library.collections()
         if (all.isEmpty()) return
@@ -103,6 +131,6 @@ class AppContainer(
     }
 
     companion object {
-        const val DEFAULT_COLLECTION = "true-testament-v7.6-en"
+        const val DEFAULT_COLLECTION = "true-testament-v7.6-evangelion"
     }
 }

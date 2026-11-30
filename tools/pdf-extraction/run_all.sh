@@ -19,6 +19,6 @@ cd "$HERE"
 "$PY" extract_true_testament.py "$TT" "$OUT"
 "$PY" extract_psalter.py "$PS" "$OUT"
 mv "$OUT"/*-report.md "$REPORTS"/
-"$PY" crosscheck_poppler.py tt "$TT" "$OUT/true-testament-en.json" "$OUT/true-testament-grc.json"
+"$PY" crosscheck_poppler.py tt "$TT" "$OUT/true-testament-evangelion.json" "$OUT/true-testament-letters.json"
 "$PY" crosscheck_poppler.py psalter "$PS" "$OUT/marcionite-psalter.json"
 echo "Library JSON written to $OUT; reports in $REPORTS"

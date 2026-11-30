@@ -10,7 +10,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.intOrNull
 
 /**
- * Reads the Canon JSON import format (see docs/JSON_IMPORT_FORMAT.md).
+ * Reads the app's JSON import format (see docs/JSON_IMPORT_FORMAT.md).
  *
  * Two layouts are accepted:
  *  - nested:  { "collection": {...}, "books": [ { "name", "chapters": [ { "number", "verses": [...] } ] } ] }

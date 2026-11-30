@@ -91,7 +91,7 @@ class PdfStructureParser {
         val charCount = pages.sumOf { p -> p.lines.sumOf { l -> l.text.count { !it.isWhitespace() } } }
         if (pages.isNotEmpty() && doc.imageOnlyPages >= maxOf(1, (pages.size * 0.5).roundToInt()) && charCount < pages.size * 200) {
             throw ImportFailure(
-                "This PDF appears to contain scanned page images rather than text. Canon reads only PDFs with selectable text.",
+                "This PDF appears to contain scanned page images rather than text. Gospel reads only PDFs with selectable text.",
                 listOf(
                     "${doc.imageOnlyPages} of ${pages.size} pages are images with no text layer.",
                     "Convert it with an OCR tool to a PDF with selectable text, or prepare the text as a JSON file (see the README) and import that instead.",
@@ -157,7 +157,7 @@ class PdfStructureParser {
         val useNumberHeadings = !explicitChapters && !useDrop
         if (strongMarkers == 0 && !usePlain) {
             throw ImportFailure(
-                "Canon could not find verse numbers in this PDF, so it cannot split the text into verses reliably.",
+                "Gospel could not find verse numbers in this PDF, so it cannot split the text into verses reliably.",
                 listOf(
                     "Verse numbers are recognised as \"chapter:verse\" labels, superscript numbers, or small or bold numbers before each verse.",
                     "If this PDF numbers verses differently, prepare the text as a JSON file (see the README) and import that instead.",

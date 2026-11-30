@@ -167,7 +167,7 @@ fun CollectionPickerDialog(
                         Column(Modifier.padding(start = 8.dp)) {
                             Text(c.name, style = MaterialTheme.typography.bodyLarge)
                             Text(
-                                "${c.bookCount} books · ${"%,d".format(c.verseCount)} verses",
+                                "${countOf(c.bookCount, "book")} · ${countOf(c.verseCount, "verse")}",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = LocalCanonColors.current.muted,
                             )
@@ -250,7 +250,7 @@ fun ReferencePickerDialog(
                                     fontWeight = if (b.name == book?.name) FontWeight.SemiBold else FontWeight.Normal,
                                 )
                                 Text(
-                                    "${b.chapterCount} ${if (b.chapterCount == 1) "chapter" else "chapters"} · ${b.verseCount} verses",
+                                    "${countOf(b.chapterCount, "chapter")} · ${countOf(b.verseCount, "verse")}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = LocalCanonColors.current.muted,
                                 )
@@ -349,3 +349,6 @@ fun SelectorField(label: String, value: String, modifier: Modifier = Modifier, e
 
 @Composable
 fun rememberFlag(initial: Boolean = false) = remember { mutableStateOf(initial) }
+
+/** "1 book", "11 books", "1,521 verses". */
+fun countOf(n: Int, singular: String, plural: String = singular + "s") = "${"%,d".format(n)} ${if (n == 1) singular else plural}"

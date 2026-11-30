@@ -1,8 +1,8 @@
-# Canon JSON import format
+# JSON import format
 
-Canon can import any text you prepare as a JSON file (Library → **Import JSON**).
+Gospel can import any text you prepare as a JSON file (Library → **Import JSON**).
 This is the reliable route for texts that do not convert well from PDF, and it is
-the same format Canon uses for its built-in texts and for **Export as JSON**, so you
+the same format the app uses for its built-in texts and for **Export as JSON**, so you
 can export a collection, correct it in a text editor and import it again.
 
 Two example files are included and are checked by the automated tests:
@@ -57,7 +57,8 @@ Files must be UTF-8 JSON. Comments and trailing commas are tolerated.
 | `language` | no | Language code, e.g. `en`, `grc`, `he`. |
 | `edition`, `description`, `source` | no | Shown in the Library. |
 
-`format` and `formatVersion` identify the file; they are optional when importing.
+`format` and `formatVersion` identify the file; they are optional when importing. (The
+identifier `canon-collection` dates from the app's first name and is kept for compatibility.)
 
 ### `books[]` — in reading order
 
@@ -85,7 +86,7 @@ Files must be UTF-8 JSON. Comments and trailing commas are tolerated.
 | Field | Required | Meaning |
 |---|---|---|
 | `number` | **yes** | The verse number as printed. A number (`12`) or a string; a letter may follow (`"12a"`, `"0a"`) for editions that insert lettered verses. |
-| `text` | **yes** | The verse text, exactly as it should be read. For poetry, put each line on its own line using `\n`; Canon indents continuation lines and wraps long lines neatly. |
+| `text` | **yes** | The verse text, exactly as it should be read. For poetry, put each line on its own line using `\n`; the app indents continuation lines and wraps long lines neatly. |
 | `heading` | no | A section heading printed before this verse. |
 | `marker` | no | A short apparatus printed after the verse in small type, e.g. a cross-reference `"[Lk. 3:1] (A)"`. Not part of the verse text (not copied, not searched). Can be hidden in Settings. |
 | `tags` | no | List of short lines printed under the verse in small italics, e.g. `["Doctrine: …"]`. Can be hidden in Settings. |

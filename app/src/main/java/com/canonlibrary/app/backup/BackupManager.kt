@@ -73,7 +73,7 @@ class BackupManager(private val db: CanonDatabase, private val settings: Setting
         val dao = db.annotationDao()
         val file = BackupFile(
             exportedAt = Instant.now().toString(),
-            app = "Canon $appVersion",
+            app = "Gospel $appVersion",
             preferences = settings.snapshot(),
             bookmarks = dao.getBookmarks().map { BackupBookmark(it.uid, BackupRef.of(it.ref), it.createdAt) },
             notes = dao.getNotes().map { BackupNote(it.uid, BackupRef.of(it.ref), it.body, it.createdAt, it.updatedAt) },
@@ -86,10 +86,10 @@ class BackupManager(private val db: CanonDatabase, private val settings: Setting
         val file = try {
             json.decodeFromString(BackupFile.serializer(), text.removePrefix("﻿"))
         } catch (e: Exception) {
-            throw BackupException("This file is not a Canon backup (it could not be read).")
+            throw BackupException("This file is not a Gospel backup (it could not be read).")
         }
-        if (file.format != BackupFile.FORMAT) throw BackupException("This file is not a Canon backup.")
-        if (file.formatVersion > 1) throw BackupException("This backup was made by a newer version of Canon.")
+        if (file.format != BackupFile.FORMAT) throw BackupException("This file is not a Gospel backup.")
+        if (file.formatVersion > 1) throw BackupException("This backup was made by a newer version of Gospel.")
         return file
     }
 

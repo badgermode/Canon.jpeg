@@ -32,7 +32,7 @@ class AnnotationTest {
     }
 
     @Test fun bookmarkToggles() = runBlocking {
-        val r = ref("true-testament-v7.6-en", "Romans", 8, "3")
+        val r = ref(LibraryTest.LETTERS, "Romans", 8, "3")
         assertTrue(c.annotations.toggleBookmark(r))
         assertEquals(setOf("3"), c.annotations.chapterAnnotations(r.collectionUid, "Romans", 8).first().bookmarks)
         assertEquals(1, c.annotations.bookmarks().first().size)
@@ -41,7 +41,7 @@ class AnnotationTest {
     }
 
     @Test fun highlightCanBeChangedAndRemoved() = runBlocking {
-        val r = ref("true-testament-v7.6-en", "Galatians", 2, "1")
+        val r = ref(LibraryTest.LETTERS, "Galatians", 2, "1")
         c.annotations.setHighlight(r, HighlightColor.OLIVE)
         assertEquals(HighlightColor.OLIVE, c.annotations.chapterAnnotations(r.collectionUid, "Galatians", 2).first().highlights["1"])
         c.annotations.setHighlight(r, HighlightColor.BLUE)
@@ -67,14 +67,14 @@ class AnnotationTest {
     }
 
     @Test fun removingACollectionKeepsItsAnnotationsAsOrphans() = runBlocking {
-        val r = ref("true-testament-v7.6-grc", "Evangelion", 1, "1")
+        val r = ref(LibraryTest.LETTERS, "Romans", 8, "3")
         c.annotations.toggleBookmark(r)
-        c.annotations.saveNote(null, r, "On the Greek.")
+        c.annotations.saveNote(null, r, "On Romans.")
         c.annotations.setHighlight(r, HighlightColor.AMBER)
-        val gr = c.library.collection("true-testament-v7.6-grc")!!
-        c.library.deleteCollection(gr.id)
+        val letters = c.library.collection(LibraryTest.LETTERS)!!
+        c.library.deleteCollection(letters.id)
 
-        assertNull(c.library.collection(gr.uid))
+        assertNull(c.library.collection(letters.uid))
         val bm = c.annotations.bookmarks().first().single()
         assertTrue(bm.orphaned)
         assertEquals(r.verseText, bm.ref.verseText) // snapshot survives
@@ -83,14 +83,16 @@ class AnnotationTest {
         assertEquals(1, groups.size)
         assertEquals(3, groups.single().count)
 
-        // Move them onto the English collection: they attach to the same reference there.
-        val en = c.library.collection("true-testament-v7.6-en")!!
-        c.annotations.moveAnnotations(gr.uid, en)
+        // Move them onto another text that has the same verse: they attach to it there.
+        val json = """{ "collection": { "name": "Another Romans" }, "books": [
+            { "name": "Romans", "chapters": [ { "number": 8, "verses": [ { "number": 3, "text": "For what the law could not do…" } ] } ] } ] }"""
+        val other = c.writer.write(JsonImporter.parse(json), SourceType.JSON, "romans.json", preferredUid = null)
+        c.annotations.moveAnnotations(letters.uid, other)
         assertTrue(c.annotations.orphanGroups().first().isEmpty())
-        val ann = c.annotations.chapterAnnotations(en.uid, "Evangelion", 1).first()
-        assertEquals(setOf("1"), ann.bookmarks)
-        assertEquals(HighlightColor.AMBER, ann.highlights["1"])
-        assertEquals(1, ann.notes["1"]!!.size)
+        val ann = c.annotations.chapterAnnotations(other.uid, "Romans", 8).first()
+        assertEquals(setOf("3"), ann.bookmarks)
+        assertEquals(HighlightColor.AMBER, ann.highlights["3"])
+        assertEquals(1, ann.notes["3"]!!.size)
     }
 
     @Test fun reinstallingABuiltInTextReattachesAnnotations() = runBlocking {
@@ -105,13 +107,13 @@ class AnnotationTest {
     }
 
     @Test fun importingAnotherVersionNeverOverwritesExisting() = runBlocking {
-        val json = """{ "collection": { "id": "true-testament-v7.6-en", "name": "True Testament" }, "books": [
+        val json = """{ "collection": { "id": "${LibraryTest.EVANGELION}", "name": "Evangelion" }, "books": [
             { "name": "Evangelion", "chapters": [ { "number": 1, "verses": [ { "number": 1, "text": "A different wording." } ] } ] } ] }"""
-        val saved = c.writer.write(JsonImporter.parse(json), SourceType.JSON, "tt.json", preferredUid = "true-testament-v7.6-en")
+        val saved = c.writer.write(JsonImporter.parse(json), SourceType.JSON, "ev.json", preferredUid = LibraryTest.EVANGELION)
         // a separate collection with its own id and a distinguishable name
-        assertEquals("true-testament-v7.6-en~2", saved.uid)
-        assertEquals("True Testament (2)", saved.name)
-        assertEquals(1521, c.library.collection("true-testament-v7.6-en")!!.verseCount)
+        assertEquals("${LibraryTest.EVANGELION}~2", saved.uid)
+        assertEquals("Evangelion (2)", saved.name)
+        assertEquals(558, c.library.collection(LibraryTest.EVANGELION)!!.verseCount)
         assertEquals(4, c.library.collections().size)
     }
 }

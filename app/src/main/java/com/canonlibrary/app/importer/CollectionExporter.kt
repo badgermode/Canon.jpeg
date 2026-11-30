@@ -11,7 +11,7 @@ import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
 
 /**
- * Writes an installed collection back out in the Canon JSON import format, so a
+ * Writes an installed collection back out in the app's JSON import format, so a
  * text imported from PDF can be backed up, corrected by hand and re-imported.
  */
 class CollectionExporter(private val db: CanonDatabase) {

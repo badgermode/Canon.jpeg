@@ -46,6 +46,6 @@ class WidgetCardTest {
         setContext(ApplicationProvider.getApplicationContext())
         setAppWidgetSize(DpSize(250.dp, 110.dp))
         provideComposable { DailyVerseCard(null) }
-        onNode(hasText("Open Canon to prepare your library.")).assertExists()
+        onNode(hasText("Open Gospel to prepare your library.")).assertExists()
     }
 }

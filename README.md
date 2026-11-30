@@ -1,4 +1,6 @@
-# Canon
+# Gospel
+
+<img src="tools/icon/chi-rho-source.png" width="56" align="right" alt="Chi-Rho">
 
 A private, offline library of sacred texts for Android: read, search, bookmark,
 annotate and highlight; open a random verse; keep a daily-verse card on the home
@@ -26,7 +28,7 @@ with no account, no network access, no ads and no tracking.
 3. [Install the APK on your phone](#install-the-apk-on-your-phone)
 4. [Build the APK yourself](#build-the-apk-yourself)
 5. [Signing and updating](#signing-and-updating)
-6. [Using Canon](#using-canon)
+6. [Using Gospel](#using-gospel)
 7. [Adding texts (PDF and JSON)](#adding-texts-pdf-and-json)
 8. [Your data, backups and privacy](#your-data-backups-and-privacy)
 9. [The daily-verse widget](#the-daily-verse-widget)
@@ -54,14 +56,20 @@ with no account, no network access, no ads and no tracking.
 
 ## Built-in texts
 
-Canon ships with the texts converted from the two PDFs supplied for this project.
+Gospel ships with the texts converted from the two PDFs supplied for this project.
 They are installed on first launch and are ready immediately.
 
 | Collection | Contents | Verses |
 |---|---|---|
-| **True Testament** (English) | *The Restored Marcionite Canon*, Seventh Edition (v7.6), W. C. Muenchow IV: Evangelion and the ten letters of Paul (11 books, 88 chapters), with section headings, the Orthodox cross-reference and attestation mark printed with each verse (e.g. `[Lk. 3:1] (A)`), doctrine marks, book and chapter introductions, chapter summaries and the verse commentary. | 1,521 |
-| **True Testament (Greek)** | The Greek printed under every verse of the same edition, as a separate collection with identical numbering, so you can switch between English and Greek at the same verse. | 1,521 |
+| **Evangelion** | The Evangelion (16 chapters) from *True Testament: The Restored Marcionite Canon*, Seventh Edition (v7.6), W. C. Muenchow IV. | 558 |
+| **Letters** | The ten letters of Paul from the same edition: Galatians, 1 & 2 Corinthians, Romans, 1 & 2 Thessalonians, Laodiceans (Ephesians), Colossians, Philippians, Philemon (72 chapters). | 963 |
 | **The Marcionite Psalter** | Core Psalms (25) and Secondly Psalms (28), World English Bible text, with each psalm's title, themes and description; psalm numbers as in the WEB. | 766 |
+
+Evangelion and Letters are separate collections, so each can be chosen, searched,
+drawn from for a random verse and used for the widget on its own. Both keep the
+edition's section headings, the Orthodox cross-reference and attestation mark printed
+with each verse (e.g. `[Lk. 3:1] (A)`), doctrine marks, book and chapter introductions,
+chapter summaries and the verse commentary. The Greek printed in the PDF is not included.
 
 How these were extracted and checked is described in
 [docs/EXTRACTION_REPORT.md](docs/EXTRACTION_REPORT.md). In short: every verse was
@@ -74,10 +82,10 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-A ready-built, signed APK is in this repository: **[`apk/Canon-1.0.0.apk`](apk/Canon-1.0.0.apk)**
+A ready-built, signed APK is in this repository: **[`apk/Gospel-1.1.0.apk`](apk/Gospel-1.1.0.apk)**
 (or build your own — see below). Android 8.0 or newer is required.
 
-1. **Get the APK onto the phone** — either open `apk/Canon-1.0.0.apk` on GitHub in the
+1. **Get the APK onto the phone** — either open `apk/Gospel-1.1.0.apk` on GitHub in the
    phone's browser and tap the download button, or download it on a computer and copy
    it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
@@ -86,11 +94,17 @@ A ready-built, signed APK is in this repository: **[`apk/Canon-1.0.0.apk`](apk/C
    browser you used). Allow it, go back, and tap **Install**.
 4. Play Protect may say it doesn't recognise the developer — that is expected for a
    personal app. Choose **Install anyway**.
-5. Open **Canon**. The first launch takes a few seconds while the built-in library is
+5. Open **Gospel**. The first launch takes a few seconds while the built-in library is
    prepared.
 
 To add the widget: long-press an empty part of the home screen → **Widgets** →
-**Canon** → drag **Daily verse** onto the home screen. Resize it as you like.
+**Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
+
+**Updating from version 1.0.0** (when the app was called Canon): install the new APK over
+the old one. The app is renamed, gets its new icon, and on first start replaces the old
+"True Testament" and "True Testament (Greek)" collections with Evangelion and Letters.
+Bookmarks, notes and highlights move to the matching collection automatically, and your
+reading position is kept.
 
 ## Build the APK yourself
 
@@ -124,7 +138,9 @@ rule would only show up as a crash on the phone.
 ## Signing and updating
 
 Android only installs an update over an existing app if both are signed with **the
-same key**. This project contains a personal key for that purpose:
+same key**. This project contains a personal key for that purpose (the app's internal ID,
+`com.canonlibrary.app`, also never changes — that is why renaming the app to Gospel
+did not break updates):
 
 ```
 keystore/canon-personal.jks        ← the key
@@ -147,7 +163,7 @@ practice to raise `versionCode` (and `versionName`) in `app/build.gradle.kts` fo
 release, but an equal version code also installs as an update; only a *lower* one is
 refused.
 
-## Using Canon
+## Using Gospel
 
 - **Continue reading** reopens where you left off (the last verse you tapped, or the
   verse at the top of the screen when you left).
@@ -155,7 +171,7 @@ refused.
   (e.g. *Evangelion 4*) for the same picker. Chapter and verse numbers are exactly the
   text's own (Psalm 3, 4, 5, 6, 11…; verse 25a).
 - **Switch translation**: the 文A icon in the reader, or *Reading* on the home screen.
-  Canon keeps the same book, chapter and verse when the other text has them.
+  Gospel keeps the same book, chapter and verse when the other text has them.
 - **Tap a verse** for its actions. Tap it again (or swipe the panel down) to close.
   Verses with a note show a small note mark; bookmarked verses a small ribbon.
 - **Text size, font, line spacing, theme**: the *TT* icon in the reader, or Settings.
@@ -166,7 +182,7 @@ refused.
 ## Adding texts (PDF and JSON)
 
 Library → **Import PDF** or **Import JSON**, choose a file with the system file
-picker, and Canon reads it **on the phone**. You then see a review screen with the name
+picker, and Gospel reads it **on the phone**. You then see a review screen with the name
 (editable), the books, chapters and verses found, and any warnings. Nothing is added
 until you tap **Import**; a failed or cancelled import adds nothing. Each import becomes
 a new, separate collection — existing texts and annotations are never changed. The
@@ -219,7 +235,7 @@ format (Library → ⋮ → Export as JSON), corrected in a text editor and impo
   phone's local date). The choice is saved, so closing the app or restarting the phone
   doesn't change it.
 - A new verse is chosen on the next day. Android does not guarantee background work at
-  an exact time (phones save battery by delaying it), so Canon combines a job shortly
+  an exact time (phones save battery by delaying it), so Gospel combines a job shortly
   after midnight, an hourly check, and a check whenever the app is opened, the phone
   restarts or the clock/time zone changes. In practice the new verse appears soon after
   midnight, or as soon as the phone wakes.
@@ -240,9 +256,10 @@ app/src/main/java/com/canonlibrary/app/
   widget/          daily-verse logic, Glance widget, scheduling (WorkManager)
   ui/              Jetpack Compose screens, navigation, theme
   util/            search normalisation
-app/src/main/assets/library/   the built-in texts (Canon JSON)
+app/src/main/assets/library/   the built-in texts (in the JSON import format)
 app/src/test/                  unit, integration and UI tests (Robolectric)
 tools/pdf-extraction/          the development-time extraction pipeline (Python)
+tools/icon/                    the Chi-Rho source image and the icon generator
 docs/                          JSON format, extraction report, screenshots, examples
 keystore/                      personal signing key (see "Signing and updating")
 apk/                           a ready-built release APK
@@ -258,13 +275,14 @@ Kotlin 2.4, Gradle 9.9 (via the wrapper).
 ./gradlew testDebugUnitTest
 ```
 
-52 tests run on the JVM (with Robolectric providing Android), covering: the built-in
+53 tests run on the JVM (with Robolectric providing Android), covering: the built-in
 library against the editions' own counts; spot-checked verses; numbering
 peculiarities; no duplicate or empty verses; chapter navigation across books;
 translation switching; statistical uniformity of the random verse; search; bookmarks,
 notes and highlights; orphaned annotations and moving them; re-attachment on reinstall;
-backup and idempotent restore; the daily verse across days, restarts and translation
-changes; the widget's layout; PDF import of both supplied PDFs (compared word for word),
+backup and idempotent restore; the upgrade from 1.0.0 (collections replaced,
+annotations and reading position carried over); the daily verse across days, restarts
+and translation changes; the widget's layout; PDF import of both supplied PDFs (compared word for word),
 of a synthetic two-column Bible, and refusal of scanned/invalid/unnumbered files; JSON
 import and its error messages; the example files; and the main UI journeys (reading,
 annotating, search, random verse, library, settings, dark theme, widget deep link,
@@ -287,8 +305,9 @@ Regenerating the built-in texts from the PDFs: see
 
 ## Licences
 
-- **True Testament**, Seventh Edition (v7.6) © 2026 True Testament Publishing, licensed
-  CC BY-NC-ND 4.0 (truetestament.org). Included for personal, non-commercial use.
+- **Evangelion** and **Letters**: from *True Testament*, Seventh Edition (v7.6) © 2026
+  True Testament Publishing, licensed CC BY-NC-ND 4.0 (truetestament.org). Included for
+  personal, non-commercial use.
 - **The Marcionite Psalter**: compiled from the World English Bible (public domain).
 - **EB Garamond** © 2010–2012 Georg Duffner, SIL Open Font License 1.1
   (`app/src/main/assets/licenses/EB-Garamond-OFL.txt`).

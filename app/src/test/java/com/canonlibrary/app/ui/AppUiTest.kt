@@ -132,7 +132,7 @@ class AppUiTest {
         shot("04-reader-with-annotations")
 
         // reading position follows the selected verse
-        assertEquals(ReadingPosition("true-testament-v7.6-en", "Evangelion", 1, "2"), runBlocking { c.settings.position.first() })
+        assertEquals(ReadingPosition(com.canonlibrary.app.data.LibraryTest.EVANGELION, "Evangelion", 1, "2"), runBlocking { c.settings.position.first() })
 
         // next chapter
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Evangelion 2"))
@@ -188,7 +188,7 @@ class AppUiTest {
     }
 
     @Test fun readingPositionSurvivesARestart() {
-        runBlocking { c.settings.setPosition(ReadingPosition("true-testament-v7.6-en", "Romans", 8, "3")) }
+        runBlocking { c.settings.setPosition(ReadingPosition(com.canonlibrary.app.data.LibraryTest.LETTERS, "Romans", 8, "3")) }
         compose.setContent { Host() }
         waitForText("Continue reading")
         waitForText("Romans 8:3")

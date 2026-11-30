@@ -1,6 +1,6 @@
 # Extraction report: the supplied PDFs
 
-This documents how the two supplied PDFs were inspected, converted into Canon's
+This documents how the two supplied PDFs were inspected, converted into the app's
 built-in texts, and verified. The detailed machine-generated reports are in
 [`extraction/true-testament-report.md`](extraction/true-testament-report.md) and
 [`extraction/psalter-report.md`](extraction/psalter-report.md); the scripts are in
@@ -79,13 +79,12 @@ report.
 
 ### What was imported
 
-- **True Testament (English)**: verse text; section headings; the Orthodox reference +
-  attestation mark (as the verse's *marker*); doctrine marks (as *tags*); book and
-  chapter introductions; chapter summaries (printed wording, line by line); the 538
-  footnote commentaries, attached to the verses they discuss.
-- **True Testament (Greek)**: the Greek verse text, as its own collection with the same
-  books, chapters and verse labels (the edition states there is exactly one Greek verse
-  for every English verse).
+- **True Testament**, as two collections: **Evangelion** (1 book, 16 chapters, 558
+  verses) and **Letters** (the ten letters of Paul, 72 chapters, 963 verses). For each
+  verse: text; section headings; the Orthodox reference + attestation mark (as the verse's
+  *marker*); doctrine marks (as *tags*); book and chapter introductions; chapter summaries
+  (printed wording, line by line); the 538 footnote commentaries, attached to the verses
+  they discuss.
 - **Psalter**: verse text with poetic lines; psalm title; themes and description (as the
   chapter introduction). Each section is a book; psalms keep their WEB numbers.
 
@@ -93,7 +92,9 @@ report.
 
 Front matter, the end-of-book essays, the "Doctrines" index and the "Patristic
 Witnesses" table are editorial reference material rather than scripture text; they
-remain in the original PDF. Running headers and page numbers were dropped.
+remain in the original PDF. Running headers and page numbers were dropped. The Greek
+printed under every verse is recognised by its typography — so it can never be mistaken
+for English text — but is not included.
 
 ## 4. Verification
 
@@ -102,15 +103,15 @@ remain in the original PDF. Running headers and page numbers were dropped.
    88 chapters the extracted verse count *and* the A/P counts match the printed summary
    (table in the detailed report). The total is **1,521**, exactly the number stated in
    the edition's note on the Greek text.
-2. **Against a second PDF engine.** Every extracted verse — label, complete text,
-   marker, and (for the True Testament) the Greek that follows — was found verbatim and
-   in reading order in the output of poppler's `pdftotext`, an independent
-   implementation: **1,521/1,521** True Testament verses and **766/766** Psalter verses.
+2. **Against a second PDF engine.** Every extracted verse — label, complete text and
+   marker — was found verbatim and in reading order in the output of poppler's
+   `pdftotext`, an independent implementation: **1,521/1,521** True Testament verses
+   (Evangelion 558 + Letters 963) and **766/766** Psalter verses.
 3. **Psalter completeness.** Each psalm's verses run 1…n without gaps, and n equals the
    standard WEB verse count for that psalm (total 766).
 4. **Structure checks.** No duplicate labels, no empty verses, every chapter starts at
-   its first verse, Greek present for every verse, every commentary note points to an
-   existing verse.
+   its first verse, every verse block complete (its Greek line found, though not kept),
+   every commentary note points to an existing verse.
 5. **Independent re-import.** The app's own PDF importer (a different, generic
    implementation, PdfBox-Android) was run on both PDFs in the test suite and produced
    identical references and identical text for every verse.

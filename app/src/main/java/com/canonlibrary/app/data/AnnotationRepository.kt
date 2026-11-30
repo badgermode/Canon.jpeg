@@ -134,6 +134,16 @@ class AnnotationRepository(private val db: CanonDatabase, private val library: L
         dao.moveHighlights(fromUid, to.uid, to.name)
     }
 
+    /** Moves the annotations of the given books only (used when a text is split into several). */
+    suspend fun moveAnnotationsOfBooks(fromUid: String, to: CollectionEntity, books: List<String>) {
+        if (books.isEmpty()) return
+        db.withTransaction {
+            dao.moveBookmarksOfBooks(fromUid, to.uid, to.name, books)
+            dao.moveNotesOfBooks(fromUid, to.uid, to.name, books)
+            dao.moveHighlightsOfBooks(fromUid, to.uid, to.name, books)
+        }
+    }
+
     suspend fun renameCollectionIn(uid: String, name: String) = db.withTransaction {
         dao.renameInBookmarks(uid, name)
         dao.renameInNotes(uid, name)

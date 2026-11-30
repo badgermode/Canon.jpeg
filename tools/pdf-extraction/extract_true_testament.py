@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
 Extract "True Testament: The Restored Marcionite Canon" (Seventh Edition,
-v7.6, print edition with Greek) into two Canon JSON collections:
+v7.6, print edition with Greek) into two JSON collections for the app:
 
-  * True Testament          (English reading text, with headings, the
-                             Orthodox reference + attestation marker,
-                             doctrine marks, chapter/book introductions
-                             and the verse commentary footnotes)
-  * True Testament (Greek)  (the Greek verse printed under every English verse)
+  * Evangelion  (the Evangelion)
+  * Letters     (the ten letters of Paul: Galatians … Philemon)
+
+Both carry the English reading text with its section headings, the Orthodox
+reference + attestation marker, doctrine marks, book and chapter introductions,
+chapter summaries and the verse commentary footnotes. The Greek printed under
+every verse is recognised (so it can never leak into the English) but is not
+exported.
 
 How the PDF is laid out (verified by inspecting fonts, sizes and colours):
 
@@ -544,15 +547,15 @@ def main() -> int:
     # ---- build JSON -----------------------------------------------------
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    description = ("The Restored Marcionite Canon (the Evangelion and the ten letters of Paul), "
-                   "by W. C. Muenchow IV. Seventh Edition, v7.6 (print edition with Greek). "
-                   "© 2026 True Testament Publishing. Licensed CC BY-NC-ND 4.0. truetestament.org")
-    en_books, gr_books = [], []
+    source_note = ("from True Testament: The Restored Marcionite Canon, by W. C. Muenchow IV. "
+                   "Seventh Edition, v7.6. © 2026 True Testament Publishing. Licensed CC BY-NC-ND 4.0. "
+                   "truetestament.org")
+    en_books = []
     for book in ex.books:
         name = book["name"]
-        en_ch, gr_ch = [], []
+        en_ch = []
         for ch in book["chapters"]:
-            verses_en, verses_gr = [], []
+            verses_en = []
             for v in ch["verses"]:
                 e = {"number": v["number"], "text": v["text"]}
                 if v["heading"]:
@@ -562,7 +565,6 @@ def main() -> int:
                 if v["tags"]:
                     e["tags"] = v["tags"]
                 verses_en.append(e)
-                verses_gr.append({"number": v["number"], "text": v["greek"]})
             c_en = {"number": ch["number"]}
             if ch.get("intro"):
                 c_en["intro"] = ch["intro"]
@@ -577,35 +579,33 @@ def main() -> int:
             if notes:
                 c_en["commentary"] = notes
             en_ch.append(c_en)
-            gr_ch.append({"number": ch["number"], "verses": verses_gr})
         b_en = {"name": name, "abbreviation": BOOK_ABBREVIATIONS.get(name, name)}
         intro = book_intro_text(book["intro_lines"])
         if intro:
             b_en["intro"] = intro
         b_en["chapters"] = en_ch
         en_books.append(b_en)
-        gr_books.append({"name": name, "abbreviation": BOOK_ABBREVIATIONS.get(name, name),
-                         "chapters": gr_ch})
 
     source = Path(args.pdf).name
-    en = {"format": "canon-collection", "formatVersion": 1,
-          "collection": {"id": "true-testament-v7.6-en", "name": "True Testament",
-                         "abbreviation": "TT", "language": "en",
-                         "edition": "Seventh Edition (v7.6)", "description": description,
-                         "source": source},
-          "books": en_books}
-    gr = {"format": "canon-collection", "formatVersion": 1,
-          "collection": {"id": "true-testament-v7.6-grc", "name": "True Testament (Greek)",
-                         "abbreviation": "TT-GR", "language": "grc",
-                         "edition": "Greek reading text printed in v7.6",
-                         "description": "The Greek True Testament as printed under each verse of "
-                                        "the English Seventh Edition (v7.6): built on Nestle 1904, "
-                                        "following the early witnesses where they quote Marcion's "
-                                        "text. " + description.split(". ", 1)[1],
-                         "source": source},
-          "books": gr_books}
-    (outdir / "true-testament-en.json").write_text(json.dumps(en, ensure_ascii=False, indent=1))
-    (outdir / "true-testament-grc.json").write_text(json.dumps(gr, ensure_ascii=False, indent=1))
+    evangelion_books = [b for b in en_books if b["name"] == "Evangelion"]
+    letter_books = [b for b in en_books if b["name"] != "Evangelion"]
+    if len(evangelion_books) != 1 or len(letter_books) != 10:
+        problems.append(f"expected 1 Evangelion and 10 letters, found {len(evangelion_books)} and {len(letter_books)}")
+    collections = {
+        "true-testament-evangelion.json": {
+            "id": "true-testament-v7.6-evangelion", "name": "Evangelion", "abbreviation": "Ev",
+            "description": "The Evangelion, " + source_note, "books": evangelion_books},
+        "true-testament-letters.json": {
+            "id": "true-testament-v7.6-letters", "name": "Letters", "abbreviation": "Ltr",
+            "description": "The ten letters of Paul (the Apostolikon), " + source_note, "books": letter_books},
+    }
+    for filename, c in collections.items():
+        doc = {"format": "canon-collection", "formatVersion": 1,
+               "collection": {"id": c["id"], "name": c["name"], "abbreviation": c["abbreviation"],
+                              "language": "en", "edition": "True Testament, Seventh Edition (v7.6)",
+                              "description": c["description"], "source": source},
+               "books": c["books"]}
+        (outdir / filename).write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
     # ---- report ---------------------------------------------------------
     n_notes = sum(len(b["_footnotes"]) for b in ex.books)

@@ -32,7 +32,7 @@ class WidgetScreenshotTest {
     }
 
     private val verse = DailyVerse(
-        date = "2026-12-01", collectionUid = "true-testament-v7.6-en", collectionName = "True Testament",
+        date = "2026-12-01", collectionUid = "true-testament-v7.6-evangelion", collectionName = "Evangelion",
         bookName = "Evangelion", chapter = 6, verseLabel = "28",
         reference = "Evangelion 6:28",
         text = "Whoever listens to you listens to me. Whoever rejects you rejects me. And whoever rejects me rejects the one who sent me.",

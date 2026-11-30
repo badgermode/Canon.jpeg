@@ -8,7 +8,7 @@ the built-in texts can be audited or regenerated.
 | Script | Purpose |
 |---|---|
 | `pdfspans.py` | Reads every text span with font, size, colour and position (PyMuPDF). |
-| `extract_true_testament.py` | True Testament v7.6 → `true-testament-en.json` + `true-testament-grc.json`, with a chapter-by-chapter check against the printed chapter summaries. |
+| `extract_true_testament.py` | True Testament v7.6 → `true-testament-evangelion.json` + `true-testament-letters.json` (the Greek is recognised so it never leaks into the English, but is not exported), with a chapter-by-chapter check against the printed chapter summaries. |
 | `extract_psalter.py` | The Marcionite Psalter → `marcionite-psalter.json`, preserving poetic lines. |
 | `crosscheck_poppler.py` | Confirms every extracted verse verbatim with poppler's `pdftotext`. |
 | `run_all.sh` | Runs everything and writes the reports to `docs/extraction/`. |

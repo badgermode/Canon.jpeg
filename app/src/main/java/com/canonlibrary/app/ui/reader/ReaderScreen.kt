@@ -134,7 +134,11 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
     val content = ready?.content
     val title = content?.let { Refs.chapterTitle(it.book.name, it.book.chapterLabel, it.chapter.number) } ?: ""
     val subtitle = content?.let {
-        if (it.book.chapterLabel != null) "${it.book.name} · ${it.collection.name}" else it.collection.name
+        when {
+            it.collection.name.equals(it.book.name, ignoreCase = true) -> null
+            it.book.chapterLabel != null -> "${it.book.name} · ${it.collection.name}"
+            else -> it.collection.name
+        }
     }
 
     Scaffold(

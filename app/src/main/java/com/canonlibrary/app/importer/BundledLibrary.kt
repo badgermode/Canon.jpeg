@@ -64,5 +64,15 @@ class BundledLibrary(
 
     companion object {
         const val DIR = "library"
+
+        /**
+         * Built-in texts shipped by earlier versions that later versions replaced, with
+         * their replacements. Version 1.1 split the True Testament into "Evangelion" and
+         * "Letters" and dropped the Greek.
+         */
+        val RETIRED: Map<String, List<String>> = mapOf(
+            "true-testament-v7.6-en" to listOf("true-testament-v7.6-evangelion", "true-testament-v7.6-letters"),
+            "true-testament-v7.6-grc" to listOf("true-testament-v7.6-evangelion", "true-testament-v7.6-letters"),
+        )
     }
 }

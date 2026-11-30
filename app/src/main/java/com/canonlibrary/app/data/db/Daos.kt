@@ -212,6 +212,15 @@ interface AnnotationDao {
     @Query("UPDATE OR IGNORE highlights SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid")
     suspend fun moveHighlights(fromUid: String, toUid: String, toName: String)
 
+    @Query("UPDATE OR IGNORE bookmarks SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid AND bookName IN (:books)")
+    suspend fun moveBookmarksOfBooks(fromUid: String, toUid: String, toName: String, books: List<String>)
+
+    @Query("UPDATE notes SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid AND bookName IN (:books)")
+    suspend fun moveNotesOfBooks(fromUid: String, toUid: String, toName: String, books: List<String>)
+
+    @Query("UPDATE OR IGNORE highlights SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid AND bookName IN (:books)")
+    suspend fun moveHighlightsOfBooks(fromUid: String, toUid: String, toName: String, books: List<String>)
+
     @Query("UPDATE bookmarks SET collectionName = :name WHERE collectionUid = :uid")
     suspend fun renameInBookmarks(uid: String, name: String)
 

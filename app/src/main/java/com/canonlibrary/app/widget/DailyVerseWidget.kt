@@ -100,7 +100,7 @@ fun DailyVerseCard(verse: DailyVerse?) {
         ) {
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "CANON  ·  DAILY VERSE",
+                    text = "GOSPEL  ·  DAILY VERSE",
                     style = TextStyle(color = Muted, fontSize = 10.sp, fontFamily = FontFamily.Serif),
                     modifier = GlanceModifier.defaultWeight(),
                 )
@@ -117,7 +117,7 @@ fun DailyVerseCard(verse: DailyVerse?) {
             if (verse == null) {
                 Box(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.CenterStart) {
                     Text(
-                        text = "Open Canon to prepare your library.",
+                        text = "Open Gospel to prepare your library.",
                         style = TextStyle(color = Ink, fontSize = 15.sp, fontFamily = FontFamily.Serif, fontStyle = FontStyle.Italic),
                     )
                 }

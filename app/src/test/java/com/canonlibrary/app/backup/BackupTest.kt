@@ -22,7 +22,7 @@ class BackupTest {
 
     @Test fun backupRestoresIntoAFreshInstallAndIsIdempotent() = runBlocking {
         val a = TestEnv.withLibrary(context)
-        val en = a.library.collection("true-testament-v7.6-en")!!
+        val en = a.library.collection(com.canonlibrary.app.data.LibraryTest.LETTERS)!!
         val v = a.library.findVerse(en.id, "Romans", 8, "3")!!
         val ref = VerseRefColumns(en.uid, en.name, v.bookName, v.bookOrdinal, v.chapterNumber, v.verse.label, v.verse.seq, v.verse.text)
         a.annotations.toggleBookmark(ref)

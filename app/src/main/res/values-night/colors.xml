@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="parchment">#1B1916</color>
+    <color name="ink">#EAE2D3</color>
+    <color name="widget_bg">#24211D</color>
+    <color name="widget_ink">#EAE2D3</color>
+    <color name="widget_muted">#B4A58F</color>
+</resources>

@@ -1,0 +1,128 @@
+package com.canonlibrary.app.importer
+
+import androidx.room.withTransaction
+import com.canonlibrary.app.data.db.BookEntity
+import com.canonlibrary.app.data.db.CanonDatabase
+import com.canonlibrary.app.data.db.ChapterEntity
+import com.canonlibrary.app.data.db.CollectionEntity
+import com.canonlibrary.app.data.db.CommentaryEntity
+import com.canonlibrary.app.data.db.VerseEntity
+import com.canonlibrary.app.util.TextNormalizer
+import java.util.UUID
+
+/** Writes a reviewed [ParsedCollection] into the library as a new, separate collection. */
+class LibraryWriter(private val db: CanonDatabase) {
+
+    private val dao = db.libraryDao()
+
+    /**
+     * @param preferredUid stable identifier to use if it is not already taken (for
+     *   bundled texts and re-imports, so existing annotations re-attach automatically).
+     */
+    suspend fun write(
+        parsed: ParsedCollection,
+        sourceType: String,
+        sourceName: String?,
+        preferredUid: String?,
+        now: Long = System.currentTimeMillis(),
+    ): CollectionEntity {
+        require(parsed.canImport) { "Collection has blocking errors" }
+        return db.withTransaction {
+            val existing = dao.getCollections()
+            val uids = existing.map { it.uid }.toSet()
+            val base = preferredUid?.takeIf { it.isNotBlank() } ?: ("c-" + UUID.randomUUID().toString())
+            var uid = base
+            var n = 2
+            while (uid in uids) uid = "$base~${n++}"
+
+            val names = existing.map { it.name.lowercase() }.toSet()
+            var name = parsed.meta.name.trim()
+            if (name.lowercase() in names) {
+                var k = 2
+                while ("$name ($k)".lowercase() in names) k++
+                name = "$name ($k)"
+            }
+
+            val collection = CollectionEntity(
+                uid = uid,
+                name = name,
+                abbreviation = parsed.meta.abbreviation,
+                language = parsed.meta.language,
+                edition = parsed.meta.edition,
+                description = parsed.meta.description,
+                sourceName = sourceName ?: parsed.meta.source,
+                sourceType = sourceType,
+                importedAt = now,
+                bookCount = parsed.books.size,
+                chapterCount = parsed.chapterCount,
+                verseCount = parsed.verseCount,
+            )
+            val collectionId = dao.insertCollection(collection)
+            var chapterSeq = 0
+            var verseSeq = 0
+            parsed.books.forEachIndexed { bi, book ->
+                val bookId = dao.insertBook(
+                    BookEntity(
+                        collectionId = collectionId,
+                        ordinal = bi,
+                        name = book.name.trim(),
+                        abbreviation = book.abbreviation,
+                        chapterLabel = book.chapterLabel,
+                        intro = book.intro,
+                        chapterCount = book.chapters.size,
+                        verseCount = book.chapters.sumOf { it.verses.size },
+                    ),
+                )
+                book.chapters.forEachIndexed { ci, ch ->
+                    val chapterId = dao.insertChapter(
+                        ChapterEntity(
+                            collectionId = collectionId,
+                            bookId = bookId,
+                            ordinal = ci,
+                            seq = chapterSeq++,
+                            number = ch.number,
+                            title = ch.title,
+                            intro = ch.intro,
+                            summary = ch.summary,
+                            verseCount = ch.verses.size,
+                        ),
+                    )
+                    val verses = ch.verses.mapIndexed { vi, v ->
+                        VerseEntity(
+                            collectionId = collectionId,
+                            bookId = bookId,
+                            chapterId = chapterId,
+                            seq = verseSeq++,
+                            ordinal = vi,
+                            number = v.number,
+                            label = v.label,
+                            text = v.text,
+                            heading = v.heading?.takeIf { it.isNotBlank() },
+                            marker = v.marker?.takeIf { it.isNotBlank() },
+                            tags = v.tags.filter { it.isNotBlank() }.joinToString("\n").ifBlank { null },
+                            searchText = TextNormalizer.normalize(v.text),
+                        )
+                    }
+                    if (verses.isNotEmpty()) dao.insertVerses(verses)
+                    val ordinalOf = ch.verses.withIndex().associate { (i, v) -> v.label to i }
+                    val notes = ch.commentary.mapIndexedNotNull { i, c ->
+                        val from = ordinalOf[c.from] ?: return@mapIndexedNotNull null
+                        val to = ordinalOf[c.to] ?: return@mapIndexedNotNull null
+                        CommentaryEntity(
+                            collectionId = collectionId,
+                            chapterId = chapterId,
+                            ordinal = i,
+                            fromOrdinal = minOf(from, to),
+                            toOrdinal = maxOf(from, to),
+                            fromLabel = c.from,
+                            toLabel = c.to,
+                            text = c.text,
+                        )
+                    }
+                    if (notes.isNotEmpty()) dao.insertCommentary(notes)
+                }
+            }
+            collection.copy(id = collectionId)
+        }
+    }
+}

@@ -1,0 +1,108 @@
+package com.canonlibrary.app
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import com.canonlibrary.app.backup.BackupManager
+import com.canonlibrary.app.data.AnnotationRepository
+import com.canonlibrary.app.data.LibraryRepository
+import com.canonlibrary.app.data.SettingsRepository
+import com.canonlibrary.app.data.db.CanonDatabase
+import com.canonlibrary.app.importer.BundledLibrary
+import com.canonlibrary.app.importer.CollectionExporter
+import com.canonlibrary.app.importer.LibraryWriter
+import com.canonlibrary.app.importer.pdf.PdfImporter
+import com.canonlibrary.app.util.TextNormalizer
+import com.canonlibrary.app.widget.DailyVerseManager
+import com.canonlibrary.app.widget.DailyVerseScheduler
+import androidx.room.withTransaction
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.time.Clock
+
+/** Hand-wired dependencies for the whole app (no DI framework needed at this size). */
+class AppContainer(
+    context: Context,
+    val db: CanonDatabase = CanonDatabase.create(context),
+    settingsStore: DataStore<Preferences>? = null,
+    dailyVerseStore: DataStore<Preferences>? = null,
+    clock: () -> Clock = { Clock.systemDefaultZone() },
+) {
+    private val appContext = context.applicationContext
+
+    val settings = settingsStore?.let { SettingsRepository(it) } ?: SettingsRepository(appContext)
+    val library = LibraryRepository(db)
+    val annotations = AnnotationRepository(db, library)
+    val writer = LibraryWriter(db)
+    val exporter = CollectionExporter(db)
+    val bundled = BundledLibrary(appContext, db, settings)
+    val backup = BackupManager(db, settings, BuildConfig.VERSION_NAME)
+    val dailyVerse = dailyVerseStore?.let { DailyVerseManager(it, library, settings, clock) }
+        ?: DailyVerseManager(appContext, library, settings)
+    val pdfImporter by lazy { PdfImporter(appContext) }
+
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    private val _ready = MutableStateFlow(false)
+    /** True once the built-in library has been installed and a collection selected. */
+    val ready: StateFlow<Boolean> = _ready
+
+    private val _startupError = MutableStateFlow<String?>(null)
+    val startupError: StateFlow<String?> = _startupError
+
+    fun start() = scope.launch {
+        run {
+            try {
+                reindexSearchIfNeeded()
+                bundled.installNew()
+                ensureCurrentCollection()
+            } catch (e: Exception) {
+                _startupError.value = e.message ?: e.toString()
+            } finally {
+                _ready.value = true
+            }
+        }
+        // The widget follows the selected translation: refresh it whenever that changes.
+        scope.launch {
+            settings.currentCollectionUid.filterNotNull().distinctUntilChanged().drop(1).collect {
+                DailyVerseScheduler.refreshNow(appContext)
+            }
+        }
+    }
+
+    /** Rebuilds stored search text after an app update changes how text is normalised. */
+    private suspend fun reindexSearchIfNeeded() {
+        val stored = settings.searchVersion()
+        if (stored == TextNormalizer.VERSION) return
+        val dao = db.libraryDao()
+        db.withTransaction {
+            for (c in dao.getCollections()) for (v in dao.getVerseTexts(c.id)) {
+                dao.updateSearchText(v.id, TextNormalizer.normalize(v.text))
+            }
+        }
+        settings.setSearchVersion(TextNormalizer.VERSION)
+    }
+
+    /** Makes sure a valid collection is selected (preferring the English True Testament). */
+    suspend fun ensureCurrentCollection() {
+        val all = library.collections()
+        if (all.isEmpty()) return
+        val current = settings.currentCollectionUid.first()
+        if (current == null || all.none { it.uid == current }) {
+            val pick = all.firstOrNull { it.uid == DEFAULT_COLLECTION } ?: all.first()
+            settings.setCurrentCollection(pick.uid)
+        }
+    }
+
+    companion object {
+        const val DEFAULT_COLLECTION = "true-testament-v7.6-en"
+    }
+}

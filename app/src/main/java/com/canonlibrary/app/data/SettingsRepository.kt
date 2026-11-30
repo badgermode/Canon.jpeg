@@ -1,0 +1,145 @@
+package com.canonlibrary.app.data
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+enum class ReadingFont { SERIF, GARAMOND, SANS }
+
+data class ReaderSettings(
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val fontSizeSp: Float = 19f,
+    val lineSpacing: Float = 1.55f,
+    val font: ReadingFont = ReadingFont.SERIF,
+    val showHeadings: Boolean = true,
+    val showMarkers: Boolean = true,
+) {
+    companion object {
+        const val MIN_FONT = 14f
+        const val MAX_FONT = 30f
+        const val MIN_SPACING = 1.2f
+        const val MAX_SPACING = 2.2f
+    }
+}
+
+/** Where the reader was last: collection, book, chapter and (optionally) verse. */
+data class ReadingPosition(
+    val collectionUid: String,
+    val bookName: String,
+    val chapter: Int,
+    val verseLabel: String? = null,
+)
+
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+class SettingsRepository(private val store: DataStore<Preferences>) {
+
+    constructor(context: Context) : this(context.applicationContext.settingsStore)
+
+    private object Keys {
+        val theme = stringPreferencesKey("theme_mode")
+        val fontSize = floatPreferencesKey("font_size_sp")
+        val lineSpacing = floatPreferencesKey("line_spacing")
+        val font = stringPreferencesKey("reading_font")
+        val showHeadings = booleanPreferencesKey("show_headings")
+        val showMarkers = booleanPreferencesKey("show_markers")
+        val currentCollection = stringPreferencesKey("current_collection_uid")
+        val posCollection = stringPreferencesKey("position_collection_uid")
+        val posBook = stringPreferencesKey("position_book")
+        val posChapter = intPreferencesKey("position_chapter")
+        val posVerse = stringPreferencesKey("position_verse")
+        val bundledOffered = stringSetPreferencesKey("bundled_offered")
+        val searchVersion = intPreferencesKey("search_normalizer_version")
+    }
+
+    val readerSettings: Flow<ReaderSettings> = store.data.map { p ->
+        ReaderSettings(
+            themeMode = p[Keys.theme]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM,
+            fontSizeSp = (p[Keys.fontSize] ?: 19f).coerceIn(ReaderSettings.MIN_FONT, ReaderSettings.MAX_FONT),
+            lineSpacing = (p[Keys.lineSpacing] ?: 1.55f).coerceIn(ReaderSettings.MIN_SPACING, ReaderSettings.MAX_SPACING),
+            font = p[Keys.font]?.let { runCatching { ReadingFont.valueOf(it) }.getOrNull() } ?: ReadingFont.SERIF,
+            showHeadings = p[Keys.showHeadings] ?: true,
+            showMarkers = p[Keys.showMarkers] ?: true,
+        )
+    }
+
+    /** The collection the user has chosen to read (null until the library is ready). */
+    val currentCollectionUid: Flow<String?> = store.data.map { it[Keys.currentCollection] }
+
+    val position: Flow<ReadingPosition?> = store.data.map { p ->
+        val uid = p[Keys.posCollection] ?: return@map null
+        val book = p[Keys.posBook] ?: return@map null
+        val chapter = p[Keys.posChapter] ?: return@map null
+        ReadingPosition(uid, book, chapter, p[Keys.posVerse])
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[Keys.theme] = mode.name }
+    suspend fun setFontSize(sp: Float) = store.edit { it[Keys.fontSize] = sp.coerceIn(ReaderSettings.MIN_FONT, ReaderSettings.MAX_FONT) }
+    suspend fun setLineSpacing(v: Float) = store.edit { it[Keys.lineSpacing] = v.coerceIn(ReaderSettings.MIN_SPACING, ReaderSettings.MAX_SPACING) }
+    suspend fun setFont(font: ReadingFont) = store.edit { it[Keys.font] = font.name }
+    suspend fun setShowHeadings(v: Boolean) = store.edit { it[Keys.showHeadings] = v }
+    suspend fun setShowMarkers(v: Boolean) = store.edit { it[Keys.showMarkers] = v }
+
+    suspend fun setCurrentCollection(uid: String) = store.edit { it[Keys.currentCollection] = uid }
+
+    suspend fun setPosition(pos: ReadingPosition) = store.edit {
+        it[Keys.currentCollection] = pos.collectionUid
+        it[Keys.posCollection] = pos.collectionUid
+        it[Keys.posBook] = pos.bookName
+        it[Keys.posChapter] = pos.chapter
+        if (pos.verseLabel != null) it[Keys.posVerse] = pos.verseLabel else it.remove(Keys.posVerse)
+    }
+
+    suspend fun searchVersion(): Int = store.data.first()[Keys.searchVersion] ?: 0
+    suspend fun setSearchVersion(v: Int) = store.edit { it[Keys.searchVersion] = v }
+
+    suspend fun bundledOffered(): Set<String> = store.data.first()[Keys.bundledOffered] ?: emptySet()
+
+    suspend fun markBundledOffered(id: String) = store.edit {
+        it[Keys.bundledOffered] = (it[Keys.bundledOffered] ?: emptySet()) + id
+    }
+
+    // ---- backup support --------------------------------------------------------
+    suspend fun snapshot(): Map<String, String> {
+        val p = store.data.first()
+        val out = LinkedHashMap<String, String>()
+        p[Keys.theme]?.let { out["themeMode"] = it }
+        p[Keys.fontSize]?.let { out["fontSizeSp"] = it.toString() }
+        p[Keys.lineSpacing]?.let { out["lineSpacing"] = it.toString() }
+        p[Keys.font]?.let { out["readingFont"] = it }
+        p[Keys.showHeadings]?.let { out["showHeadings"] = it.toString() }
+        p[Keys.showMarkers]?.let { out["showMarkers"] = it.toString() }
+        p[Keys.currentCollection]?.let { out["currentCollectionUid"] = it }
+        p[Keys.posCollection]?.let { out["positionCollectionUid"] = it }
+        p[Keys.posBook]?.let { out["positionBook"] = it }
+        p[Keys.posChapter]?.let { out["positionChapter"] = it.toString() }
+        p[Keys.posVerse]?.let { out["positionVerse"] = it }
+        return out
+    }
+
+    suspend fun restore(values: Map<String, String>) = store.edit { p ->
+        values["themeMode"]?.let { v -> runCatching { ThemeMode.valueOf(v) }.getOrNull()?.let { p[Keys.theme] = it.name } }
+        values["fontSizeSp"]?.toFloatOrNull()?.let { p[Keys.fontSize] = it.coerceIn(ReaderSettings.MIN_FONT, ReaderSettings.MAX_FONT) }
+        values["lineSpacing"]?.toFloatOrNull()?.let { p[Keys.lineSpacing] = it.coerceIn(ReaderSettings.MIN_SPACING, ReaderSettings.MAX_SPACING) }
+        values["readingFont"]?.let { v -> runCatching { ReadingFont.valueOf(v) }.getOrNull()?.let { p[Keys.font] = it.name } }
+        values["showHeadings"]?.toBooleanStrictOrNull()?.let { p[Keys.showHeadings] = it }
+        values["showMarkers"]?.toBooleanStrictOrNull()?.let { p[Keys.showMarkers] = it }
+        values["currentCollectionUid"]?.let { p[Keys.currentCollection] = it }
+        values["positionCollectionUid"]?.let { p[Keys.posCollection] = it }
+        values["positionBook"]?.let { p[Keys.posBook] = it }
+        values["positionChapter"]?.toIntOrNull()?.let { p[Keys.posChapter] = it }
+        values["positionVerse"]?.let { p[Keys.posVerse] = it }
+    }
+}

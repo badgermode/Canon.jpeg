@@ -1,0 +1,223 @@
+package com.canonlibrary.app.data.db
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.RawQuery
+import androidx.room.Transaction
+import androidx.room.Update
+import androidx.sqlite.db.SupportSQLiteQuery
+import kotlinx.coroutines.flow.Flow
+
+private const val VERSE_CONTEXT_SELECT = """
+    SELECT v.*, b.name AS bookName, b.abbreviation AS bookAbbreviation, b.ordinal AS bookOrdinal,
+           c.number AS chapterNumber, b.chapterLabel AS chapterLabel
+    FROM verses v
+    JOIN books b ON b.id = v.bookId
+    JOIN chapters c ON c.id = v.chapterId
+"""
+
+data class VerseText(val id: Long, val text: String)
+
+@Dao
+interface LibraryDao {
+    // ---- collections ----------------------------------------------------
+    @Query("SELECT * FROM collections ORDER BY name COLLATE NOCASE, importedAt")
+    fun observeCollections(): Flow<List<CollectionEntity>>
+
+    @Query("SELECT * FROM collections ORDER BY name COLLATE NOCASE, importedAt")
+    suspend fun getCollections(): List<CollectionEntity>
+
+    @Query("SELECT * FROM collections WHERE uid = :uid")
+    suspend fun getCollectionByUid(uid: String): CollectionEntity?
+
+    @Query("SELECT * FROM collections WHERE id = :id")
+    suspend fun getCollection(id: Long): CollectionEntity?
+
+    @Query("SELECT uid FROM collections")
+    suspend fun getCollectionUids(): List<String>
+
+    @Query("UPDATE collections SET name = :name WHERE id = :id")
+    suspend fun renameCollection(id: Long, name: String)
+
+    // ---- books & chapters ------------------------------------------------
+    @Query("SELECT * FROM books WHERE collectionId = :collectionId ORDER BY ordinal")
+    suspend fun getBooks(collectionId: Long): List<BookEntity>
+
+    @Query("SELECT * FROM books WHERE id = :id")
+    suspend fun getBook(id: Long): BookEntity?
+
+    @Query("SELECT * FROM chapters WHERE bookId = :bookId ORDER BY ordinal")
+    suspend fun getChapters(bookId: Long): List<ChapterEntity>
+
+    @Query("SELECT * FROM chapters WHERE collectionId = :collectionId ORDER BY seq")
+    suspend fun getAllChapters(collectionId: Long): List<ChapterEntity>
+
+    @Query("SELECT * FROM chapters WHERE id = :id")
+    suspend fun getChapter(id: Long): ChapterEntity?
+
+    @Query("SELECT * FROM chapters WHERE collectionId = :collectionId AND seq = :seq")
+    suspend fun getChapterBySeq(collectionId: Long, seq: Int): ChapterEntity?
+
+    @Query("SELECT COUNT(*) FROM chapters WHERE collectionId = :collectionId")
+    suspend fun countChapters(collectionId: Long): Int
+
+    // ---- verses ------------------------------------------------------------
+    @Query("SELECT * FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
+    suspend fun getVerses(chapterId: Long): List<VerseEntity>
+
+    @Query("SELECT id, text FROM verses WHERE collectionId = :collectionId")
+    suspend fun getVerseTexts(collectionId: Long): List<VerseText>
+
+    @Query("UPDATE verses SET searchText = :searchText WHERE id = :id")
+    suspend fun updateSearchText(id: Long, searchText: String)
+
+    @Query("SELECT label FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
+    suspend fun getVerseLabels(chapterId: Long): List<String>
+
+    @Query("SELECT * FROM commentary WHERE chapterId = :chapterId ORDER BY ordinal")
+    suspend fun getCommentary(chapterId: Long): List<CommentaryEntity>
+
+    @Query("SELECT COUNT(*) FROM verses WHERE collectionId = :collectionId")
+    suspend fun countVerses(collectionId: Long): Int
+
+    @Query("$VERSE_CONTEXT_SELECT WHERE v.collectionId = :collectionId AND v.seq = :seq")
+    suspend fun getVerseBySeq(collectionId: Long, seq: Int): VerseWithContext?
+
+    @Query(
+        "$VERSE_CONTEXT_SELECT WHERE v.collectionId = :collectionId AND b.name = :bookName COLLATE NOCASE " +
+            "AND c.number = :chapter AND v.label = :label LIMIT 1",
+    )
+    suspend fun findVerse(collectionId: Long, bookName: String, chapter: Int, label: String): VerseWithContext?
+
+    @RawQuery(observedEntities = [VerseEntity::class, BookEntity::class, ChapterEntity::class])
+    suspend fun searchRaw(query: SupportSQLiteQuery): List<VerseWithContext>
+
+    @RawQuery(observedEntities = [VerseEntity::class])
+    suspend fun countRaw(query: SupportSQLiteQuery): Int
+
+    // ---- writing -----------------------------------------------------------
+    @Insert
+    suspend fun insertCollection(collection: CollectionEntity): Long
+
+    @Update
+    suspend fun updateCollection(collection: CollectionEntity)
+
+    @Insert
+    suspend fun insertBook(book: BookEntity): Long
+
+    @Insert
+    suspend fun insertChapter(chapter: ChapterEntity): Long
+
+    @Insert
+    suspend fun insertVerses(verses: List<VerseEntity>)
+
+    @Insert
+    suspend fun insertCommentary(items: List<CommentaryEntity>)
+
+    @Query("DELETE FROM commentary WHERE collectionId = :collectionId")
+    suspend fun deleteCommentaryOf(collectionId: Long)
+
+    @Query("DELETE FROM verses WHERE collectionId = :collectionId")
+    suspend fun deleteVersesOf(collectionId: Long)
+
+    @Query("DELETE FROM chapters WHERE collectionId = :collectionId")
+    suspend fun deleteChaptersOf(collectionId: Long)
+
+    @Query("DELETE FROM books WHERE collectionId = :collectionId")
+    suspend fun deleteBooksOf(collectionId: Long)
+
+    @Query("DELETE FROM collections WHERE id = :collectionId")
+    suspend fun deleteCollectionRow(collectionId: Long)
+
+    /** Removes a collection's text. Personal annotations are not touched. */
+    @Transaction
+    suspend fun deleteCollection(collectionId: Long) {
+        deleteCommentaryOf(collectionId)
+        deleteVersesOf(collectionId)
+        deleteChaptersOf(collectionId)
+        deleteBooksOf(collectionId)
+        deleteCollectionRow(collectionId)
+    }
+}
+
+@Dao
+interface AnnotationDao {
+    // ---- per chapter (reader) ---------------------------------------------
+    @Query("SELECT * FROM bookmarks WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter")
+    fun observeChapterBookmarks(uid: String, book: String, chapter: Int): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM notes WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter ORDER BY createdAt")
+    fun observeChapterNotes(uid: String, book: String, chapter: Int): Flow<List<NoteEntity>>
+
+    @Query("SELECT * FROM highlights WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter")
+    fun observeChapterHighlights(uid: String, book: String, chapter: Int): Flow<List<HighlightEntity>>
+
+    // ---- lists --------------------------------------------------------------
+    @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
+    fun observeBookmarks(): Flow<List<BookmarkEntity>>
+
+    @Query("SELECT * FROM notes ORDER BY updatedAt DESC")
+    fun observeNotes(): Flow<List<NoteEntity>>
+
+    @Query("SELECT * FROM highlights ORDER BY updatedAt DESC")
+    fun observeHighlights(): Flow<List<HighlightEntity>>
+
+    @Query("SELECT * FROM bookmarks")
+    suspend fun getBookmarks(): List<BookmarkEntity>
+
+    @Query("SELECT * FROM notes")
+    suspend fun getNotes(): List<NoteEntity>
+
+    @Query("SELECT * FROM highlights")
+    suspend fun getHighlights(): List<HighlightEntity>
+
+    @Query("SELECT * FROM notes WHERE uid = :uid")
+    suspend fun getNote(uid: String): NoteEntity?
+
+    // ---- single verse ----------------------------------------------------------
+    @Query("SELECT * FROM bookmarks WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter AND verseLabel = :label")
+    suspend fun findBookmark(uid: String, book: String, chapter: Int, label: String): BookmarkEntity?
+
+    @Query("SELECT * FROM highlights WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter AND verseLabel = :label")
+    suspend fun findHighlight(uid: String, book: String, chapter: Int, label: String): HighlightEntity?
+
+    // ---- writes ----------------------------------------------------------------
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertBookmark(b: BookmarkEntity): Long
+
+    @Query("DELETE FROM bookmarks WHERE uid = :uid")
+    suspend fun deleteBookmark(uid: String)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertNote(n: NoteEntity): Long
+
+    @Query("DELETE FROM notes WHERE uid = :uid")
+    suspend fun deleteNote(uid: String)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertHighlight(h: HighlightEntity): Long
+
+    @Query("DELETE FROM highlights WHERE uid = :uid")
+    suspend fun deleteHighlight(uid: String)
+
+    // ---- moving orphaned annotations to another collection ----------------------
+    @Query("UPDATE OR IGNORE bookmarks SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid")
+    suspend fun moveBookmarks(fromUid: String, toUid: String, toName: String)
+
+    @Query("UPDATE notes SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid")
+    suspend fun moveNotes(fromUid: String, toUid: String, toName: String)
+
+    @Query("UPDATE OR IGNORE highlights SET collectionUid = :toUid, collectionName = :toName WHERE collectionUid = :fromUid")
+    suspend fun moveHighlights(fromUid: String, toUid: String, toName: String)
+
+    @Query("UPDATE bookmarks SET collectionName = :name WHERE collectionUid = :uid")
+    suspend fun renameInBookmarks(uid: String, name: String)
+
+    @Query("UPDATE notes SET collectionName = :name WHERE collectionUid = :uid")
+    suspend fun renameInNotes(uid: String, name: String)
+
+    @Query("UPDATE highlights SET collectionName = :name WHERE collectionUid = :uid")
+    suspend fun renameInHighlights(uid: String, name: String)
+}

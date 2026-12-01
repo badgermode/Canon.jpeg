@@ -65,7 +65,7 @@ fun NoteEditorScreen(container: AppContainer, nav: Nav, route: NoteEditorRoute) 
             val col = container.library.collection(route.collectionUid)
             val v = col?.let { container.library.findVerse(it.id, route.book, route.chapter, route.verse) }
             if (col == null || v == null) { missing = true; return@LaunchedEffect }
-            ref = VerseRefColumns(col.uid, col.name, v.bookName, v.bookOrdinal, v.chapterNumber, v.verse.label, v.verse.seq, v.verse.text)
+            ref = Refs.ref(col.uid, col.name, v)
             if (body == null) body = ""
         }
         focus.requestFocus()
@@ -91,7 +91,7 @@ fun NoteEditorScreen(container: AppContainer, nav: Nav, route: NoteEditorRoute) 
         topBar = {
             CanonTopBar(
                 title = if (route.noteUid == null) "New note" else "Note",
-                subtitle = ref?.let { "${Refs.verse(it.bookName, it.chapter, it.verseLabel)} · ${it.collectionName}" },
+                subtitle = ref?.let { "${Refs.annotation(it)} · ${it.collectionName}" },
                 onBack = { if (dirty) confirmDiscard = true else nav.back() },
                 actions = {
                     if (noteUid != null) IconButton(onClick = { confirmDelete = true }) { CIcon(R.drawable.ic_delete, "Delete note") }

@@ -40,8 +40,9 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
     val settings: StateFlow<ReaderSettings> =
         c.settings.readerSettings.stateIn(viewModelScope, SharingStarted.Eagerly, ReaderSettings())
 
+    /** For the translation switcher, in the library's chosen order. */
     val collections: StateFlow<List<CollectionEntity>> =
-        c.library.collections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+        c.orderedCollections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val state: StateFlow<ReaderState> = location.mapLatest { loc ->
         val col = c.library.collection(loc.collectionUid) ?: c.library.collections().firstOrNull()
@@ -111,18 +112,10 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
         }
     }
 
+    /** The reference stored with an annotation, including how the block is named (section, printed number, kind). */
     fun ref(v: VerseEntity): VerseRefColumns? {
         val s = ready() ?: return null
-        return VerseRefColumns(
-            collectionUid = s.content.collection.uid,
-            collectionName = s.content.collection.name,
-            bookName = s.content.book.name,
-            bookOrdinal = s.content.book.ordinal,
-            chapter = s.content.chapter.number,
-            verseLabel = v.label,
-            verseSeq = v.seq,
-            verseText = v.text,
-        )
+        return Refs.ref(s.content.collection, s.content.book, s.content.chapter, v)
     }
 
     fun toggleBookmark(v: VerseEntity) {
@@ -135,9 +128,10 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
         viewModelScope.launch { c.annotations.setHighlight(r, color) }
     }
 
+    /** "Luke 2:10", "Odes of Solomon – Ode 1:3", "Epistle to Diognetus – Chapter 5 – Paragraph 2". */
     fun reference(v: VerseEntity): String {
-        val s = ready() ?: return v.label
-        return Refs.verse(s.content.book.name, s.content.chapter.number, v.label)
+        val s = ready() ?: return v.printedLabel ?: ""
+        return Refs.block(s.content.book, s.content.chapter, v)
     }
 
     /** Plain-text form used for copying and sharing. */

@@ -59,14 +59,26 @@ import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
 
-private fun <T> sortItems(items: List<AnnotationItem<T>>, bibleOrder: Boolean): List<AnnotationItem<T>> =
+/** Newest first, or in reference order: texts in the library's order (removed texts last), then work, section and block. */
+private fun <T> sortItems(items: List<AnnotationItem<T>>, bibleOrder: Boolean, libraryRank: Map<String, Int>): List<AnnotationItem<T>> =
     if (!bibleOrder) items
-    else items.sortedWith(compareBy({ it.ref.collectionName.lowercase() }, { it.ref.bookOrdinal }, { it.ref.chapter }, { it.ref.verseSeq }))
+    else items.sortedWith(
+        compareBy(
+            { libraryRank[it.ref.collectionUid] ?: Int.MAX_VALUE }, { it.ref.collectionName.lowercase() },
+            { it.ref.bookOrdinal }, { it.ref.verseSeq }, { it.ref.chapter },
+        ),
+    )
+
+@Composable
+private fun rememberLibraryRank(container: AppContainer): Map<String, Int> {
+    val order by container.orderedCollections.collectAsState(initial = emptyList())
+    return remember(order) { order.withIndex().associate { it.value.uid to it.index } }
+}
 
 @Composable
 private fun SortToggle(bibleOrder: Boolean, onToggle: () -> Unit) {
     IconButton(onClick = onToggle) {
-        CIcon(if (bibleOrder) R.drawable.ic_menu_book else R.drawable.ic_history, if (bibleOrder) "Sorted in Bible order" else "Sorted newest first")
+        CIcon(if (bibleOrder) R.drawable.ic_menu_book else R.drawable.ic_history, if (bibleOrder) "Sorted by reference" else "Sorted newest first")
     }
 }
 
@@ -79,7 +91,7 @@ private fun open(nav: Nav, item: AnnotationItem<*>, onOrphan: () -> Unit) {
 private fun RefHeader(ref: VerseRefColumns, orphaned: Boolean, trailing: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            Refs.verse(ref.bookName, ref.chapter, ref.verseLabel),
+            Refs.annotation(ref),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f, fill = false),
         )
@@ -105,6 +117,7 @@ private const val ORPHAN_MESSAGE = "That collection is no longer installed. Its 
 fun BookmarksScreen(container: AppContainer, nav: Nav) {
     val items by container.annotations.bookmarks().collectAsState(initial = null)
     var bibleOrder by rememberSaveable { mutableStateOf(false) }
+    val rank = rememberLibraryRank(container)
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     Scaffold(
@@ -114,11 +127,11 @@ fun BookmarksScreen(container: AppContainer, nav: Nav) {
     ) { padding ->
         val list = items ?: return@Scaffold
         if (list.isEmpty()) {
-            EmptyState("No bookmarks yet", "Tap a verse while reading and choose Bookmark.", Modifier.padding(padding))
+            EmptyState("No bookmarks yet", "Tap a verse or paragraph while reading and choose Bookmark.", Modifier.padding(padding))
             return@Scaffold
         }
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(sortItems(list, bibleOrder), key = { it.value.uid }) { item ->
+            items(sortItems(list, bibleOrder, rank), key = { it.value.uid }) { item ->
                 AnnotationRow(
                     onClick = { open(nav, item) { scope.launch { snackbar.showSnackbar(ORPHAN_MESSAGE) } } },
                     onDelete = {
@@ -144,6 +157,7 @@ fun BookmarksScreen(container: AppContainer, nav: Nav) {
 fun HighlightsScreen(container: AppContainer, nav: Nav) {
     val items by container.annotations.highlights().collectAsState(initial = null)
     var bibleOrder by rememberSaveable { mutableStateOf(false) }
+    val rank = rememberLibraryRank(container)
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val extras = LocalCanonColors.current
@@ -154,11 +168,11 @@ fun HighlightsScreen(container: AppContainer, nav: Nav) {
     ) { padding ->
         val list = items ?: return@Scaffold
         if (list.isEmpty()) {
-            EmptyState("No highlights yet", "Tap a verse while reading and choose a highlight colour.", Modifier.padding(padding))
+            EmptyState("No highlights yet", "Tap a verse or paragraph while reading and choose a highlight colour.", Modifier.padding(padding))
             return@Scaffold
         }
         LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(sortItems(list, bibleOrder), key = { it.value.uid }) { item ->
+            items(sortItems(list, bibleOrder, rank), key = { it.value.uid }) { item ->
                 val h: HighlightEntity = item.value
                 val color = HighlightColor.of(h.color) ?: HighlightColor.AMBER
                 AnnotationRow(
@@ -194,6 +208,7 @@ fun HighlightsScreen(container: AppContainer, nav: Nav) {
 fun NotesScreen(container: AppContainer, nav: Nav) {
     val items by container.annotations.notes().collectAsState(initial = null)
     var bibleOrder by rememberSaveable { mutableStateOf(false) }
+    val rank = rememberLibraryRank(container)
     var query by rememberSaveable { mutableStateOf("") }
     var toDelete by remember { mutableStateOf<NoteEntity?>(null) }
     val snackbar = remember { SnackbarHostState() }
@@ -206,7 +221,7 @@ fun NotesScreen(container: AppContainer, nav: Nav) {
         val list = items ?: return@Scaffold
         Column(Modifier.fillMaxSize().padding(padding)) {
             if (list.isEmpty()) {
-                EmptyState("No notes yet", "Tap a verse while reading and choose Add note.")
+                EmptyState("No notes yet", "Tap a verse or paragraph while reading and choose Add note.")
                 return@Column
             }
             OutlinedTextField(
@@ -219,9 +234,9 @@ fun NotesScreen(container: AppContainer, nav: Nav) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             )
             val terms = TextNormalizer.normalize(query).split(' ').filter { it.isNotBlank() }
-            val filtered = sortItems(list, bibleOrder).filter { item ->
+            val filtered = sortItems(list, bibleOrder, rank).filter { item ->
                 if (terms.isEmpty()) true else {
-                    val hay = TextNormalizer.normalize(item.value.body + " " + item.ref.verseText + " " + Refs.verse(item.ref.bookName, item.ref.chapter, item.ref.verseLabel) + " " + item.ref.collectionName)
+                    val hay = TextNormalizer.normalize(item.value.body + " " + item.ref.verseText + " " + Refs.annotation(item.ref) + " " + item.ref.collectionName)
                     terms.all { it in hay }
                 }
             }
@@ -250,7 +265,7 @@ fun NotesScreen(container: AppContainer, nav: Nav) {
     toDelete?.let { note ->
         ConfirmDialog(
             title = "Delete note?",
-            text = "This note on ${Refs.verse(note.ref.bookName, note.ref.chapter, note.ref.verseLabel)} will be deleted.",
+            text = "This note on ${Refs.annotation(note.ref)} will be deleted.",
             confirmLabel = "Delete",
             destructive = true,
             onConfirm = { scope.launch { container.annotations.deleteNote(note.uid) } },

@@ -21,6 +21,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.canonlibrary.app.data.db.CollectionEntity
+import com.canonlibrary.app.data.sortedFor
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -50,6 +54,10 @@ class AppContainer(
         ?: DailyVerseManager(appContext, library, settings)
     /** Reads files of every supported format into a reviewable draft. */
     val documents by lazy { DocumentImporter(appContext) }
+
+    /** Every list and picker of texts uses this order: the user's custom order, or the chosen automatic sort. */
+    val orderedCollections: Flow<List<CollectionEntity>> =
+        combine(library.collections, settings.librarySort) { cols, sort -> cols.sortedFor(sort) }
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

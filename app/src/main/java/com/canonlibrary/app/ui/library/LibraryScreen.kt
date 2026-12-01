@@ -1,6 +1,18 @@
 package com.canonlibrary.app.ui.library
 
 import android.net.Uri
+import sh.calvin.reorderable.rememberReorderableLazyListState
+import sh.calvin.reorderable.ReorderableItem
+import com.canonlibrary.app.data.db.BookEntity
+import com.canonlibrary.app.data.LibrarySort
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.animation.core.animateDpAsState
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -73,7 +85,9 @@ import java.text.DateFormat
 import java.util.Date
 
 class LibraryViewModel(private val c: AppContainer) : ViewModel() {
-    val collections = c.library.collections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    /** The library in the chosen order (custom, alphabetical or recently added). */
+    val collections = c.orderedCollections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val sort = c.settings.librarySort.stateIn(viewModelScope, SharingStarted.Eagerly, LibrarySort.CUSTOM)
     val currentUid = c.settings.currentCollectionUid.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val orphans = c.annotations.orphanGroups().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
@@ -131,6 +145,49 @@ class LibraryViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
 
+    suspend fun summary(col: CollectionEntity): String = c.library.summary(col)
+
+    fun setSort(sort: LibrarySort) {
+        viewModelScope.launch { c.settings.setLibrarySort(sort) }
+    }
+
+    /** Stores the custom order after a drag (only the order of the texts changes, nothing else). */
+    fun saveOrder(ids: List<Long>) {
+        viewModelScope.launch { c.library.reorderCollections(ids) }
+    }
+
+    /** Moves a text one place up or down in the custom order (the accessible alternative to dragging). */
+    fun move(col: CollectionEntity, delta: Int) {
+        val ids = collections.value.map { it.id }.toMutableList()
+        val from = ids.indexOf(col.id)
+        val to = from + delta
+        if (from < 0 || to !in ids.indices) return
+        ids.add(to, ids.removeAt(from))
+        saveOrder(ids)
+    }
+
+    /** Replaces the custom order with the order shown now (alphabetical or recently added): only when asked. */
+    fun adoptShownOrder() {
+        viewModelScope.launch {
+            c.library.reorderCollections(collections.value.map { it.id })
+            c.settings.setLibrarySort(LibrarySort.CUSTOM)
+            messages.emit("This is now your custom order.")
+        }
+    }
+
+    suspend fun works(col: CollectionEntity): List<BookEntity> = c.library.books(col.id)
+
+    fun reorderWorks(col: CollectionEntity, bookIds: List<Long>) {
+        viewModelScope.launch {
+            try {
+                c.library.reorderBooks(col, bookIds)
+                messages.emit("The works of ${col.name} were reordered.")
+            } catch (e: Exception) {
+                messages.emit("The works could not be reordered: ${e.message}")
+            }
+        }
+    }
+
     fun moveOrphans(group: OrphanGroup, target: CollectionEntity) {
         viewModelScope.launch {
             c.annotations.moveAnnotations(group.collectionUid, target)
@@ -143,6 +200,8 @@ class LibraryViewModel(private val c: AppContainer) : ViewModel() {
 fun LibraryScreen(container: AppContainer, nav: Nav) {
     val vm: LibraryViewModel = viewModel { LibraryViewModel(container) }
     val collections by vm.collections.collectAsState()
+    val sort by vm.sort.collectAsState()
+    val custom = sort == LibrarySort.CUSTOM
     val currentUid by vm.currentUid.collectAsState()
     val orphans by vm.orphans.collectAsState()
     val bundled by produceState<List<BundledLibrary.Bundled>>(emptyList(), collections) { value = vm.bundled() }
@@ -152,6 +211,22 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     var toRename by remember { mutableStateOf<CollectionEntity?>(null) }
     var toExport by remember { mutableStateOf<CollectionEntity?>(null) }
     var moving by remember { mutableStateOf<OrphanGroup?>(null) }
+    var reorderingWorks by remember { mutableStateOf<CollectionEntity?>(null) }
+    var sortMenu by remember { mutableStateOf(false) }
+    // the list being dragged: follows the database except while a drag is in progress
+    var order by remember { mutableStateOf(collections) }
+    var dragging by remember { mutableStateOf(false) }
+    LaunchedEffect(collections) { if (!dragging) order = collections }
+    val listState = rememberLazyListState()
+    val reorderState = rememberReorderableLazyListState(listState) { from, to ->
+        val a = order.indexOfFirst { it.uid == from.key }
+        val b = order.indexOfFirst { it.uid == to.key }
+        if (a >= 0 && b >= 0) order = order.toMutableList().apply { add(b, removeAt(a)) }
+    }
+    val haptics = LocalHapticFeedback.current
+    val summaries by produceState<Map<String, String>>(emptyMap(), collections) {
+        value = collections.associate { it.uid to vm.summary(it) }
+    }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         val col = toExport
         if (uri != null && col != null) vm.export(context, col, uri)
@@ -162,36 +237,107 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     val missingBundled = bundled.filter { b -> collections.none { it.uid == b.id } }
 
     Scaffold(
-        topBar = { CanonTopBar("Library", onBack = { nav.back() }) },
-        snackbarHost = { SnackbarHost(snackbar) },
-        containerColor = MaterialTheme.colorScheme.background,
-    ) { padding ->
-        LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
-            item { SectionLabel("Installed texts", Modifier.padding(vertical = 8.dp)) }
-            items(collections, key = { it.uid }) { col ->
-                var menu by remember { mutableStateOf(false) }
-                Row(Modifier.fillMaxWidth().clickable { vm.select(col) }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = col.uid == currentUid, onClick = { vm.select(col) })
-                    Column(Modifier.weight(1f).padding(start = 6.dp)) {
-                        Text(col.name, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            "${countOf(col.bookCount, "book")} · ${countOf(col.chapterCount, "chapter")} · ${countOf(col.verseCount, "verse")}",
-                            style = MaterialTheme.typography.bodySmall, color = muted,
-                        )
-                        Text(sourceLine(col), style = MaterialTheme.typography.bodySmall, color = muted)
-                    }
-                    Box {
-                        IconButton(onClick = { menu = true }) { CIcon(R.drawable.ic_more_vert, "More for ${col.name}") }
-                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(text = { Text("Export as JSON") }, leadingIcon = { CIcon(R.drawable.ic_download, null) }, onClick = {
-                                menu = false; toExport = col; exportLauncher.launch(col.name.replace(Regex("[^A-Za-z0-9 ._-]"), "") + ".json")
-                            })
-                            DropdownMenuItem(text = { Text("Rename") }, leadingIcon = { CIcon(R.drawable.ic_edit, null) }, onClick = { menu = false; toRename = col })
-                            DropdownMenuItem(text = { Text("Remove…") }, leadingIcon = { CIcon(R.drawable.ic_delete, null) }, onClick = { menu = false; toRemove = col })
+        topBar = {
+            CanonTopBar("Library", onBack = { nav.back() }, actions = {
+                Box {
+                    IconButton(onClick = { sortMenu = true }) { CIcon(R.drawable.ic_sort, "Sort: ${sort.label}") }
+                    DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                        LibrarySort.entries.forEach { mode ->
+                            DropdownMenuItem(
+                                text = { Text(mode.label) },
+                                leadingIcon = { if (mode == sort) CIcon(R.drawable.ic_check, null) else Spacer(Modifier.size(24.dp)) },
+                                onClick = { sortMenu = false; vm.setSort(mode) },
+                            )
+                        }
+                        if (!custom) {
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text("Use this order as my custom order") },
+                                onClick = { sortMenu = false; vm.adoptShownOrder() },
+                            )
                         }
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            })
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+        containerColor = MaterialTheme.colorScheme.background,
+    ) { padding ->
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
+            item(key = "installed") {
+                Column(Modifier.padding(vertical = 8.dp)) {
+                    SectionLabel("Installed texts")
+                    Text(
+                        if (custom) "Long-press a text, or use its handle, and drag it to change the order."
+                        else "Sorted ${if (sort == LibrarySort.ALPHABETICAL) "alphabetically" else "by when they were added"}. Your custom order is kept: choose Custom order in the sort menu to use it again.",
+                        style = MaterialTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+            }
+            itemsIndexed(order, key = { _, col -> col.uid }) { index, col ->
+                ReorderableItem(reorderState, key = col.uid, enabled = custom) { isDragging ->
+                    var menu by remember { mutableStateOf(false) }
+                    val elevation by animateDpAsState(if (isDragging) 6.dp else 0.dp, label = "drag elevation")
+                    val onDragStarted: (androidx.compose.ui.geometry.Offset) -> Unit = {
+                        dragging = true
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    }
+                    val onDragStopped: () -> Unit = {
+                        dragging = false
+                        vm.saveOrder(order.map { it.id })
+                    }
+                    Surface(
+                        shadowElevation = elevation,
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.background,
+                    ) {
+                        Column {
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .longPressDraggableHandle(enabled = custom, onDragStarted = onDragStarted, onDragStopped = onDragStopped)
+                                    .clickable { vm.select(col) }
+                                    .padding(vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                RadioButton(selected = col.uid == currentUid, onClick = { vm.select(col) })
+                                Column(Modifier.weight(1f).padding(start = 6.dp)) {
+                                    Text(col.name, style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        summaries[col.uid] ?: "${countOf(col.bookCount, "work")} · ${countOf(col.chapterCount, "section")}",
+                                        style = MaterialTheme.typography.bodySmall, color = muted,
+                                    )
+                                    Text(sourceLine(col), style = MaterialTheme.typography.bodySmall, color = muted)
+                                }
+                                Box {
+                                    IconButton(onClick = { menu = true }) { CIcon(R.drawable.ic_more_vert, "More for ${col.name}") }
+                                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                        if (custom) {
+                                            DropdownMenuItem(text = { Text("Move up") }, enabled = index > 0, onClick = { menu = false; vm.move(col, -1) })
+                                            DropdownMenuItem(text = { Text("Move down") }, enabled = index < order.lastIndex, onClick = { menu = false; vm.move(col, +1) })
+                                        }
+                                        if (col.bookCount > 1) {
+                                            DropdownMenuItem(text = { Text("Reorder works…") }, leadingIcon = { CIcon(R.drawable.ic_drag_indicator, null) }, onClick = { menu = false; reorderingWorks = col })
+                                        }
+                                        DropdownMenuItem(text = { Text("Export as JSON") }, leadingIcon = { CIcon(R.drawable.ic_download, null) }, onClick = {
+                                            menu = false; toExport = col; exportLauncher.launch(col.name.replace(Regex("[^A-Za-z0-9 ._-]"), "") + ".json")
+                                        })
+                                        DropdownMenuItem(text = { Text("Rename") }, leadingIcon = { CIcon(R.drawable.ic_edit, null) }, onClick = { menu = false; toRename = col })
+                                        DropdownMenuItem(text = { Text("Remove…") }, leadingIcon = { CIcon(R.drawable.ic_delete, null) }, onClick = { menu = false; toRemove = col })
+                                    }
+                                }
+                                if (custom) {
+                                    CIcon(
+                                        R.drawable.ic_drag_indicator,
+                                        "Drag to reorder ${col.name}",
+                                        Modifier.size(40.dp).padding(8.dp).draggableHandle(onDragStarted = onDragStarted, onDragStopped = onDragStopped),
+                                        tint = muted,
+                                    )
+                                }
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    }
+                }
             }
             item {
                 Spacer(Modifier.height(20.dp))
@@ -268,6 +414,51 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     moving?.let { g ->
         CollectionPickerDialog(collections, null, onPick = { vm.moveOrphans(g, it) }, onDismiss = { moving = null })
     }
+    reorderingWorks?.let { col ->
+        ReorderWorksDialog(col, load = { vm.works(col) }, onSave = { ids -> vm.reorderWorks(col, ids) }, onDismiss = { reorderingWorks = null })
+    }
+}
+
+/** Drag the works of one collection into a new order; saved only with Save. */
+@Composable
+private fun ReorderWorksDialog(col: CollectionEntity, load: suspend () -> List<BookEntity>, onSave: (List<Long>) -> Unit, onDismiss: () -> Unit) {
+    val loaded by produceState<List<BookEntity>?>(null, col.id) { value = load() }
+    var works by remember(loaded) { mutableStateOf(loaded.orEmpty()) }
+    val listState = rememberLazyListState()
+    val state = rememberReorderableLazyListState(listState) { from, to ->
+        val a = works.indexOfFirst { it.id == from.key }
+        val b = works.indexOfFirst { it.id == to.key }
+        if (a >= 0 && b >= 0) works = works.toMutableList().apply { add(b, removeAt(a)) }
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Order of works") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Drag the works of ${col.name} into the order you want. Reading on from the end of a work continues with the next one in this order. Bookmarks, notes and highlights are not affected.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                LazyColumn(state = listState, modifier = Modifier.heightIn(max = 380.dp)) {
+                    items(works, key = { it.id }) { b ->
+                        ReorderableItem(state, key = b.id) { isDragging ->
+                            val elevation by animateDpAsState(if (isDragging) 6.dp else 0.dp, label = "drag elevation")
+                            Surface(shadowElevation = elevation, color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow) {
+                                Row(Modifier.fillMaxWidth().longPressDraggableHandle().padding(vertical = 10.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(b.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                    CIcon(R.drawable.ic_drag_indicator, "Drag to reorder ${b.name}", Modifier.size(36.dp).padding(6.dp).draggableHandle())
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(works.map { it.id }); onDismiss() }, enabled = loaded != null && works.map { it.id } != loaded?.map { it.id }) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
 }
 
 private fun sourceLine(c: CollectionEntity): String {

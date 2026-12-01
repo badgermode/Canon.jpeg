@@ -1,5 +1,6 @@
 package com.canonlibrary.app.data
 
+import androidx.room.withTransaction
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.canonlibrary.app.data.db.BookEntity
 import com.canonlibrary.app.data.db.CanonDatabase
@@ -14,6 +15,7 @@ import com.canonlibrary.app.data.db.VerseWithContext
 import com.canonlibrary.app.util.SearchQuery
 import kotlinx.coroutines.flow.Flow
 import java.security.SecureRandom
+import java.text.Collator
 import kotlin.random.Random
 import kotlin.random.asKotlinRandom
 
@@ -28,9 +30,23 @@ data class ChapterContent(
     val next: ChapterLink?,
     /** True for the first chapter of a book (the book introduction is shown above it). */
     val isFirstOfBook: Boolean,
+    /** Names of the headings this section is nested under, outermost first ("Book II"). */
+    val ancestors: List<String> = emptyList(),
+    /** For a heading without text of its own: the sections it groups. */
+    val children: List<ChapterLink> = emptyList(),
 )
 
 data class ChapterLink(val bookName: String, val chapterNumber: Int, val title: String)
+
+/** The library in a chosen order. CUSTOM is the stored drag-and-drop order; the others only change the view. */
+fun List<CollectionEntity>.sortedFor(sort: LibrarySort): List<CollectionEntity> = when (sort) {
+    LibrarySort.CUSTOM -> sortedWith(compareBy<CollectionEntity>({ it.sortOrder }, { it.name.lowercase() }, { it.importedAt }))
+    LibrarySort.ALPHABETICAL -> {
+        val collator = Collator.getInstance().apply { strength = Collator.PRIMARY }
+        sortedWith { a, b -> collator.compare(a.name, b.name).takeIf { it != 0 } ?: a.importedAt.compareTo(b.importedAt) }
+    }
+    LibrarySort.RECENT -> sortedWith(compareByDescending<CollectionEntity> { it.importedAt }.thenBy { it.sortOrder })
+}
 
 data class SearchResults(val query: SearchQuery, val verses: List<VerseWithContext>, val total: Int)
 
@@ -48,6 +64,35 @@ class LibraryRepository(private val db: CanonDatabase) {
     suspend fun verseLabels(chapterId: Long): List<String> = dao.getVerseLabels(chapterId)
     suspend fun verseKeys(chapterId: Long): List<VerseKey> = dao.getVerseKeys(chapterId)
     suspend fun reorderCollections(ids: List<Long>) = dao.reorderCollections(ids)
+
+    /** "27 books · 260 chapters · 7,957 verses", "1 work · 42 odes · 505 verses", "1 work · 12 chapters · 48 paragraphs". */
+    suspend fun summary(collection: CollectionEntity): String {
+        fun countOf(n: Int, singular: String) = "${"%,d".format(n)} ${if (n == 1) singular else singular + "s"}"
+        val books = dao.getBooks(collection.id)
+        val named = dao.countNamedSections(collection.id) > 0
+        val numbered = dao.countNumberedBlocks(collection.id)
+        val total = collection.verseCount
+        val noun = books.map { it.chapterLabel?.lowercase() }.distinct().singleOrNull() ?: if (named) "section" else "chapter"
+        val blocks = when {
+            numbered == total -> countOf(total, "verse")
+            numbered == 0 -> countOf(total, "paragraph")
+            else -> "${countOf(numbered, "verse")} · ${countOf(total - numbered, "paragraph")}"
+        }
+        return "${countOf(books.size, if (named) "work" else "book")} · ${countOf(collection.chapterCount, noun)} · $blocks"
+    }
+
+    /**
+     * Puts a collection's works in a new order. The sort columns stored with bookmarks, notes and
+     * highlights on that collection are brought up to date in the same transaction (their
+     * references themselves, by work name, section and block, do not change).
+     */
+    suspend fun reorderBooks(collection: CollectionEntity, bookIds: List<Long>) = db.withTransaction {
+        dao.reorderBooks(collection.id, bookIds)
+        val annotations = db.annotationDao()
+        annotations.refreshBookmarkOrder(collection.id, collection.uid)
+        annotations.refreshNoteOrder(collection.id, collection.uid)
+        annotations.refreshHighlightOrder(collection.id, collection.uid)
+    }
 
     /**
      * Finds the best available position in [collection] for a book/chapter/verse that
@@ -73,22 +118,42 @@ class LibraryRepository(private val db: CanonDatabase) {
 
     suspend fun loadChapter(collection: CollectionEntity, bookName: String, chapterNumber: Int): ChapterContent? {
         val book = dao.getBooks(collection.id).firstOrNull { it.name.equals(bookName, ignoreCase = true) } ?: return null
-        val chapter = dao.getChapters(book.id).firstOrNull { it.number == chapterNumber } ?: return null
-        return load(collection, book, chapter)
+        val chapters = dao.getChapters(book.id)
+        val index = chapters.indexOfFirst { it.number == chapterNumber }
+        if (index < 0) return null
+        return load(collection, book, chapters, index)
     }
 
-    private suspend fun load(collection: CollectionEntity, book: BookEntity, chapter: ChapterEntity): ChapterContent {
-        val prev = neighbour(collection.id, chapter.seq, -1)?.let { link(it) }
-        val next = neighbour(collection.id, chapter.seq, +1)?.let { link(it) }
+    private suspend fun load(collection: CollectionEntity, book: BookEntity, chapters: List<ChapterEntity>, index: Int): ChapterContent {
+        val chapter = chapters[index]
+        val prev = neighbour(collection.id, chapter.seq, -1)?.let { link(it, book.id) }
+        val next = neighbour(collection.id, chapter.seq, +1)?.let { link(it, book.id) }
+        val verses = dao.getVerses(chapter.id)
+        // enclosing headings: the nearest earlier section at each shallower level
+        val ancestors = ArrayList<String>()
+        var level = chapter.level
+        for (i in index - 1 downTo 0) {
+            if (level == 0) break
+            val c = chapters[i]
+            if (c.level < level) { ancestors.add(0, Refs.section(book, c)); level = c.level }
+        }
+        // a heading with no text of its own lists the sections it groups
+        val children = if (verses.isEmpty() && chapter.intro.isNullOrBlank()) {
+            val below = chapters.drop(index + 1).takeWhile { it.level > chapter.level }
+            val top = below.minOfOrNull { it.level }
+            below.filter { it.level == top }.map { ChapterLink(book.name, it.number, Refs.section(book, it)) }
+        } else emptyList()
         return ChapterContent(
             collection = collection,
             book = book,
             chapter = chapter,
-            verses = dao.getVerses(chapter.id),
+            verses = verses,
             commentary = dao.getCommentary(chapter.id),
             previous = prev,
             next = next,
             isFirstOfBook = chapter.ordinal == 0,
+            ancestors = ancestors,
+            children = children,
         )
     }
 
@@ -108,9 +173,11 @@ class LibraryRepository(private val db: CanonDatabase) {
         }
     }
 
-    private suspend fun link(ch: ChapterEntity): ChapterLink? {
+    /** A link to a neighbouring section; one in another work carries the work's name ("Epistle to Diognetus – Chapter 1"). */
+    private suspend fun link(ch: ChapterEntity, fromBookId: Long): ChapterLink? {
         val b = dao.getBook(ch.bookId) ?: return null
-        return ChapterLink(b.name, ch.number, Refs.section(b, ch))
+        val title = if (ch.bookId == fromBookId) Refs.section(b, ch) else Refs.sectionReference(b, ch)
+        return ChapterLink(b.name, ch.number, title)
     }
 
     /** A uniformly random verse from the whole collection (every verse equally likely). */

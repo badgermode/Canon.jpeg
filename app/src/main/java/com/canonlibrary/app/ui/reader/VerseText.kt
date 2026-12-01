@@ -41,6 +41,7 @@ import com.canonlibrary.app.R
 import com.canonlibrary.app.data.HighlightColor
 import com.canonlibrary.app.data.ReaderSettings
 import com.canonlibrary.app.data.ReadingFont
+import com.canonlibrary.app.data.db.BlockKind
 import com.canonlibrary.app.data.db.VerseEntity
 import com.canonlibrary.app.ui.components.CIcon
 import com.canonlibrary.app.ui.theme.LocalCanonColors
@@ -83,7 +84,13 @@ fun VerseItem(
     val family = readingFontFamily(settings.font)
     val fontSize = effectiveFontSize(settings)
 
-    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
+    // unnumbered paragraphs and stanzas are set apart a little, since no number marks where they begin
+    val gap = when {
+        verse.printedLabel != null -> 0.dp
+        verse.kind == BlockKind.STANZA -> 7.dp
+        else -> 4.dp
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = gap)) {
         val heading = verse.heading
         if (settings.showHeadings && heading != null) {
             Text(
@@ -127,7 +134,7 @@ fun VerseItem(
                 .clip(RoundedCornerShape(8.dp))
                 .background(background)
                 .clickable(onClick = onClick)
-                .semantics { contentDescription = "Verse ${verse.label}. ${verse.text}" }
+                .semantics { contentDescription = (verse.printedLabel?.let { "Verse $it. " } ?: "") + verse.text }
                 .padding(horizontal = 6.dp, vertical = 3.dp),
         )
         val tags = verse.tags
@@ -169,9 +176,11 @@ private fun buildVerse(
             else -> TextIndent(firstLine = 1.2.em, restLine = 2.4.em)
         }
         withStyle(ParagraphStyle(textIndent = indent)) {
-            if (i == 0) {
+            // only a number the document printed is shown; unnumbered blocks have none
+            val number = verse.printedLabel
+            if (i == 0 && number != null) {
                 withStyle(SpanStyle(color = numberColor, fontSize = 0.62.em, baselineShift = BaselineShift(0.32f), fontWeight = FontWeight.Medium, fontFamily = FontFamily.Serif)) {
-                    append(verse.label)
+                    append(number)
                 }
                 append(" ")
             }

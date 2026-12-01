@@ -3,6 +3,7 @@ package com.canonlibrary.app.data
 import com.canonlibrary.app.data.db.BlockKind
 import com.canonlibrary.app.data.db.BookEntity
 import com.canonlibrary.app.data.db.ChapterEntity
+import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.data.db.SectionKind
 import com.canonlibrary.app.data.db.VerseEntity
 import com.canonlibrary.app.data.db.VerseRefColumns
@@ -97,6 +98,49 @@ object Refs {
             printed != null -> "${r.bookName} – ${r.sectionLabel}:$printed"
             else -> "${r.bookName} – ${r.sectionLabel} – $noun ${blockPosition(r.verseLabel)}"
         }
+    }
+
+    /**
+     * A section named with its work where the section's own name does not include it:
+     * "Romans 8" and "Psalm 23" stay as they are, "Ode 1" becomes "Odes of Solomon – Ode 1".
+     */
+    fun sectionReference(book: BookEntity, ch: ChapterEntity): String =
+        if (ch.label == null || ch.kind == SectionKind.TEXT) section(book, ch) else "${book.name} – ${section(book, ch)}"
+
+    /** What a section is called in running text: "chapter", "psalm", "ode", "section". */
+    fun sectionWord(book: BookEntity, ch: ChapterEntity): String {
+        val kind = ch.kind
+        return when {
+            kind == null -> (book.chapterLabel ?: "chapter").lowercase()
+            kind == SectionKind.TITLED -> "section"
+            kind == SectionKind.TEXT -> "text"
+            else -> kind.lowercase()
+        }
+    }
+
+    /** A block named inside its section, for footnote and note lists: "v. 3", "Paragraph 2", "Stanza 4". */
+    fun blockName(v: VerseEntity): String = v.printedLabel?.let { "v. $it" } ?: "${blockNoun(v.kind)} ${blockPosition(v.label)}"
+
+    /** The stored reference for a bookmark, note or highlight made in the reader. */
+    fun ref(collection: CollectionEntity, book: BookEntity, ch: ChapterEntity, v: VerseEntity): VerseRefColumns {
+        val (section, block, kind) = snapshot(book, ch, v)
+        return VerseRefColumns(
+            collectionUid = collection.uid, collectionName = collection.name, bookName = book.name, bookOrdinal = book.ordinal,
+            chapter = ch.number, verseLabel = v.label, verseSeq = v.seq, verseText = v.text,
+            sectionLabel = section, blockLabel = block, blockKind = kind,
+        )
+    }
+
+    /** The stored reference for a block found by a library query (search, note editor). */
+    fun ref(collectionUid: String, collectionName: String, v: VerseWithContext): VerseRefColumns {
+        val named = isNamedSection(v.sectionLabel) || v.sectionKind == SectionKind.TEXT
+        return VerseRefColumns(
+            collectionUid = collectionUid, collectionName = collectionName, bookName = v.bookName, bookOrdinal = v.bookOrdinal,
+            chapter = v.chapterNumber, verseLabel = v.verse.label, verseSeq = v.verse.seq, verseText = v.verse.text,
+            sectionLabel = if (named) section(v.bookName, v.chapterLabel, v.chapterNumber, v.sectionLabel, v.sectionKind, v.sectionNumbered) else null,
+            blockLabel = v.verse.printedLabel,
+            blockKind = if (v.verse.printedLabel == null) v.verse.kind else null,
+        )
     }
 
     /** The annotation snapshot columns that describe a block's structure. */

@@ -73,6 +73,7 @@ import com.canonlibrary.app.data.HighlightColor
 import com.canonlibrary.app.data.ReaderSettings
 import com.canonlibrary.app.data.Refs
 import com.canonlibrary.app.data.db.CommentaryEntity
+import com.canonlibrary.app.data.db.SectionKind
 import com.canonlibrary.app.data.db.VerseEntity
 import com.canonlibrary.app.ui.Nav
 import com.canonlibrary.app.ui.ReaderRoute
@@ -95,7 +96,7 @@ private sealed interface Item {
     data class BookIntro(val title: String, val text: String) : Item { override val key = "bookintro" }
     data class Heading(val content: ChapterContent) : Item { override val key = "heading" }
     data class ChapterIntro(val text: String) : Item { override val key = "chintro" }
-    data object Empty : Item { override val key = "empty" }
+    data class Empty(val content: ChapterContent) : Item { override val key = "empty" }
     data class Verse(val verse: VerseEntity) : Item { override val key = "v${verse.id}" }
     data class Summary(val text: String) : Item { override val key = "summary" }
     data class Commentary(val notes: List<CommentaryEntity>) : Item { override val key = "commentary" }
@@ -107,7 +108,7 @@ private fun itemsFor(content: ChapterContent): List<Item> = buildList {
     if (content.isFirstOfBook && !bookIntro.isNullOrBlank()) add(Item.BookIntro("Introduction to ${content.book.name}", bookIntro))
     add(Item.Heading(content))
     content.chapter.intro?.takeIf { it.isNotBlank() }?.let { add(Item.ChapterIntro(it)) }
-    if (content.verses.isEmpty()) add(Item.Empty)
+    if (content.verses.isEmpty()) add(Item.Empty(content))
     content.verses.forEach { add(Item.Verse(it)) }
     content.chapter.summary?.takeIf { it.isNotBlank() }?.let { add(Item.Summary(it)) }
     if (content.commentary.isNotEmpty()) add(Item.Commentary(content.commentary))
@@ -132,13 +133,14 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
 
     val ready = state as? ReaderState.Ready
     val content = ready?.content
-    val title = content?.let { Refs.chapterTitle(it.book.name, it.book.chapterLabel, it.chapter.number) } ?: ""
+    // "Romans 8" and "Psalm 23" name their work; "Ode 1" or "Introduction" are completed by the subtitle
+    val title = content?.let { Refs.section(it.book, it.chapter) } ?: ""
     val subtitle = content?.let {
-        when {
-            it.collection.name.equals(it.book.name, ignoreCase = true) -> null
-            it.book.chapterLabel != null -> "${it.book.name} · ${it.collection.name}"
-            else -> it.collection.name
-        }
+        val showsWork = title.startsWith(it.book.name, ignoreCase = true)
+        listOfNotNull(
+            it.book.name.takeIf { _ -> !showsWork && (it.book.chapterLabel != null || it.chapter.label != null) },
+            it.collection.name.takeIf { n -> !n.equals(it.book.name, ignoreCase = true) || !showsWork },
+        ).distinct().joinToString(" · ").ifEmpty { null }
     }
 
     Scaffold(
@@ -293,14 +295,7 @@ private fun ChapterList(
                         Collapsible("Chapter introduction", text, settings, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
                     }
                 }
-                Item.Empty -> Text(
-                    "This chapter has no verses in this collection.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontStyle = FontStyle.Italic,
-                    color = LocalCanonColors.current.muted,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(32.dp),
-                )
+                is Item.Empty -> EmptySection(item.content, onNavigate)
                 is Item.Verse -> {
                     val v = item.verse
                     VerseItem(
@@ -322,7 +317,7 @@ private fun ChapterList(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 20.dp),
                 )
-                is Item.Commentary -> CommentaryBlock(item.notes, settings)
+                is Item.Commentary -> CommentaryBlock(item.notes, content, settings)
                 is Item.Navigation -> ChapterNavigation(item.content, onNavigate)
             }
         }
@@ -331,17 +326,26 @@ private fun ChapterList(
 
 @Composable
 private fun ChapterHeading(content: ChapterContent, settings: ReaderSettings) {
-    val label = content.book.chapterLabel ?: "Chapter"
+    val book = content.book
+    val ch = content.chapter
+    val wholeText = ch.kind == SectionKind.TEXT
+    val heading = when {
+        wholeText -> book.name
+        ch.label == null -> "${book.chapterLabel ?: "Chapter"} ${ch.number}"
+        else -> Refs.section(book, ch)
+    }
     Column(
         Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        if (!wholeText) {
+            Text(
+                (listOf(book.name) + content.ancestors).joinToString("  ·  ").uppercase(),
+                style = TextStyle(fontSize = 11.sp, letterSpacing = 2.sp, color = LocalCanonColors.current.muted, textAlign = TextAlign.Center),
+            )
+        }
         Text(
-            content.book.name.uppercase(),
-            style = TextStyle(fontSize = 11.sp, letterSpacing = 2.sp, color = LocalCanonColors.current.muted),
-        )
-        Text(
-            "$label ${content.chapter.number}",
+            heading,
             style = TextStyle(
                 fontFamily = readingFontFamily(settings.font),
                 fontSize = (effectiveFontSize(settings).value * 1.45f).sp,
@@ -349,7 +353,21 @@ private fun ChapterHeading(content: ChapterContent, settings: ReaderSettings) {
             ),
             modifier = Modifier.padding(top = 4.dp),
         )
-        content.chapter.title?.let {
+        if (content.isFirstOfBook || wholeText) {
+            book.author?.let {
+                Text(
+                    "by $it",
+                    style = TextStyle(
+                        fontFamily = readingFontFamily(settings.font),
+                        fontSize = (effectiveFontSize(settings).value * 0.8f).sp,
+                        color = LocalCanonColors.current.muted,
+                        textAlign = TextAlign.Center,
+                    ),
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
+        ch.title?.let {
             Text(
                 it,
                 style = TextStyle(
@@ -414,8 +432,34 @@ private fun LightMarkup(text: String, settings: ReaderSettings) {
     }
 }
 
+/** A section without text of its own: a heading that groups the sections below it, or an empty chapter. */
 @Composable
-private fun CommentaryBlock(notes: List<CommentaryEntity>, settings: ReaderSettings) {
+private fun EmptySection(content: ChapterContent, onNavigate: (com.canonlibrary.app.data.ChapterLink) -> Unit) {
+    val word = Refs.sectionWord(content.book, content.chapter)
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            if (content.children.isNotEmpty()) "This heading groups the following:" else "This $word has no text in this collection.",
+            style = MaterialTheme.typography.bodyLarge,
+            fontStyle = FontStyle.Italic,
+            color = LocalCanonColors.current.muted,
+            textAlign = TextAlign.Center,
+        )
+        content.children.forEach { link ->
+            OutlinedButton(onClick = { onNavigate(link) }, modifier = Modifier.fillMaxWidth()) {
+                Text(link.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommentaryBlock(notes: List<CommentaryEntity>, content: ChapterContent, settings: ReaderSettings) {
+    val byKey = remember(content) { content.verses.associateBy { it.label } }
+    fun name(key: String) = byKey[key]?.let { Refs.blockName(it) } ?: "v. $key"
     var open by remember { mutableStateOf(false) }
     val family = readingFontFamily(settings.font)
     val base = effectiveFontSize(settings).value * 0.8f
@@ -426,14 +470,14 @@ private fun CommentaryBlock(notes: List<CommentaryEntity>, settings: ReaderSetti
     ) {
         Column(Modifier.clickable { open = !open }.padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SectionLabel("Footnotes in this chapter (${notes.size})", Modifier.weight(1f))
+                SectionLabel("Footnotes in this ${Refs.sectionWord(content.book, content.chapter)} (${notes.size})", Modifier.weight(1f))
                 CIcon(if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more, if (open) "Collapse" else "Expand", Modifier.size(20.dp))
             }
             if (open) {
                 notes.forEach { n ->
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        if (n.fromLabel == n.toLabel) "v. ${n.fromLabel}" else "vv. ${n.fromLabel}–${n.toLabel}",
+                        if (n.fromLabel == n.toLabel) name(n.fromLabel) else "${name(n.fromLabel)} – ${name(n.toLabel).removePrefix("v. ")}",
                         style = MaterialTheme.typography.labelMedium,
                         color = LocalCanonColors.current.verseNumber,
                     )
@@ -483,6 +527,8 @@ private fun VerseActionsSheet(
     val bookmarked = verse.label in annotations.bookmarks
     val currentHighlight = annotations.highlights[verse.label]
     val notes = annotations.notes[verse.label].orEmpty()
+    val byKey = remember(content) { content.verses.associateBy { it.label } }
+    fun name(key: String) = byKey[key]?.let { Refs.blockName(it) } ?: "v. $key"
     val commentary = content.commentary.filter { verse.ordinal in it.fromOrdinal..it.toOrdinal }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
@@ -548,7 +594,7 @@ private fun VerseActionsSheet(
                 SectionLabel("Footnotes")
                 commentary.forEach { n ->
                     Text(
-                        if (n.fromLabel == n.toLabel) "v. ${n.fromLabel}" else "vv. ${n.fromLabel}–${n.toLabel}",
+                        if (n.fromLabel == n.toLabel) name(n.fromLabel) else "${name(n.fromLabel)} – ${name(n.toLabel).removePrefix("v. ")}",
                         style = MaterialTheme.typography.labelMedium,
                         color = extras.verseNumber,
                     )

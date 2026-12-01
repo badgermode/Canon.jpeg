@@ -29,7 +29,8 @@ private const val VERSE_CONTEXT_SELECT = "SELECT $VERSE_CONTEXT_COLUMNS $VERSE_C
 
 data class VerseText(val id: Long, val text: String)
 
-data class VerseKey(val label: String, val printedLabel: String?)
+/** A block as listed in the picker: internal key, printed number (null if unnumbered), kind and opening words. */
+data class VerseKey(val label: String, val printedLabel: String?, val kind: String, val preview: String)
 
 @Dao
 interface LibraryDao {
@@ -52,6 +53,62 @@ interface LibraryDao {
     suspend fun reorderCollections(ids: List<Long>) {
         ids.forEachIndexed { i, id -> setSortOrder(id, i) }
     }
+
+    // ---- order of works inside a collection ----
+    // Book ordinals and section/block positions are unique, so they are first moved out of the
+    // way (to negative values, which real positions never use) and then numbered afresh.
+
+    @Query("UPDATE books SET ordinal = -ordinal - 1 WHERE collectionId = :collectionId")
+    suspend fun parkBookOrdinals(collectionId: Long)
+
+    @Query("UPDATE chapters SET seq = -seq - 1 WHERE collectionId = :collectionId")
+    suspend fun parkChapterSeqs(collectionId: Long)
+
+    @Query("UPDATE verses SET seq = -seq - 1 WHERE collectionId = :collectionId")
+    suspend fun parkVerseSeqs(collectionId: Long)
+
+    @Query("UPDATE books SET ordinal = :ordinal WHERE id = :id")
+    suspend fun setBookOrdinal(id: Long, ordinal: Int)
+
+    @Query("UPDATE chapters SET seq = :seq WHERE id = :id")
+    suspend fun setChapterSeq(id: Long, seq: Int)
+
+    /** Block positions of a section continue from [base] in the section's own order. */
+    @Query("UPDATE verses SET seq = :base + ordinal WHERE chapterId = :chapterId")
+    suspend fun setVerseSeqs(chapterId: Long, base: Int)
+
+    @Query("SELECT COALESCE(MAX(ordinal) + 1, 0) FROM verses WHERE chapterId = :chapterId")
+    suspend fun chapterVerseSpan(chapterId: Long): Int
+
+    /**
+     * Puts the works of a collection in a new order ([bookIds] first to last). Sections and blocks
+     * keep their order inside each work; their collection-wide positions follow the works, so
+     * reading on from the end of one work leads into the next one in the new order.
+     */
+    @Transaction
+    suspend fun reorderBooks(collectionId: Long, bookIds: List<Long>) {
+        val current = getBooks(collectionId).map { it.id }
+        require(bookIds.size == current.size && bookIds.toSet() == current.toSet()) { "The works do not match the collection" }
+        parkBookOrdinals(collectionId)
+        parkChapterSeqs(collectionId)
+        parkVerseSeqs(collectionId)
+        var chapterSeq = 0
+        var verseSeq = 0
+        bookIds.forEachIndexed { i, id ->
+            setBookOrdinal(id, i)
+            for (ch in getChapters(id)) {
+                setChapterSeq(ch.id, chapterSeq++)
+                setVerseSeqs(ch.id, verseSeq)
+                verseSeq += chapterVerseSpan(ch.id)
+            }
+        }
+    }
+
+    @Query("SELECT COUNT(*) FROM chapters WHERE collectionId = :collectionId AND label IS NOT NULL")
+    suspend fun countNamedSections(collectionId: Long): Int
+
+    @Query("SELECT COUNT(*) FROM verses WHERE collectionId = :collectionId AND printedLabel IS NOT NULL")
+    suspend fun countNumberedBlocks(collectionId: Long): Int
 
     @Query("SELECT * FROM collections WHERE uid = :uid")
     suspend fun getCollectionByUid(uid: String): CollectionEntity?
@@ -100,8 +157,8 @@ interface LibraryDao {
     @Query("SELECT label FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
     suspend fun getVerseLabels(chapterId: Long): List<String>
 
-    /** Internal key and printed number of each block, in order (the printed number is null for unnumbered blocks). */
-    @Query("SELECT label, printedLabel FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
+    /** Internal key, printed number (null for unnumbered blocks), kind and opening words of each block, in order. */
+    @Query("SELECT label, printedLabel, kind, substr(text, 1, 120) AS preview FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
     suspend fun getVerseKeys(chapterId: Long): List<VerseKey>
 
     @Query("SELECT * FROM commentary WHERE chapterId = :chapterId ORDER BY ordinal")
@@ -172,6 +229,34 @@ interface LibraryDao {
 
 @Dao
 interface AnnotationDao {
+    // sort columns of annotations on a collection whose works were reordered (the references do not change)
+    @Query(
+        "UPDATE bookmarks SET " +
+            "bookOrdinal = COALESCE((SELECT b.ordinal FROM books b WHERE b.collectionId = :collectionId AND b.name = bookmarks.bookName COLLATE NOCASE), bookOrdinal), " +
+            "verseSeq = COALESCE((SELECT v.seq FROM verses v JOIN chapters c ON v.chapterId = c.id JOIN books b ON c.bookId = b.id " +
+            "WHERE b.collectionId = :collectionId AND b.name = bookmarks.bookName COLLATE NOCASE AND c.number = bookmarks.chapter AND v.label = bookmarks.verseLabel), verseSeq) " +
+            "WHERE collectionUid = :uid",
+    )
+    suspend fun refreshBookmarkOrder(collectionId: Long, uid: String)
+
+    @Query(
+        "UPDATE notes SET " +
+            "bookOrdinal = COALESCE((SELECT b.ordinal FROM books b WHERE b.collectionId = :collectionId AND b.name = notes.bookName COLLATE NOCASE), bookOrdinal), " +
+            "verseSeq = COALESCE((SELECT v.seq FROM verses v JOIN chapters c ON v.chapterId = c.id JOIN books b ON c.bookId = b.id " +
+            "WHERE b.collectionId = :collectionId AND b.name = notes.bookName COLLATE NOCASE AND c.number = notes.chapter AND v.label = notes.verseLabel), verseSeq) " +
+            "WHERE collectionUid = :uid",
+    )
+    suspend fun refreshNoteOrder(collectionId: Long, uid: String)
+
+    @Query(
+        "UPDATE highlights SET " +
+            "bookOrdinal = COALESCE((SELECT b.ordinal FROM books b WHERE b.collectionId = :collectionId AND b.name = highlights.bookName COLLATE NOCASE), bookOrdinal), " +
+            "verseSeq = COALESCE((SELECT v.seq FROM verses v JOIN chapters c ON v.chapterId = c.id JOIN books b ON c.bookId = b.id " +
+            "WHERE b.collectionId = :collectionId AND b.name = highlights.bookName COLLATE NOCASE AND c.number = highlights.chapter AND v.label = highlights.verseLabel), verseSeq) " +
+            "WHERE collectionUid = :uid",
+    )
+    suspend fun refreshHighlightOrder(collectionId: Long, uid: String)
+
     // ---- per chapter (reader) ---------------------------------------------
     @Query("SELECT * FROM bookmarks WHERE collectionUid = :uid AND bookName = :book COLLATE NOCASE AND chapter = :chapter")
     fun observeChapterBookmarks(uid: String, book: String, chapter: Int): Flow<List<BookmarkEntity>>

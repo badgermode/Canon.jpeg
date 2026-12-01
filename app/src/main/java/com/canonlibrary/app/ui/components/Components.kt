@@ -53,6 +53,9 @@ import com.canonlibrary.app.AppContainer
 import com.canonlibrary.app.R
 import com.canonlibrary.app.data.db.BookEntity
 import com.canonlibrary.app.data.db.ChapterEntity
+import com.canonlibrary.app.data.db.VerseKey
+import com.canonlibrary.app.data.db.SectionKind
+import com.canonlibrary.app.data.Refs
 import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.ui.theme.LocalCanonColors
 import com.canonlibrary.app.ui.theme.SmallCapsLabel
@@ -183,8 +186,11 @@ fun CollectionPickerDialog(
 enum class PickerStep { BOOK, CHAPTER, VERSE }
 
 /**
- * Book → chapter → verse picker. Chapter and verse numbers are shown exactly as
- * the collection has them (e.g. Psalm 3, 4, 5, 6, 11 … or verse 25a).
+ * Work → section → verse picker. Bible-like texts keep Book › Chapter › Verse with the
+ * numbers exactly as the collection has them (Psalm 3, 4, 5 … or verse 25a). Works with
+ * named sections list the sections by name (Ode 1, Introduction, Book II › Chapter 3), and
+ * an unnumbered section offers its paragraphs by position and opening words instead of
+ * verse numbers.
  */
 @Composable
 fun ReferencePickerDialog(
@@ -209,9 +215,18 @@ fun ReferencePickerDialog(
         value = book?.let { container.library.chapters(it.id) } ?: emptyList()
     }
     val chapter = chapters.firstOrNull { it.number == chapterNumber }
-    val verses by produceState<List<String>>(emptyList(), chapter?.id) {
-        value = chapter?.let { container.library.verseLabels(it.id) } ?: emptyList()
+    val blocks by produceState<List<VerseKey>>(emptyList(), chapter?.id) {
+        value = chapter?.let { container.library.verseKeys(it.id) } ?: emptyList()
     }
+    val named = chapters.any { it.label != null || it.kind != null }
+    val sectionNoun = when {
+        !named -> book?.chapterLabel ?: "Chapter"
+        else -> chapters.map { it.kind }.distinct().singleOrNull()?.let { k -> Refs.noun(k).takeIf { k != SectionKind.TEXT } } ?: "Section"
+    }
+    val numberedBlocks = blocks.filter { it.printedLabel != null }
+    val byNumber = numberedBlocks.isNotEmpty() && numberedBlocks.size * 2 >= blocks.size
+    val blockNoun = if (byNumber || blocks.isEmpty()) "Verse" else Refs.blockNoun(blocks.first().kind)
+    fun shortName(c: ChapterEntity) = if (c.label == null && c.kind == null) "${c.number}" else Refs.section(book?.name ?: "", book?.chapterLabel, c.number, c.label, c.kind, c.numbered)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -219,14 +234,14 @@ fun ReferencePickerDialog(
         modifier = Modifier.fillMaxWidth(0.92f),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Crumb("Book", step == PickerStep.BOOK) { step = PickerStep.BOOK }
+                Crumb(if (named) "Work" else "Book", step == PickerStep.BOOK) { step = PickerStep.BOOK }
                 Text(" › ", color = LocalCanonColors.current.muted)
-                Crumb(book?.let { if (step == PickerStep.BOOK) "Chapter" else it.abbreviation ?: it.name } ?: "Chapter", step == PickerStep.CHAPTER) {
+                Crumb(book?.let { if (step == PickerStep.BOOK) sectionNoun else it.abbreviation ?: it.name } ?: sectionNoun, step == PickerStep.CHAPTER) {
                     if (book != null) step = PickerStep.CHAPTER
                 }
                 if (chooseVerse) {
                     Text(" › ", color = LocalCanonColors.current.muted)
-                    Crumb(chapter?.let { if (step == PickerStep.VERSE) "Verse" else "${it.number}" } ?: "Verse", step == PickerStep.VERSE) {
+                    Crumb(chapter?.let { if (step == PickerStep.VERSE) blockNoun else shortName(it) } ?: blockNoun, step == PickerStep.VERSE) {
                         if (chapter != null) step = PickerStep.VERSE
                     }
                 }
@@ -250,7 +265,8 @@ fun ReferencePickerDialog(
                                     fontWeight = if (b.name == book?.name) FontWeight.SemiBold else FontWeight.Normal,
                                 )
                                 Text(
-                                    "${countOf(b.chapterCount, "chapter")} · ${countOf(b.verseCount, "verse")}",
+                                    listOfNotNull(b.author?.let { "by $it" }, countOf(b.chapterCount, (b.chapterLabel ?: "chapter").lowercase()))
+                                        .joinToString(" · "),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = LocalCanonColors.current.muted,
                                 )
@@ -258,28 +274,70 @@ fun ReferencePickerDialog(
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
-                    PickerStep.CHAPTER -> NumberGrid(chapters.map { it.number.toString() }, chapterNumber?.toString()) { picked ->
-                        val n = picked.toInt()
-                        chapterNumber = n
-                        if (chooseVerse) step = PickerStep.VERSE else book?.let { onPick(it.name, n, null); onDismiss() }
+                    PickerStep.CHAPTER -> if (!named) {
+                        NumberGrid(chapters.map { it.number.toString() to it.number.toString() }, chapterNumber?.toString()) { picked ->
+                            val n = picked.toInt()
+                            chapterNumber = n
+                            if (chooseVerse) step = PickerStep.VERSE else book?.let { onPick(it.name, n, null); onDismiss() }
+                        }
+                    } else {
+                        LazyColumn {
+                            items(chapters, key = { it.id }) { c ->
+                                Column(
+                                    Modifier.fillMaxWidth().clickable {
+                                        chapterNumber = c.number
+                                        if (chooseVerse && c.verseCount > 0) step = PickerStep.VERSE
+                                        else book?.let { onPick(it.name, c.number, null); onDismiss() }
+                                    }.padding(start = (4 + c.level * 16).dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+                                ) {
+                                    Text(
+                                        shortName(c),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = if (c.number == chapterNumber) FontWeight.SemiBold else FontWeight.Normal,
+                                    )
+                                    c.title?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = LocalCanonColors.current.muted, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                                }
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            }
+                        }
                     }
                     PickerStep.VERSE -> Column {
+                        val word = book?.let { b -> chapter?.let { Refs.sectionWord(b, it) } } ?: "chapter"
                         TextButton(onClick = {
                             val b = book ?: return@TextButton
                             val c = chapter ?: return@TextButton
                             onPick(b.name, c.number, null); onDismiss()
-                        }) { Text("Open the whole ${book?.chapterLabel?.lowercase() ?: "chapter"}") }
-                        if (verses.isEmpty()) {
-                            Text(
-                                "This chapter has no verses in this collection.",
+                        }) { Text("Open the whole $word") }
+                        when {
+                            blocks.isEmpty() -> Text(
+                                "This $word has no text in this collection.",
                                 color = LocalCanonColors.current.muted,
                                 modifier = Modifier.padding(8.dp),
                             )
-                        }
-                        NumberGrid(verses, null) { label ->
-                            val b = book ?: return@NumberGrid
-                            val c = chapter ?: return@NumberGrid
-                            onPick(b.name, c.number, label); onDismiss()
+                            byNumber -> NumberGrid(numberedBlocks.map { it.label to it.printedLabel!! }, null) { key ->
+                                val b = book ?: return@NumberGrid
+                                val c = chapter ?: return@NumberGrid
+                                onPick(b.name, c.number, key); onDismiss()
+                            }
+                            else -> LazyColumn {
+                                items(blocks, key = { it.label }) { v ->
+                                    Column(
+                                        Modifier.fillMaxWidth().clickable {
+                                            val b = book ?: return@clickable
+                                            val c = chapter ?: return@clickable
+                                            onPick(b.name, c.number, v.label); onDismiss()
+                                        }.padding(vertical = 8.dp, horizontal = 4.dp),
+                                    ) {
+                                        Text(
+                                            v.printedLabel?.let { "Verse $it" } ?: "${Refs.blockNoun(v.kind)} ${Refs.blockPosition(v.label)}",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = LocalCanonColors.current.verseNumber,
+                                        )
+                                        Text(v.preview.replace('\n', ' '), style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    }
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                }
+                            }
                         }
                     }
                 }
@@ -301,18 +359,19 @@ private fun Crumb(text: String, active: Boolean, onClick: () -> Unit) {
     )
 }
 
+/** A grid of numbers; each entry is (key, number as shown), so a number printed twice stays two separate choices. */
 @Composable
-private fun NumberGrid(labels: List<String>, selected: String?, onPick: (String) -> Unit) {
+private fun NumberGrid(entries: List<Pair<String, String>>, selected: String?, onPick: (String) -> Unit) {
     LazyVerticalGrid(columns = GridCells.Adaptive(56.dp), contentPadding = PaddingValues(4.dp)) {
-        items(labels, key = { it }) { label ->
+        items(entries, key = { it.first }) { (key, shown) ->
             Surface(
-                onClick = { onPick(label) },
+                onClick = { onPick(key) },
                 shape = RoundedCornerShape(10.dp),
-                color = if (label == selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+                color = if (key == selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
                 modifier = Modifier.padding(4.dp).aspectRatio(1.15f),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Text(label, style = MaterialTheme.typography.bodyLarge)
+                    Text(shown, style = MaterialTheme.typography.bodyLarge)
                 }
             }
         }

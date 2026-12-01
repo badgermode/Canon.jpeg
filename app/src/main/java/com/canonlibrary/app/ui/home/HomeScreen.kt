@@ -39,6 +39,8 @@ import com.canonlibrary.app.AppContainer
 import com.canonlibrary.app.R
 import com.canonlibrary.app.data.ReadingPosition
 import com.canonlibrary.app.data.Refs
+import com.canonlibrary.app.data.db.SectionKind
+import com.canonlibrary.app.data.ChapterContent
 import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.ui.Nav
 import com.canonlibrary.app.ui.components.CIcon
@@ -58,13 +60,49 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class ContinueInfo(val position: ReadingPosition, val reference: String, val preview: String?, val chapterLabel: String?)
+data class ContinueInfo(val position: ReadingPosition, val reference: String, val preview: String?)
 
 data class GoTo(val book: String, val chapter: Int, val verse: String?)
 
+/** The Go to fields as shown: "Book / Chapter / Verse" for Bibles, "Work / Ode / Paragraph" and so on otherwise. */
+data class GoToFields(
+    val workField: String,
+    val work: String,
+    val sectionField: String,
+    val section: String,
+    val blockField: String,
+    val block: String,
+)
+
+fun goToFields(content: ChapterContent, blockKey: String?): GoToFields {
+    val book = content.book
+    val ch = content.chapter
+    val plain = ch.label == null
+    val noun = Refs.noun(ch.kind)?.takeIf { ch.kind != SectionKind.TEXT }
+    val sectionField = when {
+        plain -> book.chapterLabel ?: "Chapter"
+        noun != null -> noun
+        else -> "Section"
+    }
+    val section = when {
+        ch.kind == SectionKind.TEXT -> "Whole text"
+        plain || (ch.numbered && noun != null) -> ch.number.toString()
+        else -> Refs.section(book, ch)
+    }
+    val v = content.verses.firstOrNull { it.label == blockKey }
+    val numbered = content.verses.any { it.printedLabel != null }
+    val blockField = when {
+        v != null && v.printedLabel == null -> Refs.blockNoun(v.kind)
+        v == null && !numbered && content.verses.isNotEmpty() -> Refs.blockNoun(content.verses.first().kind)
+        else -> "Verse"
+    }
+    val block = v?.let { it.printedLabel ?: Refs.blockPosition(it.label) } ?: "—"
+    return GoToFields(if (plain) "Book" else "Work", book.name, sectionField, section, blockField, block)
+}
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(private val c: AppContainer) : ViewModel() {
-    val collections = c.library.collections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val collections = c.orderedCollections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val current: StateFlow<CollectionEntity?> = combine(collections, c.settings.currentCollectionUid) { cols, uid ->
         cols.firstOrNull { it.uid == uid } ?: cols.firstOrNull()
@@ -76,11 +114,14 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
             col ?: return@mapLatest null
             val resolved = c.library.resolve(col, pos?.bookName, pos?.chapter, pos?.verseLabel) ?: return@mapLatest null
             val content = c.library.loadChapter(col, resolved.bookName, resolved.chapter)
-            val verse = content?.verses?.firstOrNull { it.label == resolved.verseLabel } ?: content?.verses?.firstOrNull()
-            val ref = if (resolved.verseLabel != null) Refs.verse(resolved.bookName, resolved.chapter, resolved.verseLabel)
-            else content?.let { Refs.chapterTitle(it.book.name, it.book.chapterLabel, it.chapter.number) }
-                ?: "${resolved.bookName} ${resolved.chapter}"
-            ContinueInfo(resolved, ref, verse?.text, content?.book?.chapterLabel)
+            val exact = content?.verses?.firstOrNull { it.label == resolved.verseLabel }
+            val verse = exact ?: content?.verses?.firstOrNull()
+            val ref = when {
+                content == null -> "${resolved.bookName} ${resolved.chapter}"
+                exact != null -> Refs.block(content.book, content.chapter, exact)
+                else -> Refs.sectionReference(content.book, content.chapter)
+            }
+            ContinueInfo(resolved, ref, verse?.text)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val counts = combine(c.annotations.bookmarks(), c.annotations.notes(), c.annotations.highlights()) { b, n, h ->
@@ -91,6 +132,15 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
     val goto: StateFlow<GoTo?> = combine(_goto, continueInfo) { g, ci ->
         g ?: ci?.let { GoTo(it.position.bookName, it.position.chapter, it.position.verseLabel) }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** How the Go to fields are labelled and filled for the chosen position. */
+    val gotoFields: StateFlow<GoToFields?> = combine(current, goto) { col, g -> col to g }
+        .mapLatest { (col, g) ->
+            if (col == null || g == null) return@mapLatest null
+            val content = c.library.loadChapter(col, g.book, g.chapter)
+                ?: return@mapLatest GoToFields("Book", g.book, "Chapter", g.chapter.toString(), "Verse", "—")
+            goToFields(content, g.verse)
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun setGoTo(g: GoTo) { _goto.value = g }
 
@@ -112,6 +162,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
     val cont by vm.continueInfo.collectAsState()
     val counts by vm.counts.collectAsState()
     val goto by vm.goto.collectAsState()
+    val fields by vm.gotoFields.collectAsState()
     val startupError by container.startupError.collectAsState()
     var showCollections by remember { mutableStateOf(false) }
     var picker by remember { mutableStateOf<PickerStep?>(null) }
@@ -133,7 +184,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
         ) {
             if (collections.isEmpty()) {
                 Text("Your library is empty.", style = MaterialTheme.typography.titleMedium)
-                Text("Import a PDF or JSON text in the Library.", color = muted)
+                Text("Import a text (PDF, EPUB, Word, plain text and more) in the Library.", color = muted)
                 OutlinedButton(onClick = nav::library) { Text("Open Library") }
                 return@Column
             }
@@ -190,9 +241,10 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                 SectionLabel("Go to")
                 val g = goto
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SelectorField("Book", g?.book ?: "—", Modifier.weight(2f)) { picker = PickerStep.BOOK }
-                    SelectorField(cont?.chapterLabel ?: "Chapter", g?.chapter?.toString() ?: "—", Modifier.weight(1.1f)) { picker = PickerStep.CHAPTER }
-                    SelectorField("Verse", g?.verse ?: "—", Modifier.weight(1f)) { picker = PickerStep.VERSE }
+                    val f = fields
+                    SelectorField(f?.workField ?: "Book", f?.work ?: g?.book ?: "—", Modifier.weight(2f)) { picker = PickerStep.BOOK }
+                    SelectorField(f?.sectionField ?: "Chapter", f?.section ?: "—", Modifier.weight(1.1f)) { picker = PickerStep.CHAPTER }
+                    SelectorField(f?.blockField ?: "Verse", f?.block ?: "—", Modifier.weight(1f)) { picker = PickerStep.VERSE }
                 }
                 OutlinedButton(
                     onClick = { val cur = current; if (g != null && cur != null) nav.reader(cur.uid, g.book, g.chapter, g.verse) },

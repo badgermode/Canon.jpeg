@@ -1,5 +1,8 @@
 package com.canonlibrary.app.ui.search
 
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -69,10 +72,20 @@ class SearchViewModel(private val c: AppContainer) : ViewModel() {
         cols.firstOrNull { it.uid == uid } ?: cols.firstOrNull()
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    val results: StateFlow<SearchResults?> = combine(query.debounce(250), collection) { q, col -> q to col }
-        .mapLatest { (q, col) ->
-            if (col == null || q.isBlank()) null else c.library.search(col.id, SearchQuery.parse(q))
+    /** Search every text in the library (in library order) instead of only the one being read. */
+    val allTexts: StateFlow<Boolean> = c.settings.searchAllTexts.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val results: StateFlow<SearchResults?> = combine(query.debounce(250), collection, allTexts) { q, col, all -> Triple(q, col, all) }
+        .mapLatest { (q, col, all) ->
+            when {
+                q.isBlank() -> null
+                all -> c.library.search(null, SearchQuery.parse(q))
+                col == null -> null
+                else -> c.library.search(col.id, SearchQuery.parse(q))
+            }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun setAllTexts(v: Boolean) { viewModelScope.launch { c.settings.setSearchAllTexts(v) } }
 }
 
 @Composable
@@ -81,12 +94,13 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
     val query by vm.query.collectAsState()
     val results by vm.results.collectAsState()
     val collection by vm.collection.collectAsState()
+    val allTexts by vm.allTexts.collectAsState()
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { focus.requestFocus() }
 
     Scaffold(
-        topBar = { CanonTopBar("Search", subtitle = collection?.name, onBack = { nav.back() }) },
+        topBar = { CanonTopBar("Search", subtitle = if (allTexts) "All texts" else collection?.name, onBack = { nav.back() }) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -104,18 +118,27 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
                 colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest, focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
             )
+            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !allTexts,
+                    onClick = { vm.setAllTexts(false) },
+                    label = { Text(collection?.name ?: "This text", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                FilterChip(selected = allTexts, onClick = { vm.setAllTexts(true) }, label = { Text("All texts") })
+            }
             val r = results
             when {
                 query.isBlank() -> EmptyState(
-                    "Search ${collection?.name ?: "the library"}",
-                    "All the words you type must appear in a verse. Put a phrase in \"quotes\" to find it exactly. Accents and punctuation are ignored.",
+                    "Search ${if (allTexts) "all texts" else collection?.name ?: "the library"}",
+                    "All the words you type must appear in the same verse or paragraph. Put a phrase in \"quotes\" to find it exactly. Accents and punctuation are ignored.",
                 )
                 r == null -> Unit
-                r.verses.isEmpty() -> EmptyState("No verses found", "Try fewer or different words.")
+                r.verses.isEmpty() -> EmptyState("Nothing found", "Try fewer or different words" + if (allTexts) "." else ", or search all texts.")
                 else -> {
                     Text(
-                        if (r.total > r.verses.size) "${"%,d".format(r.total)} verses · showing the first ${r.verses.size}"
-                        else "${r.total} ${if (r.total == 1) "verse" else "verses"}",
+                        if (r.total > r.verses.size) "${"%,d".format(r.total)} results · showing the first ${r.verses.size}"
+                        else "${r.total} ${if (r.total == 1) "result" else "results"}",
                         style = MaterialTheme.typography.labelMedium,
                         color = LocalCanonColors.current.muted,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
@@ -124,11 +147,12 @@ fun SearchScreen(container: AppContainer, nav: Nav) {
                     LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
                         items(r.verses, key = { it.verse.id }) { v ->
                             Surface(
-                                onClick = { nav.reader(collection?.uid ?: return@Surface, v.bookName, v.chapterNumber, v.verse.label) },
+                                onClick = { nav.reader(v.collectionUid, v.bookName, v.chapterNumber, v.verse.label) },
                                 color = MaterialTheme.colorScheme.background,
                             ) {
                                 Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(Refs.verse(v), style = MaterialTheme.typography.labelLarge, color = LocalCanonColors.current.verseNumber)
+                                    Text(Refs.block(v), style = MaterialTheme.typography.labelLarge, color = LocalCanonColors.current.verseNumber)
+                                    if (allTexts) Text(v.collectionName, style = MaterialTheme.typography.labelSmall, color = LocalCanonColors.current.muted)
                                     Text(
                                         highlighted(v.verse.text.replace('\n', ' '), r.query, highlightColor),
                                         style = MaterialTheme.typography.bodyLarge,

@@ -18,6 +18,12 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 enum class ReadingFont { SERIF, GARAMOND, SANS }
 
+/**
+ * How the library is listed. CUSTOM is the order the user arranged by dragging (stored in the
+ * database); the other modes only change the view and never alter that order.
+ */
+enum class LibrarySort(val label: String) { CUSTOM("Custom order"), ALPHABETICAL("Alphabetical"), RECENT("Recently added") }
+
 data class ReaderSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val fontSizeSp: Float = 19f,
@@ -62,6 +68,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val posVerse = stringPreferencesKey("position_verse")
         val bundledOffered = stringSetPreferencesKey("bundled_offered")
         val searchVersion = intPreferencesKey("search_normalizer_version")
+        val librarySort = stringPreferencesKey("library_sort")
+        val searchAll = booleanPreferencesKey("search_all_texts")
     }
 
     val readerSettings: Flow<ReaderSettings> = store.data.map { p ->
@@ -93,6 +101,15 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setShowMarkers(v: Boolean) = store.edit { it[Keys.showMarkers] = v }
 
     suspend fun setCurrentCollection(uid: String) = store.edit { it[Keys.currentCollection] = uid }
+
+    val librarySort: Flow<LibrarySort> = store.data.map { p ->
+        p[Keys.librarySort]?.let { runCatching { LibrarySort.valueOf(it) }.getOrNull() } ?: LibrarySort.CUSTOM
+    }
+    suspend fun setLibrarySort(sort: LibrarySort) = store.edit { it[Keys.librarySort] = sort.name }
+
+    /** Whether search looks through every text in the library rather than the one being read. */
+    val searchAllTexts: Flow<Boolean> = store.data.map { it[Keys.searchAll] ?: false }
+    suspend fun setSearchAllTexts(v: Boolean) = store.edit { it[Keys.searchAll] = v }
 
     suspend fun setPosition(pos: ReadingPosition) = store.edit {
         it[Keys.currentCollection] = pos.collectionUid
@@ -126,6 +143,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[Keys.posBook]?.let { out["positionBook"] = it }
         p[Keys.posChapter]?.let { out["positionChapter"] = it.toString() }
         p[Keys.posVerse]?.let { out["positionVerse"] = it }
+        p[Keys.librarySort]?.let { out["librarySort"] = it }
+        p[Keys.searchAll]?.let { out["searchAllTexts"] = it.toString() }
         return out
     }
 
@@ -141,5 +160,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         values["positionBook"]?.let { p[Keys.posBook] = it }
         values["positionChapter"]?.toIntOrNull()?.let { p[Keys.posChapter] = it }
         values["positionVerse"]?.let { p[Keys.posVerse] = it }
+        values["librarySort"]?.let { v -> runCatching { LibrarySort.valueOf(v) }.getOrNull()?.let { p[Keys.librarySort] = it.name } }
+        values["searchAllTexts"]?.toBooleanStrictOrNull()?.let { p[Keys.searchAll] = it }
     }
 }

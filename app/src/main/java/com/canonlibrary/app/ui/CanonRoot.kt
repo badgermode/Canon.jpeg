@@ -54,7 +54,7 @@ import kotlinx.serialization.Serializable
     val verse: String = "",
 )
 @Serializable object LibraryRoute
-@Serializable data class ImportRoute(val kind: String)
+@Serializable object ImportRoute
 @Serializable object SettingsRoute
 
 /** Navigation actions shared by the screens. */
@@ -73,7 +73,7 @@ class Nav(private val controller: NavHostController) {
     fun notes() = controller.navigate(NotesRoute) { launchSingleTop = true }
     fun highlights() = controller.navigate(HighlightsRoute) { launchSingleTop = true }
     fun library() = controller.navigate(LibraryRoute) { launchSingleTop = true }
-    fun import(kind: String) = controller.navigate(ImportRoute(kind)) { launchSingleTop = true }
+    fun import() = controller.navigate(ImportRoute) { launchSingleTop = true }
     fun settings() = controller.navigate(SettingsRoute) { launchSingleTop = true }
     fun editNote(uid: String) = controller.navigate(NoteEditorRoute(noteUid = uid))
     fun newNote(collectionUid: String, book: String, chapter: Int, verse: String) =
@@ -107,7 +107,7 @@ fun CanonRoot(container: AppContainer, openRequests: StateFlow<OpenVerseRequest?
             composable<HighlightsRoute> { HighlightsScreen(container, nav) }
             composable<NoteEditorRoute> { entry -> NoteEditorScreen(container, nav, entry.toRoute()) }
             composable<LibraryRoute> { LibraryScreen(container, nav) }
-            composable<ImportRoute> { entry -> ImportScreen(container, nav, entry.toRoute<ImportRoute>().kind) }
+            composable<ImportRoute> { ImportScreen(container, nav) }
             composable<SettingsRoute> { SettingsScreen(container, nav) }
         }
     }

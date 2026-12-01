@@ -291,7 +291,7 @@ object StructureAnalyzer {
                         val gaps = fit.gaps
                         if (gaps.isNotEmpty()) { irregular += gaps.size; issues += ImportIssue(Severity.WARNING, "No verse ${gaps.joinToString(", ")} is printed.", where) }
                         fit.misprints.forEach { m -> irregular++; issues += ImportIssue(Severity.WARNING, "Verse number ${m.candidate.printed} is printed where ${m.slot} was expected; kept as printed.", where) }
-                        fit.ocrFixes.forEach { m -> issues += ImportIssue(Severity.INFO, "\"${m.candidate.printed}\" was printed with letters for digits (read as ${m.candidate.value}).", where) }
+                        fit.ocrFixes.forEach { m -> issues += ImportIssue(Severity.INFO, "\"${m.candidate.raw}\" is printed with letters for digits; read as verse ${m.candidate.value}.", where) }
                         fit.leftInText.forEach { c -> irregular++; issues += ImportIssue(Severity.INFO, "The number ${c.printed} does not fit the verse sequence and was left in the text.", where) }
                         if (!fit.numbered && s.content.any { it is SourceItem.Para }) issues += ImportIssue(Severity.INFO, "No verse numbers here; its paragraphs were kept as they are.", where)
                     }

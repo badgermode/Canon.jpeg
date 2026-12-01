@@ -34,6 +34,8 @@ object VerseNumbering {
         val ocr: Boolean,
         /** Printed raised or bold. */
         val marked: Boolean,
+        /** The token exactly as printed. */
+        val raw: String = printed,
     )
 
     data class Chosen(val candidate: Candidate, val slot: Int)
@@ -68,7 +70,7 @@ object VerseNumbering {
     private val QUANTITY_AFTER = setOf(
         "years", "year", "days", "day", "months", "hours", "men", "women", "talents", "cubits", "shekels", "denarii", "times",
         "miles", "stadia", "furlongs", "pounds", "measures", "loaves", "fishes", "baskets", "thousand", "hundred",
-        "o'clock", "percent", "per", "and", "or", "of", "to",
+        "o'clock", "percent", "per",
     )
 
     /**
@@ -89,8 +91,12 @@ object VerseNumbering {
             var textStart = m.range.last + 1
             while (textStart < text.length && (text[textStart] == ' ' || text[textStart] == '\t' || text[textStart] == ' ')) textStart++
             val before = text.substring(maxOf(0, start - 24), start)
-            val prevWord = Regex("([\\p{L}§]+)\\.?\\s*$").find(before)?.groupValues?.get(1)?.lowercase()
-            if (prevWord != null && prevWord in STOP_BEFORE && before.trimEnd().lastOrNull()?.let { it.isLetter() || it == '.' } == true) continue
+            // "chapter 5", "Psalm 23", "ch. 5", "p. 12", "in the year 30": references and quantities, not verses
+            // (a full word followed by a full stop ends a sentence: "… days and years. 7 For who …")
+            Regex("([\\p{L}§]+)(\\.?)\\s*$").find(before)?.let { m ->
+                val w = m.groupValues[1].lowercase()
+                if (w in STOP_BEFORE && (m.groupValues[2].isEmpty() || w.length <= 4)) return@let true else null
+            }?.let { continue }
             val after = text.substring(textStart, minOf(text.length, textStart + 24))
             val nextWord = Regex("^[\"“‘'(\\[]?([\\p{L}']+)").find(after)?.groupValues?.get(1) ?: ""
             val prevChar = before.substringAfterLast('\u2029').trimEnd().lastOrNull()
@@ -109,7 +115,7 @@ object VerseNumbering {
             if (nextWord.lowercase() in QUANTITY_AFTER) strength *= 0.3f
             val marked = strongMarks.any { mk -> mk.start <= start && mk.end >= start + 1 }
             if (marked) strength += 3f
-            out[start] = Candidate(start, textStart, value, value.toString(), strength, m.groupValues[2] == ".", ocr, marked)
+            out[start] = Candidate(start, textStart, value, value.toString(), strength, m.groupValues[2] == ".", ocr, marked, raw = token)
         }
         // raised or bold numbers glued to the text ("earth.2And")
         for (mk in strongMarks) {

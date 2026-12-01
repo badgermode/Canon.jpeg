@@ -47,6 +47,10 @@ object BlockKind {
     const val STANZA = "stanza"
 }
 
+/**
+ * Where a collection came from. Imported documents store their format's name in lower case
+ * ("pdf", "json", "epub", "docx", "txt" …), so new formats need no schema change.
+ */
 object SourceType {
     const val BUNDLED = "bundled"
     const val JSON = "json"

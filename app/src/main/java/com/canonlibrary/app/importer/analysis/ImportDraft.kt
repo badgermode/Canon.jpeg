@@ -154,9 +154,51 @@ data class ImportDraft(
             kind = m?.kind ?: if (it.kind == SectionKind.TEXT) SectionKind.TITLED else it.kind)
     }
 
-    fun setSectionKind(w: Int, s: Int, kind: String) = editSection(w, s) { it.copy(kind = kind) }
+    /** Changes a section's type ("chapter" → "ode"); with [sameKind], also every other section of the work that had the same type. */
+    fun setSectionKind(w: Int, s: Int, kind: String, sameKind: Boolean = false): ImportDraft = editWork(w) { work ->
+        val old = work.sections.getOrNull(s)?.kind ?: return@editWork work
+        work.copy(sections = work.sections.mapIndexed { i, x -> if (i == s || (sameKind && x.kind == old)) x.copy(kind = kind) else x })
+    }
 
     fun setLevel(w: Int, s: Int, level: Int) = editSection(w, s) { it.copy(level = level.coerceIn(0, 4)) }
+
+    /** Removes a section and its text (for a table of contents or other matter that is not part of the work). */
+    fun removeSection(w: Int, s: Int): ImportDraft = editWork(w) { work ->
+        if (s !in work.sections.indices) work else work.copy(sections = work.sections.take(s) + work.sections.drop(s + 1))
+    }
+
+    /** Makes section [s] the first section of a new work named after it; a heading with no text of its own becomes just the name. */
+    fun startWorkAt(w: Int, s: Int): ImportDraft {
+        val work = works.getOrNull(w) ?: return this
+        if (s <= 0 || s >= work.sections.size) return this
+        val head = work.sections[s]
+        val rest = work.sections.drop(s).let { if (head.blocks.isEmpty()) it.drop(1) else it }
+        if (rest.isEmpty()) return this
+        val base = rest.minOf { it.level }
+        val created = DraftWork(
+            name = head.displayName(s),
+            sections = rest.map { it.copy(level = it.level - base) },
+            numbering = work.numbering,
+            versesDetected = work.versesDetected,
+        )
+        return copy(works = works.take(w) + work.copy(sections = work.sections.take(s)) + created + works.drop(w + 1))
+    }
+
+    /** Joins work [w] onto the end of the work before it: its name becomes a heading and its sections are nested under it. */
+    fun joinWithPreviousWork(w: Int): ImportDraft {
+        if (w <= 0 || w >= works.size) return this
+        val prev = works[w - 1]
+        val cur = works[w]
+        val introBlocks = cur.intro?.split(Regex("\n\\s*\n"))?.map { it.trim() }?.filter { it.isNotEmpty() }
+            ?.map { DraftBlock(key = "", printed = null, kind = BlockKind.PARAGRAPH, text = it) }.orEmpty()
+        val heading = DraftSection(
+            label = cur.name, kind = SectionKind.TITLED, number = null, title = null, level = 0,
+            page = cur.sections.firstOrNull()?.page, content = emptyList(), blocks = renumber(introBlocks), edited = introBlocks.isNotEmpty(),
+        )
+        val nested = cur.sections.map { it.copy(level = (it.level + 1).coerceAtMost(4)) }
+        val joined = prev.copy(sections = prev.sections + heading + nested)
+        return copy(works = works.take(w - 1) + joined + works.drop(w + 1))
+    }
 
     /** Starts a new section at block [b] of section [s]. */
     fun splitSection(w: Int, s: Int, b: Int, label: String): ImportDraft = editWork(w) { work ->

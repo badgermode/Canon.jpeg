@@ -10,9 +10,9 @@ import com.canonlibrary.app.data.SettingsRepository
 import com.canonlibrary.app.data.db.CanonDatabase
 import com.canonlibrary.app.data.db.SourceType
 import com.canonlibrary.app.importer.BundledLibrary
+import com.canonlibrary.app.importer.DocumentImporter
 import com.canonlibrary.app.importer.CollectionExporter
 import com.canonlibrary.app.importer.LibraryWriter
-import com.canonlibrary.app.importer.pdf.PdfImporter
 import com.canonlibrary.app.util.TextNormalizer
 import com.canonlibrary.app.widget.DailyVerseManager
 import com.canonlibrary.app.widget.DailyVerseScheduler
@@ -48,7 +48,8 @@ class AppContainer(
     val backup = BackupManager(db, settings, BuildConfig.VERSION_NAME)
     val dailyVerse = dailyVerseStore?.let { DailyVerseManager(it, library, settings, clock) }
         ?: DailyVerseManager(appContext, library, settings)
-    val pdfImporter by lazy { PdfImporter(appContext) }
+    /** Reads files of every supported format into a reviewable draft. */
+    val documents by lazy { DocumentImporter(appContext) }
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

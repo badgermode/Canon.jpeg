@@ -197,20 +197,15 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                 Spacer(Modifier.height(20.dp))
                 SectionLabel("Add a text")
                 Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    FilledTonalButton(onClick = { nav.import("pdf") }, modifier = Modifier.weight(1f)) {
-                        CIcon(R.drawable.ic_pdf, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
-                        Spacer(Modifier.width(8.dp)); Text("Import PDF")
-                    }
-                    FilledTonalButton(onClick = { nav.import("json") }, modifier = Modifier.weight(1f)) {
-                        CIcon(R.drawable.ic_data_object, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
-                        Spacer(Modifier.width(8.dp)); Text("Import JSON")
-                    }
+                FilledTonalButton(onClick = { nav.import() }, modifier = Modifier.fillMaxWidth()) {
+                    CIcon(R.drawable.ic_upload_file, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Spacer(Modifier.width(8.dp)); Text("Import a file")
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Files are read entirely on this phone, and you review what was found before anything is added. " +
-                        "PDFs need selectable text (not scanned images). For texts that do not convert well from PDF, use the JSON format described in the README.",
+                    "PDF, EPUB, Word (DOCX and DOC), OpenDocument (ODT), RTF, HTML, Markdown, plain text, XML (OSIS, Zefania, TEI) and JSON. " +
+                        "Files are read entirely on this phone; you see what was recognised, and can correct it, before anything is added. " +
+                        "Scanned PDFs (pictures of pages) need text recognition in another program first.",
                     style = MaterialTheme.typography.bodySmall, color = muted,
                 )
             }
@@ -279,7 +274,6 @@ private fun sourceLine(c: CollectionEntity): String {
     val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(c.importedAt))
     return when (c.sourceType) {
         SourceType.BUNDLED -> "Built-in · ${c.sourceName ?: ""}".trimEnd(' ', '·')
-        SourceType.PDF -> "Imported from PDF ${c.sourceName ?: ""} · $date"
-        else -> "Imported from JSON ${c.sourceName ?: ""} · $date"
+        else -> "Imported from ${c.sourceName ?: c.sourceType.uppercase()} · $date"
     }
 }

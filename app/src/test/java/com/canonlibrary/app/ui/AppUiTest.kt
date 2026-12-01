@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -28,7 +29,6 @@ import com.canonlibrary.app.data.ThemeMode
 import com.canonlibrary.app.ui.library.ImportContent
 import com.canonlibrary.app.ui.library.ImportState
 import com.canonlibrary.app.ui.library.ImportViewModel
-import com.canonlibrary.app.ui.library.KIND_PDF
 import com.canonlibrary.app.ui.theme.CanonTheme
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -217,10 +217,12 @@ class AppUiTest {
     @Test fun importReviewForTheSuppliedPsalterPdf() {
         val vm = ImportViewModel(c)
         val file = TestEnv.resource("pdf/Marcionite_Psalter-1.pdf")
-        vm.load(context, Uri.fromFile(file), KIND_PDF)
+        vm.load(context, Uri.fromFile(file))
         compose.setContent {
             val state by vm.state.collectAsState()
-            CanonTheme(ThemeMode.LIGHT) { ImportContent(KIND_PDF, state, onBack = {}, onConfirm = vm::confirm, onRead = {}) }
+            CanonTheme(ThemeMode.LIGHT) {
+                ImportContent(state, onBack = {}, onConfirm = vm::confirm, onRead = {}, onEdit = vm::edit, onUndo = vm::undo)
+            }
         }
         try {
             await(60_000) { vm.state.value is ImportState.Review || vm.state.value is ImportState.Failed }
@@ -228,9 +230,10 @@ class AppUiTest {
             throw AssertionError("import state stuck at ${vm.state.value}", e)
         }
         assertTrue(vm.state.value.toString(), vm.state.value is ImportState.Review)
-        waitForText("Books found", substring = true)
+        waitForText("Sections")
+        waitForText("Structure recognised", substring = true)
         shot("11-import-review")
-        compose.onNodeWithText("Import").performClick()
+        compose.onNode(hasText("Import") and hasClickAction()).performClick()
         await(15_000) { vm.state.value is ImportState.Done }
         val saved = (vm.state.value as ImportState.Done).collection
         assertEquals(766, saved.verseCount)

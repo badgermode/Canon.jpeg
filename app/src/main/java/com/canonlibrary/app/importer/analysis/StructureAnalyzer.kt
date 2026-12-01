@@ -52,6 +52,11 @@ object StructureAnalyzer {
         val numbers = members.map { it.pattern!!.number }
         val regular: Float get() = if (members.size < 2) 0f else (1 until members.size).count { numbers[it] == numbers[it - 1] + 1 }.toFloat() / (members.size - 1)
         val restarts: Int get() = (1 until members.size).count { numbers[it] <= numbers[it - 1] }
+        /** Like [regular], but a sequence that starts again at 1 (in a new work or part) counts as in order. */
+        /** Share of steps where the number goes up (a selection of psalms or odes still rises). */
+        val increasing: Float get() = if (members.size < 2) 0f else (1 until members.size).count { numbers[it] > numbers[it - 1] }.toFloat() / (members.size - 1)
+        val regularAcrossRestarts: Float get() = if (members.size < 2) 0f else
+            (1 until members.size).count { numbers[it] == numbers[it - 1] + 1 || numbers[it] == 1 }.toFloat() / (members.size - 1)
     }
 
     fun analyze(doc: SourceDocument): ImportDraft {
@@ -99,7 +104,11 @@ object StructureAnalyzer {
         val families = cands.filter { it.pattern != null }
             .groupBy { c -> c.pattern!!.kind ?: "bare:${c.pattern.style}" }
             .map { (k, v) -> Family(k, v) }
-            .filter { f -> f.members.size >= 2 && (f.regular >= 0.6f || f.restarts >= 1 && f.regular >= 0.4f) }
+            .filter { f ->
+                f.members.size >= 2 && (f.regular >= 0.6f || f.restarts >= 1 && f.regular >= 0.4f ||
+                    // "Psalm 3, Psalm 4, Psalm 11 …": a named selection whose numbers rise is a series of sections too
+                    !f.key.startsWith("bare:") && f.members.size >= 3 && f.increasing >= 0.85f)
+            }
             .filter { f -> !f.key.startsWith("bare:") || f.members.all { it.visual >= 1.6f || it.explicitLevel > 0 } }
         val sectionFamily = families.maxWithOrNull(compareBy<Family>({ it.members.size * (0.5f + it.regular) }, { it.regular }))
 
@@ -110,6 +119,7 @@ object StructureAnalyzer {
         val sectionStarts = LinkedHashMap<Int, SectionStart>() // block index -> what starts there
         var workTitles = emptyList<Cand>()
         var structureKind: String
+        var sectionRegularity = 1f
 
         if (sectionFamily != null) {
             structureKind = "family"
@@ -128,8 +138,10 @@ object StructureAnalyzer {
             val minor = cands.filter { it.index !in sectionStarts && it !in workTitles && it.index > firstSection }
             for (m in minor) sectionStarts.putIfAbsent(m.index, SectionStart(m, level = -1))
             val f = sectionFamily
+            // numbering that starts again under each work or part is in order
+            sectionRegularity = if (workTitles.isNotEmpty() || parents.isNotEmpty()) f.regularAcrossRestarts else f.regular
             reasons += "Found ${f.members.size} section headings of the form \"${f.members.first().text.take(40)}\"" +
-                (if (f.regular >= 0.95f) ", numbered in sequence." else ", with irregular numbering.")
+                (if (sectionRegularity >= 0.95f) ", numbered in sequence" + (if (f.restarts > 0) " within each work or part." else ".") else ", with irregular numbering.")
         } else if (explicit.size >= 2) {
             structureKind = "levels"
             val levels = explicit.map { it.explicitLevel }
@@ -182,7 +194,7 @@ object StructureAnalyzer {
         }
         val title = titleCand?.let { tidyTitle(it.text) }
             ?: doc.metaTitle?.let { tidyTitle(it) }
-            ?: tidyTitle(doc.fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' '))
+            ?: fileTitle(doc.fileName)
         var edition: String? = null
         var author: String? = doc.metaAuthor
         val front = ArrayList<DocBlock>()
@@ -246,14 +258,28 @@ object StructureAnalyzer {
                 continue
             }
             if (start != null && start.level < 0) {
+                // between a work's title and its first section, a subheading ("THE SECOND SECTION") introduces the work
+                if (sec == null && work.sections.isEmpty() && workTitles.isNotEmpty()) {
+                    work.intro.add(DocParagraph(start.cand.text, isolated = true, page = start.cand.page))
+                    continue
+                }
                 val s = sec ?: SecB(null, SectionKind.TEXT, null, null, 0, start.cand.page).also { work.sections += it; sec = it }
                 s.content += SourceItem.Minor(start.cand.text)
                 continue
             }
             when (b) {
                 is DocParagraph -> {
+                    // in a text of several works, lines between a work's title and its first section introduce the work
+                    if (sec == null && work.sections.isEmpty() && workTitles.isNotEmpty()) { work.intro.add(b); continue }
                     val s = sec ?: SecB(null, SectionKind.TEXT, null, null, 0, b.page).also { work.sections += it; sec = it }
-                    s.content += SourceItem.Para(b)
+                    val title = if (s.number != null && s.title == null && s.content.isEmpty()) sectionTitleLine(b) else null
+                    if (title != null) {
+                        s.title = title
+                        val rest = b.text.substringAfter('\n').trim()
+                        if (rest.isNotEmpty()) s.content += SourceItem.Para(b.copy(text = rest, lineBroken = '\n' in rest, marks = emptyList()))
+                    } else {
+                        s.content += SourceItem.Para(b)
+                    }
                 }
                 is DocHeading -> {
                     val s = sec ?: SecB(null, SectionKind.TEXT, null, null, 0, b.page).also { work.sections += it; sec = it }
@@ -293,7 +319,7 @@ object StructureAnalyzer {
                         fit.misprints.forEach { m -> irregular++; issues += ImportIssue(Severity.WARNING, "Verse number ${m.candidate.printed} is printed where ${m.slot} was expected; kept as printed.", where) }
                         fit.ocrFixes.forEach { m -> issues += ImportIssue(Severity.INFO, "\"${m.candidate.raw}\" is printed with letters for digits; read as verse ${m.candidate.value}.", where) }
                         fit.leftInText.forEach { c -> irregular++; issues += ImportIssue(Severity.INFO, "The number ${c.printed} does not fit the verse sequence and was left in the text.", where) }
-                        if (!fit.numbered && s.content.any { it is SourceItem.Para }) issues += ImportIssue(Severity.INFO, "No verse numbers here; its paragraphs were kept as they are.", where)
+                        if (fit.chosen.isEmpty() && s.content.any { it is SourceItem.Para }) issues += ImportIssue(Severity.INFO, "No verse numbers here; its paragraphs were kept as they are.", where)
                     }
                 }
                 DraftSection(s.label, s.kind, s.number, s.title, s.level, s.page, s.content.toList(), seg.blocks)
@@ -301,7 +327,9 @@ object StructureAnalyzer {
             if (mode == Numbering.PARAGRAPHS && numbered > 0) {
                 issues += ImportIssue(Severity.WARNING, "$numbered of ${w.sections.size} sections print numbers that could be verse numbers; the text was kept as paragraphs. Switch to numbered verses if they are.", w.name)
             }
-            DraftWork(tidyTitle(w.name), w.author, w.intro.filterIsInstance<DocParagraph>().joinToString("\n\n") { it.text }.ifBlank { null }, sections, mode, numbered > 0)
+            // an unnamed section left without any text (a lone subheading) is dropped when the work has others
+            val kept = sections.filterNot { it.label == null && it.kind == SectionKind.TEXT && it.blocks.isEmpty() }.ifEmpty { sections }
+            DraftWork(tidyTitle(w.name), w.author, w.intro.filterIsInstance<DocParagraph>().joinToString("\n\n") { it.text }.ifBlank { null }, kept, mode, numbered > 0)
         }
         if (draftWorks.isEmpty()) throw ImportFailure("No text was found in this file.")
 
@@ -310,7 +338,7 @@ object StructureAnalyzer {
         val paragraphs = paras.size
         var confidence = Confidence.HIGH
         when (structureKind) {
-            "family" -> if ((sectionFamily?.regular ?: 0f) < 0.9f) { confidence = Confidence.MEDIUM; reasons += "Some section numbers are out of sequence." }
+            "family" -> if (sectionRegularity < 0.9f) { confidence = Confidence.MEDIUM; reasons += "Some section numbers are out of sequence." }
             "levels" -> Unit
             "visual" -> { confidence = Confidence.MEDIUM; reasons += "Section titles were recognised from their typography only." }
             else -> {
@@ -348,7 +376,20 @@ object StructureAnalyzer {
 
     private class SectionStart(val cand: Cand, val level: Int)
 
-    private class SecB(val label: String?, val kind: String, val number: Int?, val title: String?, val level: Int, val page: Int?) {
+    /**
+     * The first line of a stanza-like block straight after a numbered heading, when it reads like a
+     * title ("Psalm 3" followed by "Help when enemies multiply"): short, starting with a capital,
+     * without a verse number or closing punctuation, and with more lines below it.
+     */
+    private fun sectionTitleLine(b: DocParagraph): String? {
+        if (!b.lineBroken || '\n' !in b.text || b.marks.isNotEmpty()) return null
+        val first = b.text.substringBefore('\n').trim()
+        if (first.length !in 3..70 || !first.first().isUpperCase() || first.last() in ".,;:" || first.first().isDigit()) return null
+        if (first.split(' ').size > 10) return null
+        return first
+    }
+
+    private class SecB(val label: String?, val kind: String, val number: Int?, var title: String?, val level: Int, val page: Int?) {
         val content = ArrayList<SourceItem>()
     }
 
@@ -429,7 +470,7 @@ object StructureAnalyzer {
             }
             verses += V(m.groupValues[1].ifBlank { null }, m.groupValues[2].toInt(), m.groupValues[3], m.groupValues[4].trim(), page)
         }
-        val title = titleLines.firstOrNull()?.let { tidyTitle(it) } ?: doc.metaTitle ?: tidyTitle(doc.fileName.substringBeforeLast('.'))
+        val title = titleLines.firstOrNull()?.let { tidyTitle(it) } ?: doc.metaTitle ?: fileTitle(doc.fileName)
         val issues = ArrayList<ImportIssue>()
         val works = verses.groupBy { it.book ?: title }.map { (book, vs) ->
             val sections = vs.groupBy { it.ch }.map { (ch, cv) ->
@@ -463,15 +504,33 @@ object StructureAnalyzer {
             }
             DraftWork(b.name, b.author, b.intro, sections, if (b.chapters.any { c -> c.verses.any { it.printed != null } }) Numbering.VERSES else Numbering.PARAGRAPHS, true)
         }
+        val inferred = doc.format == DocFormat.PDF
+        val warnings = p.warnings.count { it.severity == Severity.WARNING }
+        val confidence = when {
+            p.errors.isNotEmpty() -> Confidence.LOW
+            inferred && (warnings > 0 || p.warnings.any { "inferred" in it.message }) -> Confidence.MEDIUM
+            else -> Confidence.HIGH
+        }
+        val name = if (p.books.size > 1 && p.meta.name.equals(p.books.first().name, ignoreCase = true)) fileTitle(doc.fileName) else p.meta.name
         val report = AnalysisReport(
-            Confidence.HIGH,
-            listOf("The file states its own books, chapters and verses; they were kept exactly."),
+            confidence,
+            listOf(
+                if (inferred) "Verse numbers were recognised from how they are printed (labels, superscript, small or bold numbers), books from their titles and chapters from their headings or numbering."
+                else "The file states its own books, chapters and verses; they were kept exactly.",
+            ),
             "${works.size} ${if (works.size == 1) "work" else "works"} · ${works.sumOf { it.sections.size }} sections · " +
                 if (p.numberedCount > 0) "numbered verses" else "paragraphs",
             p.books.sumOf { b -> b.chapters.sumOf { it.commentary.size } }, works.any { w -> w.sections.any { it.level > 0 } },
             p.warnings,
         )
-        return ImportDraft(p.meta.name, p.meta.edition, p.meta.language, doc.fileName, doc.format, works, report, doc.notes)
+        return ImportDraft(name, p.meta.edition, p.meta.language, doc.fileName, doc.format, works, report, doc.notes)
+    }
+
+    /** A title made from a file name: "odes_of_solomon.pdf" → "Odes of Solomon". */
+    fun fileTitle(fileName: String): String {
+        val base = fileName.substringBeforeLast('.').replace('_', ' ').replace('-', ' ').replace(Regex("\\s+"), " ").trim()
+        if (base.any { it.isUpperCase() }) return tidyTitle(base)
+        return base.split(' ').mapIndexed { i, w -> if (i > 0 && w in SMALL_WORDS) w else w.replaceFirstChar { it.uppercase() } }.joinToString(" ")
     }
 }
 
@@ -492,7 +551,7 @@ object Segmenter {
             when (item) {
                 is SourceItem.Minor -> headings += sb.length to item.text
                 is SourceItem.Para -> {
-                    if (sb.isNotEmpty()) sb.append(' ')
+                    if (sb.isNotEmpty()) sb.append('\u2029')
                     starts += sb.length
                     paras += item.p
                     val off = sb.length
@@ -504,18 +563,43 @@ object Segmenter {
         return Flat(sb.toString(), starts, paras, marks, headings)
     }
 
+    private val ENDS_SENTENCE = Regex("[.,;:!?\u201D\u2019\"']$")
+    private val STARTS_WITH_NUMBER = Regex("^\\(?\\d{1,3}[a-z]?[.)]?\\s")
+
+    /**
+     * In numbered text, a short line of its own that reads like a title (a capital first letter,
+     * no closing punctuation; a reference in brackets may follow) and is followed by a paragraph
+     * that begins with a verse number is a section heading inside the text, such as "Paul's
+     * Greeting to Titus (2 Corinthians 8:16–24)". It becomes the next verse's heading rather than
+     * part of a verse.
+     */
+    fun withMinorHeadings(content: List<SourceItem>): List<SourceItem> {
+        if (content.size < 2) return content
+        return content.mapIndexed { i, item ->
+            val p = (item as? SourceItem.Para)?.p ?: return@mapIndexed item
+            val t = p.text.trim()
+            val next = (content.getOrNull(i + 1) as? SourceItem.Para)?.p?.text?.trim() ?: return@mapIndexed item
+            val words = t.substringBefore('(').trim().split(Regex("\\s+"))
+            val titleLike = '\n' !in t && t.length in 3..110 && t.first().isUpperCase() && !ENDS_SENTENCE.containsMatchIn(t) &&
+                !STARTS_WITH_NUMBER.containsMatchIn("$t ") && words.size in 1..14 && p.marks.isEmpty()
+            if (titleLike && STARTS_WITH_NUMBER.containsMatchIn(next)) SourceItem.Minor(t) else item
+        }
+    }
+
     fun fitOf(content: List<SourceItem>): VerseNumbering.Fit {
-        val f = flatten(content)
+        val f = flatten(withMinorHeadings(content))
         return VerseNumbering.fit(VerseNumbering.candidates(f.text, f.paraStarts.toSet(), f.marks), f.text.length)
     }
 
     fun segment(content: List<SourceItem>, mode: Numbering, notes: Map<String, String>): Result {
-        val f = flatten(content)
+        val f = flatten(if (mode == Numbering.VERSES) withMinorHeadings(content) else content)
         if (f.text.isEmpty()) return Result(emptyList(), null)
         fun paraIndexAt(pos: Int) = f.paraStarts.indexOfLast { it <= pos }.coerceAtLeast(0)
         fun notesIn(from: Int, to: Int) = f.marks.filter { it.kind == MarkKind.NOTE_REF && it.start in from..to }.mapNotNull { m -> m.noteId?.let { notes[it] } }
-        fun headingFor(from: Int, to: Int, taken: MutableSet<Int>): String? {
-            val hs = f.headings.withIndex().filter { (i, h) -> i !in taken && h.first <= to && h.first >= from - 1 }
+        // A heading belongs to the block that starts right after it. A heading followed by text that
+        // begins no block (a verse number in mid-paragraph) goes with the next block that starts; none is lost.
+        fun headingFor(from: Int, @Suppress("UNUSED_PARAMETER") to: Int, taken: MutableSet<Int>): String? {
+            val hs = f.headings.withIndex().filter { (i, h) -> i !in taken && h.first <= from }
             hs.forEach { taken += it.index }
             return hs.joinToString(" · ") { it.value.second }.ifBlank { null }
         }
@@ -546,7 +630,7 @@ object Segmenter {
                     val end = fit.chosen.getOrNull(i + 1)?.candidate?.start ?: f.text.length
                     val raw = f.text.substring(c.textStart.coerceAtMost(end), end)
                     val poetic = (paraIndexAt(c.start)..paraIndexAt(maxOf(c.start, end - 1))).any { f.paras.getOrNull(it)?.lineBroken == true }
-                    val text = raw.replace(" ", if (poetic) "\n" else " ").trim()
+                    val text = raw.replace("\u2029", if (poetic) "\n" else " ").trim()
                     if (text.isEmpty()) return@forEachIndexed
                     out += DraftBlock("", c.printed, BlockKind.VERSE, text,
                         heading = headingFor(c.start, end, takenHeadings), page = f.paras[paraIndexAt(c.start)].page, notes = notesIn(c.start, end))

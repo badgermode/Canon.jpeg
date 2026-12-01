@@ -239,4 +239,49 @@ class AppUiTest {
         assertEquals(766, saved.verseCount)
         assertTrue(runBlocking { c.library.collections().size } == 5) // added alongside the built-in copy
     }
+
+    /** The Odes of Solomon through the import preview: confidence, works and sections, and one section's blocks. */
+    @Test fun odesImportPreview() {
+        val vm = ImportViewModel(c)
+        vm.loadFile(TestEnv.resource("pdf/Odes_of_Solomon.pdf"))
+        compose.setContent {
+            val state by vm.state.collectAsState()
+            CanonTheme(ThemeMode.LIGHT) {
+                ImportContent(state, onBack = {}, onConfirm = vm::confirm, onRead = {}, onEdit = vm::edit, onUndo = vm::undo)
+            }
+        }
+        await(60_000) { vm.state.value is ImportState.Review }
+        waitForText("Structure recognised", substring = true)
+        waitForText("The Odes of Solomon")
+        shot("17-import-odes")
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Ode 5"))
+        compose.onNodeWithText("Ode 5").performClick()
+        waitForText("Heading as printed", substring = true)
+        shot("18-import-section")
+    }
+
+    /** An imported work with named sections: the reader's heading, verse numbers as printed, and the section picker. */
+    @Test fun readingAnImportedOde() {
+        val r = c.documents.readFile(TestEnv.resource("pdf/Odes_of_Solomon.pdf"), "Odes_of_Solomon.pdf")
+        val saved = runBlocking { c.writer.write(r.draft.toParsed(r.id), "pdf", "Odes_of_Solomon.pdf", r.id) }
+        compose.setContent { Host() }
+        waitForText("Continue reading")
+        requests.value = OpenVerseRequest(saved.uid, "The Odes of Solomon", 1, null)
+        waitForText("The Lord is on my head like a crown", substring = true)
+        waitForText("Ode 1")
+        shot("19-reader-odes")
+        compose.onNodeWithContentDescription("Choose").performClick()
+        waitForText("Work", substring = false)
+        waitForText("Ode 2")
+        shot("20-picker-odes")
+    }
+
+    @Test fun libraryWithItsOrder() {
+        compose.setContent { Host() }
+        waitForText("Library")
+        compose.onNodeWithText("Library").performClick()
+        waitForText("Long-press a text", substring = true)
+        waitForText("27 books · 260 chapters", substring = true)
+        shot("21-library-order")
+    }
 }

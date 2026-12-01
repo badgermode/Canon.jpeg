@@ -122,3 +122,25 @@ Unnumbered blocks get sequential internal keys, and no verse number is ever show
   - Scanned PDFs are detected and refused with an explanation instead of producing a wrong text. The pipeline is format-neutral, so an OCR extractor can be added later without changing the model.
 - **DOC (Word 97–2003)** is read for text, paragraphs and heading styles from the piece table. Fast-saved or encrypted files are refused with an explanation.
 - **Generic JSON** (shapes other than the app's documented format) is refused with a pointer to the format description, because its structure cannot be inferred reliably.
+
+## 4. Results in 1.3.0
+
+Measured by the automated tests (`ImportFixturesTest`, `MigrationTest`, `LibraryOrderTest`,
+`ImportFlowTest`), on real documents:
+
+| Test | Document | Result |
+|---|---|---|
+| A | Berean Standard Bible PDF, pages with 2 John, 3 John and Jude | 3 books, 13 + 14 + 25 verses; every verse identical to the verified BSB text. This exposed three faults in the Bible verse parser, now fixed: book titles drawn after their text in the page's content stream, section headings in bold at text size in a column, and words broken over lines. |
+| B | BSB Titus and Philemon as plain text (reference on every line; chapter headings with inline numbers and section headings) | Every verse identical; section headings become headings of the next verse instead of verse text. |
+| C | The Odes of Solomon PDF | 42 odes, once each, in order. The document's own numbers are kept with all 8 irregularities reported (Ode 5 has no verse 10; Ode 9 prints 6 where 7 is expected; …). Ode 2's "missing." stays an unnumbered paragraph. Compared with an independent extraction by poppler: 9,224 words each, the only differences being Ode 8's verse numbers printed "l2" and "l3" (read as 12 and 13). Navigation between odes, structural references and the switch to paragraphs work. |
+| D | Epistle to Diognetus | **Not tested.** Wikisource could not be reached from the development environment (the download was refused), and the text was not reproduced from memory. |
+| E | EPUB with works (h1), chapters (h2), section headings (h3) and superscript verse numbers | 2 works, 4 chapters, headings kept, every verse identical; high confidence. |
+| F | The BSB preface as plain text, without headings | One undivided section of 7 blocks (5 paragraphs, 2 quotations kept line by line), word for word; references by paragraph position. |
+| G | The supplied Marcionite Psalter, converted to plain text by poppler (running heads, page numbers, psalms 3, 4, 5, 6, 11 …) | 233 running heads, footers and page numbers removed; the two parts as works; all 53 psalm numbers and titles; all 766 verses identical to the verified edition. |
+| H | A 1.2.0 database | Upgraded with texts, bookmarks, notes and highlights intact, the 1.2.0 library order kept, old verse labels shown as before. |
+| I | The library | Drag by handle and by long press; the order survives a restart; imports go to the end; sort views do not change the custom order; works reordered inside a collection with positions renumbered and annotations kept. |
+
+The Odes are imported as numbered verses because the PDF prints verse numbers in its text
+(503 of 505 blocks). The confidence is *medium* because of the irregularities, and one tap
+in the preview ("Paragraphs") imports them as unnumbered paragraphs instead, with no
+number shown anywhere.

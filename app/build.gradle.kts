@@ -74,6 +74,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // The exported Room schemas, for the migration tests: MigrationTestHelper reads them as assets, and
+    // Robolectric tests see the debug variant's assets. Release builds do not include them.
+    sourceSets {
+        getByName("debug").assets.srcDir("$projectDir/schemas")
+    }
     testOptions {
         unitTests {
             isIncludeAndroidResources = true

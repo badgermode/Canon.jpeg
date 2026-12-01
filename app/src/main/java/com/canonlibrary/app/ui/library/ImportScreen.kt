@@ -126,7 +126,8 @@ sealed interface ImportState {
     data class Failed(val fileName: String?, val message: String, val details: List<String>) : ImportState
     data object Cancelled : ImportState
     data class Saving(val name: String) : ImportState
-    data class Done(val collection: CollectionEntity) : ImportState
+    /** [summary]: "27 books · 260 chapters · 7,941 verses", "1 work · 42 odes · 505 verses" … */
+    data class Done(val collection: CollectionEntity, val summary: String = "") : ImportState
 }
 
 /**
@@ -240,7 +241,7 @@ class ImportViewModel(private val c: AppContainer) : ViewModel() {
             }
             try {
                 val saved = c.writer.write(parsed, review.format.name.lowercase(), review.fileName, review.id)
-                _state.value = ImportState.Done(saved)
+                _state.value = ImportState.Done(saved, runCatching { c.library.summary(saved) }.getOrDefault(""))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -412,8 +413,10 @@ fun ImportContent(
                     CIcon(R.drawable.ic_check_circle, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.secondary)
                     Text("${s.collection.name} was added", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "${countOf(s.collection.bookCount, "work")} · ${countOf(s.collection.chapterCount, "section")} · " +
-                            "${countOf(s.collection.verseCount, "verse or paragraph", "verses and paragraphs")}. The original file is no longer needed.",
+                        s.summary.ifBlank {
+                            "${countOf(s.collection.bookCount, "work")} · ${countOf(s.collection.chapterCount, "section")} · " +
+                                countOf(s.collection.verseCount, "verse or paragraph", "verses and paragraphs")
+                        } + ". The original file is no longer needed.",
                         color = LocalCanonColors.current.muted,
                     )
                     Button(onClick = { onRead(s.collection) }, modifier = Modifier.fillMaxWidth()) { Text("Read now") }

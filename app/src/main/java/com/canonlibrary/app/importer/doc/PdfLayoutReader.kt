@@ -1,6 +1,7 @@
 package com.canonlibrary.app.importer.doc
 
 import com.canonlibrary.app.importer.pdf.PdfDocumentText
+import com.canonlibrary.app.importer.pdf.PageOrder
 import com.canonlibrary.app.importer.pdf.PdfLine
 import com.canonlibrary.app.importer.pdf.PdfPage
 import kotlin.math.abs
@@ -43,7 +44,7 @@ object PdfLayoutReader {
         }
 
         for (p in pages) {
-            val lines = p.lines.filter { it !in furniture && it.text.isNotBlank() }
+            val lines = PageOrder.titlesFirst(p.lines).filter { it !in furniture && it.text.isNotBlank() }
             if (lines.isEmpty()) continue
             val left = lines.filter { abs(it.mainSize - body) < 0.6f }.map { it.x0 }.let { xs -> if (xs.isEmpty()) lines.minOf { it.x0 } else mode(xs) }
             val right = lines.filter { abs(it.mainSize - body) < 0.6f }.map { it.x1 }.sorted().let { xs -> if (xs.isEmpty()) p.width else xs[(xs.size * 0.9).toInt().coerceAtMost(xs.size - 1)] }

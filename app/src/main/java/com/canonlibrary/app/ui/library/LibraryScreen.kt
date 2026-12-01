@@ -303,7 +303,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                                 Column(Modifier.weight(1f).padding(start = 6.dp)) {
                                     Text(col.name, style = MaterialTheme.typography.titleMedium)
                                     Text(
-                                        summaries[col.uid] ?: "${countOf(col.bookCount, "work")} · ${countOf(col.chapterCount, "section")}",
+                                        summaries[col.uid] ?: " ", // filled in a moment later; kept one line high meanwhile
                                         style = MaterialTheme.typography.bodySmall, color = muted,
                                     )
                                     Text(sourceLine(col), style = MaterialTheme.typography.bodySmall, color = muted)

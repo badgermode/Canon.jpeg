@@ -7,6 +7,8 @@ import com.canonlibrary.app.data.db.CanonDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -42,7 +44,8 @@ class DailyVerseTest {
         assertEquals(first, c1.dailyVerse.ensureToday())
 
         // "restart": a new process reading the same stored files
-        scope1.cancel()
+        // wait until the first process's settings files are released before the second opens them
+        runBlocking { scope1.coroutineContext[Job]!!.cancelAndJoin() }
         val c2 = TestEnv.container(context, clock, db, dir, CoroutineScope(Dispatchers.IO + SupervisorJob()))
         assertEquals(first, c2.dailyVerse.flow.first())
         assertEquals(first, c2.dailyVerse.ensureToday())

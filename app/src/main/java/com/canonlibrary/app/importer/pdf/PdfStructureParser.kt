@@ -1,5 +1,6 @@
 package com.canonlibrary.app.importer.pdf
 
+import com.canonlibrary.app.importer.doc.Dehyphenator
 import com.canonlibrary.app.importer.CollectionValidator
 import com.canonlibrary.app.importer.ImportFailure
 import com.canonlibrary.app.importer.ImportIssue
@@ -88,6 +89,7 @@ class PdfStructureParser {
         private val H_CHAPTER = Regex("^(chapter|psalm|psalms|ps\\.?|canto|sura|surah)\\s+(\\d{1,3}|[ivxlcdm]+)\\.?$", RegexOption.IGNORE_CASE)
         private val H_NAME_NUMBER = Regex("^(.*\\D)\\s+(\\d{1,3})$")
         private val H_NUMBER = Regex("^(\\d{1,3})$")
+        private val PAREN_REF = Regex("^\\([^()]{2,80}\\)$")
         private val ROMAN = Regex("^[ivxlcdm]+$", RegexOption.IGNORE_CASE)
         private val SMALL_WORDS = setOf("of", "the", "and", "to", "in", "on", "a", "an", "according", "for", "by")
     }
@@ -114,7 +116,7 @@ class PdfStructureParser {
         val gapBefore = HashMap<PdfLine, Float>()
         for (p in pages) {
             var prev: PdfLine? = null
-            for (l in p.lines) {
+            for (l in PageOrder.titlesFirst(p.lines)) {
                 gapBefore[l] = prev?.let { l.baseline - it.baseline } ?: Float.MAX_VALUE
                 prev = l
                 if (l in furniture) continue
@@ -135,10 +137,15 @@ class PdfStructureParser {
         val body = candidateSizes.maxByOrNull { it.value }?.key ?: charWeightedSize(kept.map { it.second })
 
         // ---- classify lines ---------------------------------------------------------------
+        val dehyphenator = Dehyphenator(kept.map { it.second.text })
         val elements = ArrayList<El>(kept.size)
         for ((p, l) in kept) {
             val markers = detect(l, body)
+            val last = elements.lastOrNull()
             when {
+                // a reference in brackets on the line below a heading belongs to it: "A Greeting from the Elder" / "(3 John 1:1–4)"
+                last is HeadingEl && last.page === p && PAREN_REF.matches(clean(l.text)) && markers.isEmpty() ->
+                    elements[elements.lastIndex] = HeadingEl(last.line, last.page, last.text + " " + clean(l.text))
                 isHeading(l, p, body, markers) -> elements += HeadingEl(l, p, clean(l.text))
                 textSize(l) / body <= 0.86f -> elements += SmallEl(l, p, gapBefore[l] ?: Float.MAX_VALUE)
                 else -> elements += TextEl(l, p, markers)
@@ -263,7 +270,14 @@ class PdfStructureParser {
             if (v.text.isNotEmpty()) {
                 val right = pageRight[line.page] ?: line.x1
                 val poeticBreak = prev != null && line.x0 > v.firstX + 3f && prev.x1 < right - body * 2.5f
-                v.text.append(if (poeticBreak) "\n" else " ")
+                while (v.text.isNotEmpty() && v.text.last() == ' ') v.text.setLength(v.text.length - 1)
+                val sofar = v.text.toString()
+                if (!poeticBreak && Dehyphenator.endsWithBreak(sofar) && piece.firstOrNull()?.isLetter() == true) {
+                    // a word broken over two lines ("com- / manded"): joined, keeping the hyphen only in hyphenated words
+                    if (!dehyphenator.keepHyphen(sofar, piece)) v.text.setLength(v.text.length - 1)
+                } else {
+                    v.text.append(if (poeticBreak) "\n" else " ")
+                }
             }
             v.text.append(piece)
             v.lastLine = line
@@ -526,6 +540,16 @@ class PdfStructureParser {
         if (letters < 2 && !H_NUMBER.matches(text)) return false
         if (text.length > 110) return false
         val r = l.mainSize / body
+        // a section heading in bold followed by a reference in brackets: "Walking in the Truth (John 8:30–47)"
+        val spans = l.spans.filter { it.text.isNotBlank() }
+        val boldLead = spans.takeWhile { it.bold }
+        if (boldLead.isNotEmpty() && boldLead.size < spans.size && r >= 0.88f && boldLead.sumOf { s -> s.text.count { it.isLetter() } } >= 3 &&
+            PAREN_REF.matches(clean(spans.drop(boldLead.size).joinToString("") { it.text }))
+        ) return true
+        // a short line wholly in bold at text size, without closing punctuation: a section heading in a column
+        if (l.allBold && r in 0.88f..1.25f && markers.isEmpty() && text.length <= 70 && text.last() !in ".,;:\u201D\u2019\"" &&
+            text.count { it.isLetter() } >= 6
+        ) return true
         if (r >= 1.3f) return markers.none { it.kind == Kind.DROP_CHAPTER }
         if (r >= 1.1f && l.allBold) return true
         return l.allBold && r >= 0.88f && text.length <= 90 && isCentered(l, p)
@@ -599,7 +623,8 @@ class PdfStructureParser {
         return m.maxByOrNull { it.value }?.key ?: 10f
     }
 
-    private fun clean(s: String) = s.replace(Regex("\\s+"), " ").trim()
+    /** Collapses every kind of space (also no-break and thin spaces left where footnote letters were) to one. */
+    private fun clean(s: String) = s.replace(Regex("[\\s\\u00A0\\u2000-\\u200B\\u202F\\u205F\\u3000]+"), " ").trim()
 
     /** "C H A P T E R" style letter-spacing. */
     private fun isLetterSpaced(s: String): Boolean {

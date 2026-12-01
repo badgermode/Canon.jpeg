@@ -1,5 +1,6 @@
 package com.canonlibrary.app.importer
 
+import com.canonlibrary.app.data.db.BlockKind
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -111,16 +112,29 @@ object JsonImporter {
             val name = b.str("name") ?: run {
                 issues += ImportIssue(Severity.ERROR, "Book has no \"name\".", where); return@mapIndexedNotNull null
             }
-            val chapters = (b["chapters"] as? JsonArray)?.mapIndexedNotNull { ci, cel ->
+            val rawChapters = (b["chapters"] as? JsonArray) ?: run {
+                issues += ImportIssue(Severity.ERROR, "Book has no \"chapters\" list.", name)
+                return@mapIndexedNotNull ParsedBook(name = name.trim(), chapters = emptyList())
+            }
+            // Sections known only by a title (no "number") get an internal key above every printed number.
+            val printedNumbers = rawChapters.mapNotNull { (it as? JsonObject)?.int("number") }
+            var nextKey = (printedNumbers.maxOrNull() ?: 0) + 1
+            val chapters = rawChapters.mapIndexedNotNull { ci, cel ->
                 val cwhere = "$name, chapters[$ci]"
                 val c = cel as? JsonObject ?: run {
                     issues += ImportIssue(Severity.ERROR, "Each chapter must be an object.", cwhere); return@mapIndexedNotNull null
                 }
-                val number = c.int("number") ?: run {
-                    issues += ImportIssue(Severity.ERROR, "Chapter has no whole-number \"number\".", cwhere); return@mapIndexedNotNull null
+                val label = c.str("label")
+                val printedNumber = c.int("number")
+                if (printedNumber == null && label == null) {
+                    issues += ImportIssue(Severity.ERROR, "Chapter has neither a whole-number \"number\" nor a \"label\".", cwhere)
+                    return@mapIndexedNotNull null
                 }
+                val number = printedNumber ?: nextKey++
+                val numbered = (c["numbered"] as? JsonPrimitive)?.booleanOrNull ?: (printedNumber != null)
+                var unnumbered = 0
                 val verses = (c["verses"] as? JsonArray)?.mapIndexedNotNull { vi, vel ->
-                    parseVerse(vel, "$name $number, verses[$vi]", issues)
+                    parseVerse(vel, "$name ${label ?: number}, verses[$vi]", issues) { ParsedVerse.unnumberedKey(++unnumbered) }
                 } ?: emptyList()
                 val commentary = (c["commentary"] as? JsonArray)?.mapNotNull { cm ->
                     val o = cm as? JsonObject ?: return@mapNotNull null
@@ -135,9 +149,12 @@ object JsonImporter {
                     summary = c.str("summary"),
                     verses = verses,
                     commentary = commentary,
+                    label = label,
+                    kind = c.str("kind")?.lowercase(),
+                    level = c.int("level")?.coerceIn(0, 6) ?: 0,
+                    numbered = numbered,
+                    page = c.int("page"),
                 )
-            } ?: run {
-                issues += ImportIssue(Severity.ERROR, "Book has no \"chapters\" list.", name); emptyList()
             }
             ParsedBook(
                 name = name.trim(),
@@ -145,36 +162,48 @@ object JsonImporter {
                 chapterLabel = b.str("chapterLabel"),
                 intro = b.str("intro"),
                 chapters = chapters,
+                author = b.str("author"),
             )
         }
 
-    private fun parseVerse(el: JsonElement, where: String, issues: MutableList<ImportIssue>): ParsedVerse? {
+    /**
+     * A verse with a "number" is a numbered verse. Without one it is an unnumbered
+     * paragraph or stanza ("kind"), stored under an internal key from [nextKey].
+     */
+    private fun parseVerse(el: JsonElement, where: String, issues: MutableList<ImportIssue>, nextKey: () -> String): ParsedVerse? {
         val v = el as? JsonObject ?: run {
             issues += ImportIssue(Severity.ERROR, "Each verse must be an object.", where); return null
         }
-        val label = v.label("number") ?: v.label("verse") ?: v.label("n") ?: run {
-            issues += ImportIssue(Severity.ERROR, "Verse has no \"number\".", where); return null
-        }
+        val printed = v.label("number") ?: v.label("verse") ?: v.label("n")
         val text = v.str("text") ?: run {
-            issues += ImportIssue(Severity.ERROR, "Verse $label has no text.", where); return null
+            issues += ImportIssue(Severity.ERROR, "${printed?.let { "Verse $it" } ?: "A paragraph"} has no text.", where); return null
         }
         val tags = when (val t = v["tags"]) {
             is JsonArray -> t.mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }
             is JsonPrimitive -> listOfNotNull(t.takeIf { it.isString }?.content)
             else -> emptyList()
         }
+        val kind = v.str("kind")?.lowercase()
+            ?: if (printed != null) BlockKind.VERSE else if ('\n' in text.trim()) BlockKind.STANZA else BlockKind.PARAGRAPH
+        // "key" keeps the internal key of a block across export and re-import (needed when a
+        // document prints the same number twice, so annotations still find their block)
         return ParsedVerse(
-            label = label,
+            label = v.label("key") ?: printed ?: nextKey(),
             text = text.trim(),
             heading = v.str("heading"),
             marker = v.str("marker"),
             tags = tags,
+            printed = printed,
+            kind = kind,
+            page = v.int("page"),
         )
     }
 
     private fun parseFlat(arr: JsonArray, issues: MutableList<ImportIssue>): List<ParsedBook> {
-        // Keep books and chapters in order of first appearance.
-        val books = LinkedHashMap<String, LinkedHashMap<Int, MutableList<ParsedVerse>>>()
+        // Keep books and sections in order of first appearance. A section is a "chapter"
+        // number, or a "section" title for texts without numbered chapters.
+        data class Sec(val number: Int?, val label: String?, val verses: MutableList<ParsedVerse> = mutableListOf(), var unnumbered: Int = 0)
+        val books = LinkedHashMap<String, LinkedHashMap<String, Sec>>()
         val bookNames = HashMap<String, String>()
         arr.forEachIndexed { i, el ->
             val where = "verses[$i]"
@@ -184,18 +213,30 @@ object JsonImporter {
             val book = o.str("book") ?: run {
                 issues += ImportIssue(Severity.ERROR, "Verse has no \"book\".", where); return@forEachIndexed
             }
-            val chapter = o.int("chapter") ?: run {
-                issues += ImportIssue(Severity.ERROR, "Verse has no whole-number \"chapter\".", where); return@forEachIndexed
+            val chapter = o.int("chapter")
+            val section = o.str("section")
+            if (chapter == null && section == null) {
+                issues += ImportIssue(Severity.ERROR, "Verse has no whole-number \"chapter\" (or \"section\" title).", where); return@forEachIndexed
             }
-            val verse = parseVerse(o, where, issues) ?: return@forEachIndexed
             val key = book.trim().lowercase()
             bookNames.putIfAbsent(key, book.trim())
-            books.getOrPut(key) { LinkedHashMap() }.getOrPut(chapter) { mutableListOf() }.add(verse)
+            val sec = books.getOrPut(key) { LinkedHashMap() }.getOrPut(chapter?.toString() ?: "s:$section") { Sec(chapter, section) }
+            val verse = parseVerse(o, where, issues) { ParsedVerse.unnumberedKey(++sec.unnumbered) } ?: return@forEachIndexed
+            sec.verses.add(verse)
         }
-        return books.map { (key, chapters) ->
+        return books.map { (key, sections) ->
+            var nextKey = (sections.values.mapNotNull { it.number }.maxOrNull() ?: 0) + 1
             ParsedBook(
                 name = bookNames.getValue(key),
-                chapters = chapters.map { (n, verses) -> ParsedChapter(number = n, verses = verses) },
+                chapters = sections.values.map { s ->
+                    ParsedChapter(
+                        number = s.number ?: nextKey++,
+                        verses = s.verses,
+                        label = s.label,
+                        kind = if (s.number == null) com.canonlibrary.app.data.db.SectionKind.TITLED else null,
+                        numbered = s.number != null,
+                    )
+                },
             )
         }
     }

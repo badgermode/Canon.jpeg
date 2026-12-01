@@ -10,24 +10,48 @@ import androidx.room.Update
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
 
-private const val VERSE_CONTEXT_SELECT = """
-    SELECT v.*, b.name AS bookName, b.abbreviation AS bookAbbreviation, b.ordinal AS bookOrdinal,
-           c.number AS chapterNumber, b.chapterLabel AS chapterLabel
+/** Columns of [VerseWithContext]; shared with the search query in LibraryRepository. */
+const val VERSE_CONTEXT_COLUMNS = """
+    v.*, b.name AS bookName, b.abbreviation AS bookAbbreviation, b.ordinal AS bookOrdinal,
+    c.number AS chapterNumber, b.chapterLabel AS chapterLabel,
+    c.label AS sectionLabel, c.kind AS sectionKind, c.numbered AS sectionNumbered,
+    col.uid AS collectionUid, col.name AS collectionName
+"""
+
+const val VERSE_CONTEXT_FROM = """
     FROM verses v
     JOIN books b ON b.id = v.bookId
     JOIN chapters c ON c.id = v.chapterId
+    JOIN collections col ON col.id = v.collectionId
 """
 
+private const val VERSE_CONTEXT_SELECT = "SELECT $VERSE_CONTEXT_COLUMNS $VERSE_CONTEXT_FROM"
+
 data class VerseText(val id: Long, val text: String)
+
+data class VerseKey(val label: String, val printedLabel: String?)
 
 @Dao
 interface LibraryDao {
     // ---- collections ----------------------------------------------------
-    @Query("SELECT * FROM collections ORDER BY name COLLATE NOCASE, importedAt")
+    /** In the user's own library order (see [CollectionEntity.sortOrder]). */
+    @Query("SELECT * FROM collections ORDER BY sortOrder, name COLLATE NOCASE, importedAt")
     fun observeCollections(): Flow<List<CollectionEntity>>
 
-    @Query("SELECT * FROM collections ORDER BY name COLLATE NOCASE, importedAt")
+    @Query("SELECT * FROM collections ORDER BY sortOrder, name COLLATE NOCASE, importedAt")
     suspend fun getCollections(): List<CollectionEntity>
+
+    @Query("SELECT COALESCE(MAX(sortOrder), -1) FROM collections")
+    suspend fun maxSortOrder(): Int
+
+    @Query("UPDATE collections SET sortOrder = :order WHERE id = :id")
+    suspend fun setSortOrder(id: Long, order: Int)
+
+    /** Stores a new library order: [ids] from first to last. */
+    @Transaction
+    suspend fun reorderCollections(ids: List<Long>) {
+        ids.forEachIndexed { i, id -> setSortOrder(id, i) }
+    }
 
     @Query("SELECT * FROM collections WHERE uid = :uid")
     suspend fun getCollectionByUid(uid: String): CollectionEntity?
@@ -75,6 +99,10 @@ interface LibraryDao {
 
     @Query("SELECT label FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
     suspend fun getVerseLabels(chapterId: Long): List<String>
+
+    /** Internal key and printed number of each block, in order (the printed number is null for unnumbered blocks). */
+    @Query("SELECT label, printedLabel FROM verses WHERE chapterId = :chapterId ORDER BY ordinal")
+    suspend fun getVerseKeys(chapterId: Long): List<VerseKey>
 
     @Query("SELECT * FROM commentary WHERE chapterId = :chapterId ORDER BY ordinal")
     suspend fun getCommentary(chapterId: Long): List<CommentaryEntity>

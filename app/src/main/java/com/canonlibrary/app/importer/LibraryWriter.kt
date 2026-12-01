@@ -56,6 +56,8 @@ class LibraryWriter(private val db: CanonDatabase) {
                 bookCount = parsed.books.size,
                 chapterCount = parsed.chapterCount,
                 verseCount = parsed.verseCount,
+                // a new text goes to the end of the user's library order, leaving it untouched
+                sortOrder = dao.maxSortOrder() + 1,
             )
             val collectionId = dao.insertCollection(collection)
             var chapterSeq = 0
@@ -71,6 +73,7 @@ class LibraryWriter(private val db: CanonDatabase) {
                         intro = book.intro,
                         chapterCount = book.chapters.size,
                         verseCount = book.chapters.sumOf { it.verses.size },
+                        author = book.author?.takeIf { it.isNotBlank() },
                     ),
                 )
                 book.chapters.forEachIndexed { ci, ch ->
@@ -85,6 +88,11 @@ class LibraryWriter(private val db: CanonDatabase) {
                             intro = ch.intro,
                             summary = ch.summary,
                             verseCount = ch.verses.size,
+                            label = ch.label?.takeIf { it.isNotBlank() },
+                            kind = ch.kind?.takeIf { it.isNotBlank() },
+                            level = ch.level,
+                            numbered = ch.numbered,
+                            page = ch.page,
                         ),
                     )
                     val verses = ch.verses.mapIndexed { vi, v ->
@@ -94,13 +102,17 @@ class LibraryWriter(private val db: CanonDatabase) {
                             chapterId = chapterId,
                             seq = verseSeq++,
                             ordinal = vi,
-                            number = v.number,
+                            // unnumbered blocks sort by their position
+                            number = if (v.printed != null) v.number else vi + 1,
                             label = v.label,
                             text = v.text,
                             heading = v.heading?.takeIf { it.isNotBlank() },
                             marker = v.marker?.takeIf { it.isNotBlank() },
                             tags = v.tags.filter { it.isNotBlank() }.joinToString("\n").ifBlank { null },
                             searchText = TextNormalizer.normalize(v.text),
+                            kind = v.kind,
+                            printedLabel = v.printed,
+                            page = v.page,
                         )
                     }
                     if (verses.isNotEmpty()) dao.insertVerses(verses)

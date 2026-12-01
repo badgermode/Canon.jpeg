@@ -28,11 +28,21 @@ data class BackupRef(
     val verseLabel: String,
     val verseSeq: Int = 0,
     val verseText: String = "",
+    // 1.3: how the block is referred to (absent in older backups, which then read as verses)
+    val sectionLabel: String? = null,
+    val blockLabel: String? = null,
+    val blockKind: String? = null,
 ) {
-    fun toColumns() = VerseRefColumns(collectionUid, collectionName, bookName, bookOrdinal, chapter, verseLabel, verseSeq, verseText)
+    fun toColumns() = VerseRefColumns(
+        collectionUid, collectionName, bookName, bookOrdinal, chapter, verseLabel, verseSeq, verseText,
+        sectionLabel, blockLabel, blockKind,
+    )
 
     companion object {
-        fun of(r: VerseRefColumns) = BackupRef(r.collectionUid, r.collectionName, r.bookName, r.bookOrdinal, r.chapter, r.verseLabel, r.verseSeq, r.verseText)
+        fun of(r: VerseRefColumns) = BackupRef(
+            r.collectionUid, r.collectionName, r.bookName, r.bookOrdinal, r.chapter, r.verseLabel, r.verseSeq, r.verseText,
+            r.sectionLabel, r.blockLabel, r.blockKind,
+        )
     }
 }
 

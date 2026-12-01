@@ -37,6 +37,12 @@ import kotlin.math.roundToInt
  */
 class PdfStructureParser {
 
+    /** What the last [parse] found: how many strong verse markers (labels, superscript, small or bold numbers). */
+    data class Stats(val strongMarkers: Int, val plainOnly: Boolean)
+
+    var stats: Stats? = null
+        private set
+
     private enum class Kind { LABELED, SUPERSCRIPT, SMALL_LEADING, BOLD, PLAIN_LEADING, DROP_CHAPTER }
 
     private data class Marker(
@@ -149,6 +155,7 @@ class PdfStructureParser {
         val strongMarkers = (kindCounts[Kind.LABELED] ?: 0) + (kindCounts[Kind.SUPERSCRIPT] ?: 0) +
             (kindCounts[Kind.SMALL_LEADING] ?: 0) + (kindCounts[Kind.BOLD] ?: 0)
         val usePlain = strongMarkers < 10 && (kindCounts[Kind.PLAIN_LEADING] ?: 0) >= 10
+        stats = Stats(strongMarkers, usePlain)
         val headingStyle = elements.filterIsInstance<HeadingEl>().count {
             H_BOOK_CHAPTER.matches(it.text) || H_CHAPTER.matches(it.text)
         }

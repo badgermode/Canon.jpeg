@@ -1,5 +1,6 @@
 package com.canonlibrary.app.importer
 
+import com.canonlibrary.app.data.db.BlockKind
 import com.canonlibrary.app.data.db.CanonDatabase
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObjectBuilder
@@ -23,7 +24,7 @@ class CollectionExporter(private val db: CanonDatabase) {
         val c = dao.getCollection(collectionId) ?: error("Collection not found")
         val root = buildJsonObject {
             put("format", "canon-collection")
-            put("formatVersion", 1)
+            put("formatVersion", 2)
             putJsonObject("collection") {
                 put("id", c.uid)
                 put("name", c.name)
@@ -39,24 +40,33 @@ class CollectionExporter(private val db: CanonDatabase) {
                         put("name", b.name)
                         putIfNotNull("abbreviation", b.abbreviation)
                         putIfNotNull("chapterLabel", b.chapterLabel)
+                        putIfNotNull("author", b.author)
                         putIfNotNull("intro", b.intro)
                         putJsonArray("chapters") {
                             for (ch in dao.getChapters(b.id)) {
                                 addJsonObject {
                                     put("number", ch.number)
+                                    putIfNotNull("label", ch.label)
+                                    putIfNotNull("kind", ch.kind)
+                                    if (ch.level != 0) put("level", ch.level)
+                                    if (!ch.numbered) put("numbered", false)
+                                    ch.page?.let { put("page", it) }
                                     putIfNotNull("title", ch.title)
                                     putIfNotNull("intro", ch.intro)
                                     putIfNotNull("summary", ch.summary)
                                     putJsonArray("verses") {
                                         for (v in dao.getVerses(ch.id)) {
                                             addJsonObject {
-                                                put("number", v.label)
+                                                v.printedLabel?.let { put("number", it) }
+                                                if (v.label != v.printedLabel) put("key", v.label)
+                                                if (v.kind != BlockKind.VERSE) put("kind", v.kind)
                                                 put("text", v.text)
                                                 putIfNotNull("heading", v.heading)
                                                 putIfNotNull("marker", v.marker)
                                                 v.tags?.takeIf { it.isNotBlank() }?.let { tags ->
                                                     putJsonArray("tags") { tags.split('\n').forEach { add(it) } }
                                                 }
+                                                v.page?.let { put("page", it) }
                                             }
                                         }
                                     }

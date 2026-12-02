@@ -25,6 +25,8 @@ class GroupsTest {
 
     @Before fun setUp() {
         c = TestEnv.withLibrary(context)
+        // start from no collections: the default one ("Marcionite texts") is tested in DefaultCollectionTest
+        runBlocking { c.textGroups.first().forEach { c.groups.delete(it.id) } }
     }
 
     private fun groups() = runBlocking { c.textGroups.first() }

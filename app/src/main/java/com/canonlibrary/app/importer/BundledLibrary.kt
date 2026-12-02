@@ -1,5 +1,6 @@
 package com.canonlibrary.app.importer
 
+import com.canonlibrary.app.data.GroupRepository
 import android.content.Context
 import com.canonlibrary.app.data.SettingsRepository
 import com.canonlibrary.app.data.db.CanonDatabase
@@ -86,6 +87,27 @@ class BundledLibrary(
         updated
     }
 
+    /**
+     * Makes the app's default collections (1.3.2: "Marcionite texts", holding Evangelion and Letters),
+     * each once, on the first start at which one of its texts is installed: on a new installation and
+     * on the update from an earlier version alike. After that the collection is the user's: renamed,
+     * changed or deleted, it is never made again. Returns how many were made.
+     */
+    suspend fun installDefaultGroups(groups: GroupRepository): Int = withContext(Dispatchers.IO) {
+        val offered = settings.defaultGroupsOffered()
+        val installed = db.libraryDao().getCollectionUids().toSet()
+        var made = 0
+        for (g in DEFAULT_GROUPS) {
+            if (g.uid in offered || g.texts.none { it in installed }) continue
+            if (!groups.exists(g.uid)) {
+                groups.create(g.name, g.texts, uid = g.uid)
+                made++
+            }
+            settings.markDefaultGroupOffered(g.uid)
+        }
+        made
+    }
+
     private fun assetNames(): List<String> =
         (context.assets.list(DIR) ?: emptyArray()).filter { it.endsWith(".json") }.sorted()
 
@@ -125,6 +147,13 @@ class BundledLibrary(
          * their replacements. Version 1.1 split the True Testament into "Evangelion" and
          * "Letters" and dropped the Greek.
          */
+        /** A collection the app makes for the user (see [installDefaultGroups]). */
+        data class DefaultGroup(val uid: String, val name: String, val texts: List<String>)
+
+        val DEFAULT_GROUPS = listOf(
+            DefaultGroup("g-marcionite-texts", "Marcionite texts", listOf("true-testament-v7.6-evangelion", "true-testament-v7.6-letters")),
+        )
+
         val RETIRED: Map<String, List<String>> = mapOf(
             "true-testament-v7.6-en" to listOf("true-testament-v7.6-evangelion", "true-testament-v7.6-letters"),
             "true-testament-v7.6-grc" to listOf("true-testament-v7.6-evangelion", "true-testament-v7.6-letters"),

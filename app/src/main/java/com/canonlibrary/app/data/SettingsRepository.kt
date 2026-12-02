@@ -69,6 +69,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val bundledOffered = stringSetPreferencesKey("bundled_offered")
         /** "uid=revision" for each built-in text, as installed; texts installed before 1.3.1 have none (revision 1). */
         val bundledRevisions = stringSetPreferencesKey("bundled_revisions")
+        /** The app's default collections already made once (1.3.2), so a deleted one is not made again. */
+        val defaultGroupsOffered = stringSetPreferencesKey("default_groups_offered")
         val searchVersion = intPreferencesKey("search_normalizer_version")
         val librarySort = stringPreferencesKey("library_sort")
         val searchAll = booleanPreferencesKey("search_all_texts")
@@ -136,6 +138,12 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setBundledRevision(id: String, revision: Int) = store.edit {
         val others = (it[Keys.bundledRevisions] ?: emptySet()).filterNot { e -> e.substringBeforeLast('=') == id }
         it[Keys.bundledRevisions] = others.toSet() + "$id=$revision"
+    }
+
+    suspend fun defaultGroupsOffered(): Set<String> = store.data.first()[Keys.defaultGroupsOffered] ?: emptySet()
+
+    suspend fun markDefaultGroupOffered(uid: String) = store.edit {
+        it[Keys.defaultGroupsOffered] = (it[Keys.defaultGroupsOffered] ?: emptySet()) + uid
     }
 
     suspend fun markBundledOffered(id: String) = store.edit {

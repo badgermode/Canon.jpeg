@@ -62,7 +62,7 @@ verse number is ever invented.
 | **Search** | The text you are reading or all texts, as you type. All words must match (any order); put a phrase in "quotes" to match it exactly. Ignores case, accents and punctuation (works for polytonic Greek too). Results show their structural reference, matches are highlighted; tap to open the passage. |
 | **Random verse** | Every verse of the selected collection is equally likely. Open it in its chapter, or draw another. |
 | **Bookmarks / Notes / Highlights** | Lists with reference, collection and text; newest first or by reference (texts in your library order); tap to open; remove/edit/delete. Notes can be long, multi-paragraph, several per verse, and are searchable. |
-| **Library** | See installed texts, choose the active one, import a file (any supported format) with a preview you can correct, export any text as JSON, rename, remove. Group texts into **collections** with names of your own (for example Evangelion and Letters as "True Testament"); a text can be in several. Arrange texts by long-press and drag (kept in the database; new imports go to the end), or view them alphabetically or by date added without losing your order; reorder the works inside a text. Reinstall removed built-in texts. Move annotations of a removed text to another one. |
+| **Library** | See installed texts, choose the active one, import a file (any supported format) with a preview you can correct, export any text as JSON, rename, remove. Group texts into **collections** with names of your own (the app starts with *Marcionite texts*: Evangelion and Letters); a text can be in several. Arrange texts by long-press and drag (kept in the database; new imports go to the end), or view them alphabetically or by date added without losing your order; reorder the works inside a text. Reinstall removed built-in texts. Move annotations of a removed text to another one. |
 | **Widget** | A resizable "daily verse" card: one verse per calendar day, kept through restarts, refresh button, tap to open the verse. |
 | **Backup** | Export bookmarks, notes, highlights, reading position and preferences to a file; restore (merges, never duplicates). |
 | **Themes** | Light, dark or follow the system; warm parchment colours, muted browns and olives. |
@@ -129,7 +129,8 @@ To add the widget: long-press an empty part of the home screen → **Widgets** �
 **Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
 
 **Updating from version 1.3.1**: install the new APK over the old one. The database gains two
-empty tables for your collections; nothing else changes.
+tables for your collections, and the *Marcionite texts* collection (Evangelion and Letters) is
+made on first start; nothing else changes.
 
 **Updating from version 1.3.0**: install the new APK over the old one. On first start,
 Evangelion and Letters are corrected in place (the "Doctrine:" lines under 309 verses are
@@ -218,8 +219,10 @@ refused.
   text's own (Psalm 3, 4, 5, 6, 11…; verse 25a). For works with named sections the picker
   offers Work › Section (listed by name, nested parts indented) › Verse, or the paragraphs
   of the section by their opening words when it has no verse numbers.
-- **Collections**: in the Library, *New collection* gives a name of your own to a group of
-  texts and lets you tick the texts in it; a text's ⋮ → *Collections…* chooses the collections it
+- **Collections**: Gospel starts with one, *Marcionite texts*, holding Evangelion and Letters;
+  rename it, change its texts or delete it like any other (a deleted one is not made again). In
+  the Library, *New collection* gives a name of your own to a group of texts and lets you tick
+  the texts in it; a text's ⋮ → *Collections…* chooses the collections it
   is in. Tap a collection to rename it or change its texts; ⋮ → *Delete collection…* removes the
   collection only, never its texts. On the home screen the *Collections* box lists them by name:
   tap one to show its texts, and a text to open it (where you were reading it, or at its beginning).

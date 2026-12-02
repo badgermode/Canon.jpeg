@@ -384,7 +384,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                 Column(Modifier.padding(top = 24.dp, bottom = 4.dp)) {
                     SectionLabel("Collections")
                     Text(
-                        "Group texts under a name of your own, for example Evangelion and Letters as \u201CTrue Testament\u201D. Your collections are listed on the home screen.",
+                        "Group texts under names of your own; a text can be in several collections. Your collections are listed on the home screen.",
                         style = MaterialTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(top = 4.dp),
                     )
                 }

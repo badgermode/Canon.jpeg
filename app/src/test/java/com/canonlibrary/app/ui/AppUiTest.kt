@@ -292,15 +292,13 @@ class AppUiTest {
 
     /** 1.3.2: collections are listed on the home screen; one opens to show its texts, and a text opens on a tap. */
     @Test fun collectionsOnTheHomeScreenOpenTheirTexts() {
-        runBlocking {
-            c.groups.create("True Testament", listOf(com.canonlibrary.app.data.LibraryTest.EVANGELION, com.canonlibrary.app.data.LibraryTest.LETTERS))
-            c.groups.create("Bible", listOf(com.canonlibrary.app.data.LibraryTest.BSB))
-        }
+        // "Marcionite texts" is made on installation; the user adds "Bible"
+        runBlocking { c.groups.create("Bible", listOf(com.canonlibrary.app.data.LibraryTest.BSB)) }
         compose.setContent { Host() }
-        waitForText("True Testament")
+        waitForText("Marcionite texts")
         waitForText("2 texts")
         waitForText("1 text")
-        compose.onNodeWithText("True Testament").performClick()
+        compose.onNodeWithText("Marcionite texts").performClick()
         waitForText("Letters")
         shot("22-home-collections")
         compose.onNode(hasText("Letters") and hasClickAction()).performClick()
@@ -310,7 +308,6 @@ class AppUiTest {
 
     /** 1.3.2: the Library lists the collections with their texts, under the installed texts. */
     @Test fun theLibraryListsTheCollections() {
-        runBlocking { c.groups.create("True Testament", listOf(com.canonlibrary.app.data.LibraryTest.EVANGELION, com.canonlibrary.app.data.LibraryTest.LETTERS)) }
         compose.setContent { Host() }
         waitForText("Library")
         compose.onNodeWithText("Library").performScrollTo().performClick()

@@ -36,9 +36,15 @@ class GroupRepository(private val db: CanonDatabase) {
             }
         }
 
-    suspend fun create(name: String, collectionUids: List<String>, now: Long = System.currentTimeMillis()): TextGroupEntity =
+    /** Makes a collection; [uid] is given only for the app's own default collections (fixed, so backups merge with them). */
+    suspend fun create(
+        name: String,
+        collectionUids: List<String>,
+        now: Long = System.currentTimeMillis(),
+        uid: String = "g-" + UUID.randomUUID(),
+    ): TextGroupEntity =
         db.withTransaction {
-            val group = TextGroupEntity(uid = "g-" + UUID.randomUUID(), name = name.trim(), sortOrder = dao.maxSortOrder() + 1, createdAt = now)
+            val group = TextGroupEntity(uid = uid, name = name.trim(), sortOrder = dao.maxSortOrder() + 1, createdAt = now)
             val id = dao.insertGroup(group)
             dao.insertMembers(collectionUids.distinct().map { TextGroupMemberEntity(id, it, now) })
             group.copy(id = id)
@@ -51,6 +57,8 @@ class GroupRepository(private val db: CanonDatabase) {
 
     /** Removes a collection; its texts stay in the library. */
     suspend fun delete(id: Long) = dao.deleteGroup(id)
+
+    suspend fun exists(uid: String): Boolean = dao.getGroupByUid(uid) != null
 
     /** Puts one text into exactly the collections [groupIds], adding or removing it as needed. */
     suspend fun setGroupsOf(collectionUid: String, groupIds: Set<Long>) = db.withTransaction {

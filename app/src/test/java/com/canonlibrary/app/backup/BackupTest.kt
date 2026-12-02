@@ -65,7 +65,9 @@ class BackupTest {
         val b = TestEnv.withLibrary(context)
         val summary = b.backup.restore(b.backup.read(json))
         assertEquals(1, summary.collections)
-        val restored = b.textGroups.first().single()
+        // the default "Marcionite texts" is on both installations and merges by identifier: only one is new
+        assertEquals(listOf("Marcionite texts", "True Testament"), b.textGroups.first().map { it.name })
+        val restored = b.textGroups.first().first { it.name == "True Testament" }
         assertEquals("True Testament", restored.name)
         assertEquals(setOf(ev, lt), restored.memberUids)
 
@@ -74,7 +76,7 @@ class BackupTest {
         b.groups.setTexts(restored.id, listOf(ev))
         val again = b.backup.restore(b.backup.read(json))
         assertEquals(0, again.collections)
-        val merged = b.textGroups.first().single()
+        val merged = b.textGroups.first().first { it.uid == restored.uid }
         assertEquals("TT", merged.name)
         assertEquals(setOf(ev, lt), merged.memberUids)
 

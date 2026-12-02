@@ -81,6 +81,7 @@ class AppContainer(
                 bundled.installNew()
                 bundled.refreshChanged()
                 retireReplacedBuiltIns()
+                bundled.installDefaultGroups(groups)
                 ensureCurrentCollection()
             } catch (e: Exception) {
                 _startupError.value = e.message ?: e.toString()

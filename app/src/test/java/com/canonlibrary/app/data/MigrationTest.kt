@@ -56,6 +56,36 @@ class MigrationTest {
         }
     }
 
+    /** 1.3.1 (schema 2) → 1.3.2 (schema 3): two new, empty tables for the user's collections; nothing else changes. */
+    @Test fun version2To3AddsCollectionsAndKeepsEverything() {
+        seedVersion1()
+        helper.runMigrationsAndValidate(name, 2, true, CanonDatabase.MIGRATION_1_2).close()
+        val db = helper.runMigrationsAndValidate(name, 3, true, CanonDatabase.MIGRATION_2_3)
+        db.query("SELECT COUNT(*) FROM text_groups").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM text_group_members").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM verses").use { c -> c.moveToFirst(); assertEquals(3, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM bookmarks").use { c -> c.moveToFirst(); assertEquals(2, c.getInt(0)) }
+        db.query("SELECT id FROM collections ORDER BY sortOrder").use { c ->
+            val order = ArrayList<Long>()
+            while (c.moveToNext()) order += c.getLong(0)
+            assertEquals(listOf(3L, 2L, 1L), order)
+        }
+        db.close()
+        // and the app's own code can make a collection in the upgraded database
+        val room = Room.databaseBuilder(context, CanonDatabase::class.java, name).addMigrations(*CanonDatabase.MIGRATIONS).allowMainThreadQueries().build()
+        try {
+            runBlocking {
+                val groups = GroupRepository(room)
+                groups.create("Mine", listOf("bsb", "gone"))
+                val g = groups.groups(LibraryRepository(room).collections).first().single()
+                assertEquals(listOf("Berean Standard Bible"), g.texts.map { it.name }) // "gone" is not installed
+                assertEquals(setOf("bsb", "gone"), g.memberUids)
+            }
+        } finally {
+            room.close()
+        }
+    }
+
     @Test fun version1To2KeepsTextsAnnotationsAndOrder() {
         seedVersion1()
         val db = helper.runMigrationsAndValidate(name, 2, true, *CanonDatabase.MIGRATIONS)

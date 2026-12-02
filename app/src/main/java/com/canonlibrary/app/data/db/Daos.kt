@@ -343,3 +343,61 @@ interface AnnotationDao {
     @Query("UPDATE highlights SET collectionName = :name WHERE collectionUid = :uid")
     suspend fun renameInHighlights(uid: String, name: String)
 }
+
+/** The user's own collections of texts (1.3.2). */
+@Dao
+interface GroupDao {
+    @Query("SELECT * FROM text_groups ORDER BY sortOrder, id")
+    fun observeGroups(): Flow<List<TextGroupEntity>>
+
+    @Query("SELECT * FROM text_groups ORDER BY sortOrder, id")
+    suspend fun getGroups(): List<TextGroupEntity>
+
+    @Query("SELECT * FROM text_groups WHERE uid = :uid")
+    suspend fun getGroupByUid(uid: String): TextGroupEntity?
+
+    @Query("SELECT * FROM text_group_members ORDER BY addedAt, collectionUid")
+    fun observeMembers(): Flow<List<TextGroupMemberEntity>>
+
+    @Query("SELECT * FROM text_group_members WHERE groupId = :groupId ORDER BY addedAt, collectionUid")
+    suspend fun getMembers(groupId: Long): List<TextGroupMemberEntity>
+
+    @Query("SELECT * FROM text_group_members WHERE collectionUid = :collectionUid")
+    suspend fun getMembershipsOf(collectionUid: String): List<TextGroupMemberEntity>
+
+    @Query("SELECT COALESCE(MAX(sortOrder), -1) FROM text_groups")
+    suspend fun maxSortOrder(): Int
+
+    @Insert
+    suspend fun insertGroup(group: TextGroupEntity): Long
+
+    @Query("UPDATE text_groups SET name = :name WHERE id = :id")
+    suspend fun renameGroup(id: Long, name: String)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertMembers(members: List<TextGroupMemberEntity>)
+
+    @Query("DELETE FROM text_group_members WHERE groupId = :groupId")
+    suspend fun deleteMembersOf(groupId: Long)
+
+    @Query("DELETE FROM text_group_members WHERE groupId = :groupId AND collectionUid = :collectionUid")
+    suspend fun deleteMember(groupId: Long, collectionUid: String)
+
+    @Query("DELETE FROM text_groups WHERE id = :id")
+    suspend fun deleteGroupRow(id: Long)
+
+    /** Removes a collection; its texts stay in the library. */
+    @Transaction
+    suspend fun deleteGroup(id: Long) {
+        deleteMembersOf(id)
+        deleteGroupRow(id)
+    }
+
+    /** Makes [collectionUids] the texts of collection [groupId]; texts that stay keep the date they were added. */
+    @Transaction
+    suspend fun setMembers(groupId: Long, collectionUids: List<String>, now: Long) {
+        val kept = getMembers(groupId).associateBy { it.collectionUid }
+        deleteMembersOf(groupId)
+        insertMembers(collectionUids.distinct().map { kept[it] ?: TextGroupMemberEntity(groupId, it, now) })
+    }
+}

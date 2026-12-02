@@ -17,13 +17,16 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         BookmarkEntity::class,
         NoteEntity::class,
         HighlightEntity::class,
+        TextGroupEntity::class,
+        TextGroupMemberEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class CanonDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
     abstract fun annotationDao(): AnnotationDao
+    abstract fun groupDao(): GroupDao
 
     companion object {
         const val NAME = "canon.db"
@@ -71,7 +74,20 @@ abstract class CanonDatabase : RoomDatabase() {
             }
         }
 
-        val MIGRATIONS = arrayOf(MIGRATION_1_2)
+        /**
+         * 1.3.1 (schema 2) → 1.3.2 (schema 3): the user's own collections of texts. Two new,
+         * empty tables are created; nothing that exists is changed.
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `text_groups` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uid` TEXT NOT NULL, `name` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL DEFAULT 0, `createdAt` INTEGER NOT NULL)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_text_groups_uid` ON `text_groups` (`uid`)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `text_group_members` (`groupId` INTEGER NOT NULL, `collectionUid` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`groupId`, `collectionUid`))")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_text_group_members_collectionUid` ON `text_group_members` (`collectionUid`)")
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
 
         fun create(context: Context): CanonDatabase =
             Room.databaseBuilder(context.applicationContext, CanonDatabase::class.java, NAME)

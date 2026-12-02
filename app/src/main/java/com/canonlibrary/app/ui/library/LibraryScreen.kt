@@ -1,6 +1,11 @@
 package com.canonlibrary.app.ui.library
 
 import android.net.Uri
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.canonlibrary.app.data.TextGroup
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.Checkbox
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import sh.calvin.reorderable.ReorderableItem
 import com.canonlibrary.app.data.db.BookEntity
@@ -88,6 +93,8 @@ class LibraryViewModel(private val c: AppContainer) : ViewModel() {
     /** The library in the chosen order (custom, alphabetical or recently added). */
     val collections = c.orderedCollections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val sort = c.settings.librarySort.stateIn(viewModelScope, SharingStarted.Eagerly, LibrarySort.CUSTOM)
+    /** The user's own collections of texts. */
+    val groups = c.textGroups.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val currentUid = c.settings.currentCollectionUid.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val orphans = c.annotations.orphanGroups().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
@@ -188,6 +195,33 @@ class LibraryViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
 
+    fun createGroup(name: String, uids: List<String>) {
+        viewModelScope.launch {
+            c.groups.create(name, uids)
+            messages.emit("Collection \u201C${name.trim()}\u201D made. It is shown on the home screen.")
+        }
+    }
+
+    /** Saves a collection's name and texts. Texts that are not installed at the moment stay in it. */
+    fun saveGroup(group: TextGroup, name: String, installedUids: List<String>) {
+        viewModelScope.launch {
+            if (name.trim() != group.name) c.groups.rename(group.id, name)
+            val notInstalled = group.memberUids - collections.value.map { it.uid }.toSet()
+            c.groups.setTexts(group.id, installedUids + notInstalled)
+        }
+    }
+
+    fun deleteGroup(group: TextGroup) {
+        viewModelScope.launch {
+            c.groups.delete(group.id)
+            messages.emit("Collection \u201C${group.name}\u201D removed. Its texts are still in your library.")
+        }
+    }
+
+    fun setGroupsOf(col: CollectionEntity, groupIds: Set<Long>) {
+        viewModelScope.launch { c.groups.setGroupsOf(col.uid, groupIds) }
+    }
+
     fun moveOrphans(group: OrphanGroup, target: CollectionEntity) {
         viewModelScope.launch {
             c.annotations.moveAnnotations(group.collectionUid, target)
@@ -212,6 +246,11 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     var toExport by remember { mutableStateOf<CollectionEntity?>(null) }
     var moving by remember { mutableStateOf<OrphanGroup?>(null) }
     var reorderingWorks by remember { mutableStateOf<CollectionEntity?>(null) }
+    val groups by vm.groups.collectAsState()
+    var creatingGroup by remember { mutableStateOf<Set<String>?>(null) } // the texts to start with
+    var editingGroup by remember { mutableStateOf<TextGroup?>(null) }
+    var deletingGroup by remember { mutableStateOf<TextGroup?>(null) }
+    var groupsOfText by remember { mutableStateOf<CollectionEntity?>(null) }
     var sortMenu by remember { mutableStateOf(false) }
     // the list being dragged: follows the database except while a drag is in progress
     var order by remember { mutableStateOf(collections) }
@@ -294,7 +333,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                         Column {
                             Row(
                                 Modifier.fillMaxWidth()
-                                    .longPressDraggableHandle(enabled = custom, onDragStarted = onDragStarted, onDragStopped = onDragStopped)
+                                    .then(if (custom) Modifier.longPressDraggableHandle(onDragStarted = onDragStarted, onDragStopped = onDragStopped) else Modifier)
                                     .clickable { vm.select(col) }
                                     .padding(vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -315,6 +354,7 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                                             DropdownMenuItem(text = { Text("Move up") }, enabled = index > 0, onClick = { menu = false; vm.move(col, -1) })
                                             DropdownMenuItem(text = { Text("Move down") }, enabled = index < order.lastIndex, onClick = { menu = false; vm.move(col, +1) })
                                         }
+                                        DropdownMenuItem(text = { Text("Collections…") }, leadingIcon = { CIcon(R.drawable.ic_library_add, null) }, onClick = { menu = false; groupsOfText = col })
                                         if (col.bookCount > 1) {
                                             DropdownMenuItem(text = { Text("Reorder works…") }, leadingIcon = { CIcon(R.drawable.ic_drag_indicator, null) }, onClick = { menu = false; reorderingWorks = col })
                                         }
@@ -329,7 +369,8 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                                     CIcon(
                                         R.drawable.ic_drag_indicator,
                                         "Drag to reorder ${col.name}",
-                                        Modifier.size(40.dp).padding(8.dp).draggableHandle(onDragStarted = onDragStarted, onDragStopped = onDragStopped),
+                                        Modifier.size(40.dp).padding(8.dp)
+                                            .draggableHandle(onDragStarted = onDragStarted, onDragStopped = onDragStopped),
                                         tint = muted,
                                     )
                                 }
@@ -337,6 +378,43 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     }
+                }
+            }
+            item(key = "groups-head") {
+                Column(Modifier.padding(top = 24.dp, bottom = 4.dp)) {
+                    SectionLabel("Collections")
+                    Text(
+                        "Group texts under a name of your own, for example Evangelion and Letters as \u201CTrue Testament\u201D. Your collections are listed on the home screen.",
+                        style = MaterialTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+            }
+            items(groups, key = { "g-" + it.uid }) { g ->
+                var menu by remember { mutableStateOf(false) }
+                Column {
+                    Row(Modifier.fillMaxWidth().clickable { editingGroup = g }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        CIcon(R.drawable.ic_library, null, Modifier.padding(horizontal = 12.dp).size(22.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(g.name, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                if (g.texts.isEmpty()) "No texts yet" else g.texts.joinToString(" · ") { it.name },
+                                style = MaterialTheme.typography.bodySmall, color = muted, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        Box {
+                            IconButton(onClick = { menu = true }) { CIcon(R.drawable.ic_more_vert, "More for ${g.name}") }
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                DropdownMenuItem(text = { Text("Edit…") }, leadingIcon = { CIcon(R.drawable.ic_edit, null) }, onClick = { menu = false; editingGroup = g })
+                                DropdownMenuItem(text = { Text("Delete collection…") }, leadingIcon = { CIcon(R.drawable.ic_delete, null) }, onClick = { menu = false; deletingGroup = g })
+                            }
+                        }
+                    }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                }
+            }
+            item(key = "groups-new") {
+                OutlinedButton(onClick = { creatingGroup = emptySet() }, modifier = Modifier.padding(top = 10.dp)) {
+                    CIcon(R.drawable.ic_add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("New collection")
                 }
             }
             item {
@@ -414,12 +492,143 @@ fun LibraryScreen(container: AppContainer, nav: Nav) {
     moving?.let { g ->
         CollectionPickerDialog(collections, null, onPick = { vm.moveOrphans(g, it) }, onDismiss = { moving = null })
     }
+    creatingGroup?.let { start ->
+        GroupEditorDialog(
+            title = "New collection",
+            confirmLabel = "Make collection",
+            initialName = "",
+            texts = collections,
+            initiallySelected = start,
+            takenNames = groups.map { it.name.lowercase() }.toSet(),
+            onConfirm = { name, uids -> vm.createGroup(name, uids) },
+            onDismiss = { creatingGroup = null },
+        )
+    }
+    editingGroup?.let { g ->
+        GroupEditorDialog(
+            title = "Edit collection",
+            confirmLabel = "Save",
+            initialName = g.name,
+            texts = collections,
+            initiallySelected = g.memberUids,
+            takenNames = groups.filter { it.id != g.id }.map { it.name.lowercase() }.toSet(),
+            onConfirm = { name, uids -> vm.saveGroup(g, name, uids) },
+            onDismiss = { editingGroup = null },
+        )
+    }
+    deletingGroup?.let { g ->
+        ConfirmDialog(
+            title = "Delete \u201C${g.name}\u201D?",
+            text = "The collection is removed from the library and the home screen. Its texts are not deleted, and your bookmarks, notes and highlights are not affected.",
+            confirmLabel = "Delete",
+            destructive = true,
+            onConfirm = { vm.deleteGroup(g) },
+            onDismiss = { deletingGroup = null },
+        )
+    }
+    groupsOfText?.let { col ->
+        TextGroupsDialog(
+            text = col,
+            groups = groups,
+            onSave = { ids -> vm.setGroupsOf(col, ids) },
+            onNew = { groupsOfText = null; creatingGroup = setOf(col.uid) },
+            onDismiss = { groupsOfText = null },
+        )
+    }
     reorderingWorks?.let { col ->
         ReorderWorksDialog(col, load = { vm.works(col) }, onSave = { ids -> vm.reorderWorks(col, ids) }, onDismiss = { reorderingWorks = null })
     }
 }
 
 /** Drag the works of one collection into a new order; saved only with Save. */
+/** Name a collection and choose its texts (used to make one and to edit one). */
+@Composable
+internal fun GroupEditorDialog(
+    title: String,
+    confirmLabel: String,
+    initialName: String,
+    texts: List<CollectionEntity>,
+    initiallySelected: Set<String>,
+    takenNames: Set<String>,
+    onConfirm: (String, List<String>) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var name by remember { mutableStateOf(initialName) }
+    var selected by remember { mutableStateOf(initiallySelected) }
+    val trimmed = name.trim()
+    val duplicate = trimmed.lowercase() in takenNames
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Name") },
+                    singleLine = true,
+                    isError = duplicate,
+                    supportingText = if (duplicate) ({ Text("You already have a collection with this name.") }) else null,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text("Texts in this collection", style = MaterialTheme.typography.labelLarge)
+                Column(Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
+                    texts.forEach { t ->
+                        val checked = t.uid in selected
+                        Row(
+                            Modifier.fillMaxWidth().clickable { selected = if (checked) selected - t.uid else selected + t.uid },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = checked, onCheckedChange = { on -> selected = if (on) selected + t.uid else selected - t.uid })
+                            Text(t.name, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(trimmed, texts.filter { it.uid in selected }.map { it.uid }); onDismiss() },
+                enabled = trimmed.isNotEmpty() && !duplicate,
+            ) { Text(confirmLabel) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+/** Choose the collections one text belongs to. */
+@Composable
+private fun TextGroupsDialog(text: CollectionEntity, groups: List<TextGroup>, onSave: (Set<Long>) -> Unit, onNew: () -> Unit, onDismiss: () -> Unit) {
+    var selected by remember { mutableStateOf(groups.filter { text.uid in it.memberUids }.map { it.id }.toSet()) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Collections") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    if (groups.isEmpty()) "You have no collections yet. Make one with ${text.name} in it:" else "The collections ${text.name} is in:",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                groups.forEach { g ->
+                    val checked = g.id in selected
+                    Row(
+                        Modifier.fillMaxWidth().clickable { selected = if (checked) selected - g.id else selected + g.id },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = checked, onCheckedChange = { on -> selected = if (on) selected + g.id else selected - g.id })
+                        Text(g.name, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+                TextButton(onClick = onNew) {
+                    CIcon(R.drawable.ic_add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("New collection…")
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(selected); onDismiss() }, enabled = groups.isNotEmpty()) { Text("Save") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
 @Composable
 private fun ReorderWorksDialog(col: CollectionEntity, load: suspend () -> List<BookEntity>, onSave: (List<Long>) -> Unit, onDismiss: () -> Unit) {
     val loaded by produceState<List<BookEntity>?>(null, col.id) { value = load() }

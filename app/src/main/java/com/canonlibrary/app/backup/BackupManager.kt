@@ -1,5 +1,6 @@
 package com.canonlibrary.app.backup
 
+import com.canonlibrary.app.data.GroupRepository
 import androidx.room.withTransaction
 import com.canonlibrary.app.data.SettingsRepository
 import com.canonlibrary.app.data.db.BookmarkEntity
@@ -55,6 +56,10 @@ data class BackupNote(val uid: String, val ref: BackupRef, val body: String, val
 @Serializable
 data class BackupHighlight(val uid: String, val ref: BackupRef, val color: String, val createdAt: Long, val updatedAt: Long)
 
+/** A collection of the user's making (1.3.2): its name and its texts, by their identifiers. */
+@Serializable
+data class BackupGroup(val uid: String, val name: String, val texts: List<String> = emptyList(), val createdAt: Long = 0)
+
 @Serializable
 data class BackupFile(
     val format: String = FORMAT,
@@ -65,13 +70,15 @@ data class BackupFile(
     val bookmarks: List<BackupBookmark> = emptyList(),
     val notes: List<BackupNote> = emptyList(),
     val highlights: List<BackupHighlight> = emptyList(),
+    /** Added in 1.3.2; absent from older backups, and ignored by older versions of the app. */
+    val collections: List<BackupGroup> = emptyList(),
 ) {
     companion object {
         const val FORMAT = "canon-backup"
     }
 }
 
-data class RestoreSummary(val bookmarks: Int, val notes: Int, val highlights: Int, val preferences: Boolean)
+data class RestoreSummary(val bookmarks: Int, val notes: Int, val highlights: Int, val preferences: Boolean, val collections: Int = 0)
 
 class BackupException(message: String) : Exception(message)
 
@@ -88,6 +95,7 @@ class BackupManager(private val db: CanonDatabase, private val settings: Setting
             bookmarks = dao.getBookmarks().map { BackupBookmark(it.uid, BackupRef.of(it.ref), it.createdAt) },
             notes = dao.getNotes().map { BackupNote(it.uid, BackupRef.of(it.ref), it.body, it.createdAt, it.updatedAt) },
             highlights = dao.getHighlights().map { BackupHighlight(it.uid, BackupRef.of(it.ref), it.color, it.createdAt, it.updatedAt) },
+            collections = GroupRepository(db).snapshot().map { (g, texts) -> BackupGroup(g.uid, g.name, texts, g.createdAt) },
         )
         return json.encodeToString(BackupFile.serializer(), file)
     }
@@ -142,7 +150,10 @@ class BackupManager(private val db: CanonDatabase, private val settings: Setting
                 }
             }
         }
+        // collections: matched by identifier; an existing one only gains the texts it lacks
+        val groups = GroupRepository(db)
+        val g = file.collections.count { groups.merge(it.uid, it.name, it.texts, it.createdAt) }
         if (file.preferences.isNotEmpty()) settings.restore(file.preferences)
-        return RestoreSummary(b, n, h, file.preferences.isNotEmpty())
+        return RestoreSummary(b, n, h, file.preferences.isNotEmpty(), g)
     }
 }

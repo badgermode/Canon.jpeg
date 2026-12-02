@@ -8,14 +8,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.hasScrollAction
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -185,7 +190,7 @@ class AppUiTest {
         compose.onNodeWithContentDescription("Back").performClick()
 
         waitForText("Library")
-        compose.onNodeWithText("Library").performClick()
+        compose.onNodeWithText("Library").performScrollTo().performClick()
         waitForText("Installed texts", substring = true)
         waitForText("The Marcionite Psalter")
         shot("08-library")
@@ -279,9 +284,40 @@ class AppUiTest {
     @Test fun libraryWithItsOrder() {
         compose.setContent { Host() }
         waitForText("Library")
-        compose.onNodeWithText("Library").performClick()
+        compose.onNodeWithText("Library").performScrollTo().performClick()
         waitForText("Long-press a text", substring = true)
         waitForText("27 books · 260 chapters", substring = true)
         shot("21-library-order")
     }
+
+    /** 1.3.2: collections are listed on the home screen; one opens to show its texts, and a text opens on a tap. */
+    @Test fun collectionsOnTheHomeScreenOpenTheirTexts() {
+        runBlocking {
+            c.groups.create("True Testament", listOf(com.canonlibrary.app.data.LibraryTest.EVANGELION, com.canonlibrary.app.data.LibraryTest.LETTERS))
+            c.groups.create("Bible", listOf(com.canonlibrary.app.data.LibraryTest.BSB))
+        }
+        compose.setContent { Host() }
+        waitForText("True Testament")
+        waitForText("2 texts")
+        waitForText("1 text")
+        compose.onNodeWithText("True Testament").performClick()
+        waitForText("Letters")
+        shot("22-home-collections")
+        compose.onNode(hasText("Letters") and hasClickAction()).performClick()
+        waitForText("Galatians 1", substring = true)
+        assertEquals(com.canonlibrary.app.data.LibraryTest.LETTERS, runBlocking { c.settings.position.first() }!!.collectionUid)
+    }
+
+    /** 1.3.2: the Library lists the collections with their texts, under the installed texts. */
+    @Test fun theLibraryListsTheCollections() {
+        runBlocking { c.groups.create("True Testament", listOf(com.canonlibrary.app.data.LibraryTest.EVANGELION, com.canonlibrary.app.data.LibraryTest.LETTERS)) }
+        compose.setContent { Host() }
+        waitForText("Library")
+        compose.onNodeWithText("Library").performScrollTo().performClick()
+        waitForText("Installed texts", substring = true)
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("New collection"))
+        waitForText("Evangelion · Letters")
+        shot("23-library-collections")
+    }
+
 }

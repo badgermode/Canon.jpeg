@@ -27,6 +27,10 @@ verse number is ever invented.
 <img src="docs/screenshots/19-reader-odes.png" width="200" alt="Reading Ode 1 after importing">
 <img src="docs/screenshots/21-library-order.png" width="200" alt="The library, arranged by drag and drop">
 </p>
+<p>
+<img src="docs/screenshots/22-home-collections.png" width="200" alt="Collections on the home screen">
+<img src="docs/screenshots/23-library-collections.png" width="200" alt="Collections in the Library">
+</p>
 
 ---
 
@@ -52,13 +56,13 @@ verse number is ever invented.
 
 | Area | What you get |
 |---|---|
-| **Home** | Continue Reading card; translation/collection selector; Book, Chapter and Verse selectors (Work, Ode, Paragraph and so on for other texts); Random Verse; Search; links to Bookmarks, Notes, Highlights and Library. |
+| **Home** | Continue Reading card; your **Collections**, each opening to list its texts (tap one to read it); translation/collection selector; Book, Chapter and Verse selectors (Work, Ode, Paragraph and so on for other texts); Random Verse; Search; links to Bookmarks, Notes, Highlights and Library. |
 | **Reading** | Serif typography (system serif, EB Garamond or sans), adjustable size and line spacing, clear verse numbers, section headings, chapter introductions, poetry set line by line, previous/next chapter across books, switch translation without losing your place. Texts without verse numbers are shown as their own paragraphs and stanzas, with sections named as printed (*Ode 1*, *Chapter V*, *Introduction*, *Book II › Chapter 3*). Reading position is remembered. |
 | **Verse actions** | Tap a verse, paragraph or stanza: bookmark, add or edit notes, highlight (olive, amber, brown, blue), copy, share. References follow the text's structure: *Luke 2:10*, *Odes of Solomon – Ode 1:3*, *Epistle to Diognetus – Chapter 5 – Paragraph 2*. The text's own footnotes are shown too. |
 | **Search** | The text you are reading or all texts, as you type. All words must match (any order); put a phrase in "quotes" to match it exactly. Ignores case, accents and punctuation (works for polytonic Greek too). Results show their structural reference, matches are highlighted; tap to open the passage. |
 | **Random verse** | Every verse of the selected collection is equally likely. Open it in its chapter, or draw another. |
 | **Bookmarks / Notes / Highlights** | Lists with reference, collection and text; newest first or by reference (texts in your library order); tap to open; remove/edit/delete. Notes can be long, multi-paragraph, several per verse, and are searchable. |
-| **Library** | See installed texts, choose the active one, import a file (any supported format) with a preview you can correct, export any text as JSON, rename, remove. Arrange texts by long-press and drag (kept in the database; new imports go to the end), or view them alphabetically or by date added without losing your order; reorder the works inside a text. Reinstall removed built-in texts. Move annotations of a removed text to another one. |
+| **Library** | See installed texts, choose the active one, import a file (any supported format) with a preview you can correct, export any text as JSON, rename, remove. Group texts into **collections** with names of your own (for example Evangelion and Letters as "True Testament"); a text can be in several. Arrange texts by long-press and drag (kept in the database; new imports go to the end), or view them alphabetically or by date added without losing your order; reorder the works inside a text. Reinstall removed built-in texts. Move annotations of a removed text to another one. |
 | **Widget** | A resizable "daily verse" card: one verse per calendar day, kept through restarts, refresh button, tap to open the verse. |
 | **Backup** | Export bookmarks, notes, highlights, reading position and preferences to a file; restore (merges, never duplicates). |
 | **Themes** | Light, dark or follow the system; warm parchment colours, muted browns and olives. |
@@ -106,10 +110,10 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.1.apk`](apk/Gospel-1.3.1.apk)**
+A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.2.apk`](apk/Gospel-1.3.2.apk)**
 (or build your own — see below). Android 8.0 or newer is required.
 
-1. **Get the APK onto the phone** — either open `apk/Gospel-1.3.1.apk` on GitHub in the
+1. **Get the APK onto the phone** — either open `apk/Gospel-1.3.2.apk` on GitHub in the
    phone's browser and tap the download button, or download it on a computer and copy
    it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
@@ -123,6 +127,9 @@ A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.1.apk`](apk/
 
 To add the widget: long-press an empty part of the home screen → **Widgets** →
 **Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
+
+**Updating from version 1.3.1**: install the new APK over the old one. The database gains two
+empty tables for your collections; nothing else changes.
 
 **Updating from version 1.3.0**: install the new APK over the old one. On first start,
 Evangelion and Letters are corrected in place (the "Doctrine:" lines under 309 verses are
@@ -211,6 +218,12 @@ refused.
   text's own (Psalm 3, 4, 5, 6, 11…; verse 25a). For works with named sections the picker
   offers Work › Section (listed by name, nested parts indented) › Verse, or the paragraphs
   of the section by their opening words when it has no verse numbers.
+- **Collections**: in the Library, *New collection* gives a name of your own to a group of
+  texts and lets you tick the texts in it; a text's ⋮ → *Collections…* chooses the collections it
+  is in. Tap a collection to rename it or change its texts; ⋮ → *Delete collection…* removes the
+  collection only, never its texts. On the home screen the *Collections* box lists them by name:
+  tap one to show its texts, and a text to open it (where you were reading it, or at its beginning).
+  Collections are included in backups.
 - **Arrange the library**: in the Library, long-press a text (or drag its ⠿ handle) and
   move it; the order is used everywhere texts are listed. The sort button switches to an
   alphabetical or recently-added view, and back; *Use this order as my custom order* is the
@@ -353,6 +366,11 @@ journeys), version 1.3 adds tests on real documents:
 | G | The supplied Marcionite Psalter as plain text (poetry, psalms 3, 4, 5, 6, 11 …) | Two parts as works, the 53 psalm numbers and titles, and all 766 verses identical to the verified edition; poem lines kept. |
 | H | A 1.2.0 database | Upgraded with every text, bookmark, note and highlight intact and the library order preserved. |
 | I | The library screen | Drag by handle and by long press; the order survives a restart; imports go to the end; sort modes do not change the custom order; works reordered inside a collection. |
+
+Version 1.3.1 adds checks that the True Testament carries no "Doctrine:" lines and that an
+installed copy is corrected in place with everything personal kept; 1.3.2 adds tests for
+collections (making, editing and deleting them, the dialog, the home screen's Collections box
+opening a text, backups, and the database upgrade).
 
 Test D (the Epistle to Diognetus) is not included: no copy of the text could be obtained
 in the development environment. Add `-Proborazzi.test.record=true` to also save

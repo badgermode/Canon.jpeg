@@ -1,5 +1,11 @@
 package com.canonlibrary.app.ui.home
 
+import kotlinx.coroutines.flow.first
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.clickable
+import androidx.compose.animation.animateContentSize
+import com.canonlibrary.app.data.TextGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -142,6 +148,23 @@ class HomeViewModel(private val c: AppContainer) : ViewModel() {
             goToFields(content, g.verse)
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** The user's own collections of texts, for the Collections box. */
+    val groups = c.textGroups.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /**
+     * Opens a text from a collection: where you were reading in it, or else the same book and
+     * chapter if it has them, or else its beginning. The text becomes the one being read.
+     */
+    fun open(col: CollectionEntity, onReady: (ReadingPosition) -> Unit) {
+        viewModelScope.launch {
+            val pos = c.settings.position.first()
+            val target = if (pos != null && pos.collectionUid == col.uid) pos
+            else c.library.resolve(col, pos?.bookName, pos?.chapter, null) ?: return@launch
+            c.settings.setPosition(target)
+            onReady(target)
+        }
+    }
+
     fun setGoTo(g: GoTo) { _goto.value = g }
 
     fun selectCollection(col: CollectionEntity) {
@@ -163,6 +186,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
     val counts by vm.counts.collectAsState()
     val goto by vm.goto.collectAsState()
     val fields by vm.gotoFields.collectAsState()
+    val groups by vm.groups.collectAsState()
     val startupError by container.startupError.collectAsState()
     var showCollections by remember { mutableStateOf(false) }
     var picker by remember { mutableStateOf<PickerStep?>(null) }
@@ -236,6 +260,13 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                 }
             }
 
+            // ---- Collections ----------------------------------------------------------------
+            CollectionsBox(
+                groups = groups,
+                onOpen = { col -> vm.open(col) { p -> nav.reader(p.collectionUid, p.bookName, p.chapter, p.verseLabel) } },
+                onLibrary = nav::library,
+            )
+
             // ---- Go to ---------------------------------------------------------------------
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SectionLabel("Go to")
@@ -289,6 +320,70 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
             onDismiss = { picker = null },
             onPick = { b, ch, v -> vm.setGoTo(GoTo(b, ch, v)) },
         )
+    }
+}
+
+/** The user's collections by name; each opens to list its texts, and a text opens on a tap. */
+@Composable
+private fun CollectionsBox(groups: List<TextGroup>, onOpen: (CollectionEntity) -> Unit, onLibrary: () -> Unit) {
+    val muted = LocalCanonColors.current.muted
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth().animateContentSize(),
+    ) {
+        Column(Modifier.padding(vertical = 12.dp)) {
+            SectionLabel("Collections", Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+            if (groups.isEmpty()) {
+                Text(
+                    "Group your texts under names of your own in the Library, and your collections are listed here.",
+                    style = MaterialTheme.typography.bodyMedium, color = muted,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                )
+                TextButton(onClick = onLibrary, modifier = Modifier.padding(horizontal = 8.dp)) { Text("Make a collection") }
+            }
+            groups.forEachIndexed { i, g ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(horizontal = 20.dp))
+                var open by rememberSaveable(g.uid) { mutableStateOf(false) }
+                Row(
+                    Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Hide its texts" else "Show its texts") { open = !open }
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(g.name, style = MaterialTheme.typography.titleMedium)
+                        Text(if (g.texts.size == 1) "1 text" else "${g.texts.size} texts", style = MaterialTheme.typography.bodySmall, color = muted)
+                    }
+                    CIcon(
+                        if (open) R.drawable.ic_expand_less else R.drawable.ic_expand_more,
+                        if (open) "Hide the texts of ${g.name}" else "Show the texts of ${g.name}",
+                        Modifier.size(24.dp),
+                    )
+                }
+                if (open) {
+                    if (g.texts.isEmpty()) {
+                        Text(
+                            "No texts in this collection yet: add some in the Library.",
+                            style = MaterialTheme.typography.bodySmall, color = muted,
+                            modifier = Modifier.padding(start = 36.dp, end = 20.dp, bottom = 10.dp),
+                        )
+                    }
+                    g.texts.forEach { t ->
+                        Row(
+                            Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${t.name}") { onOpen(t) }
+                                .padding(start = 36.dp, end = 20.dp, top = 10.dp, bottom = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CIcon(R.drawable.ic_menu_book, null, Modifier.size(20.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Text(t.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            CIcon(R.drawable.ic_chevron_right, null, Modifier.size(20.dp))
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

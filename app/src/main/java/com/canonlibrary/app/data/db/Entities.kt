@@ -251,6 +251,36 @@ data class HighlightEntity(
     val updatedAt: Long,
 )
 
+/**
+ * A collection of the user's own making (1.3.2): a named group of texts from the library, such as
+ * "True Testament" holding Evangelion and Letters, listed on the home screen. A text can be in
+ * several collections; removing a collection never removes its texts.
+ */
+@Entity(tableName = "text_groups", indices = [Index(value = ["uid"], unique = true)])
+data class TextGroupEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    /** Stable identifier, used by backups. */
+    val uid: String,
+    val name: String,
+    @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
+    val createdAt: Long,
+)
+
+/**
+ * A text in a user collection, by the text's stable identifier, so that it stays in the collection
+ * when the text is corrected, reinstalled or imported again.
+ */
+@Entity(
+    tableName = "text_group_members",
+    primaryKeys = ["groupId", "collectionUid"],
+    indices = [Index(value = ["collectionUid"])],
+)
+data class TextGroupMemberEntity(
+    val groupId: Long,
+    val collectionUid: String,
+    val addedAt: Long,
+)
+
 /** A verse together with its book, chapter and collection, as returned by search, random and lookups. */
 data class VerseWithContext(
     @Embedded val verse: VerseEntity,

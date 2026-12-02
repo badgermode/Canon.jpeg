@@ -119,7 +119,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             SectionLabel("Your data")
             Text(
-                "Everything is stored only on this phone. A backup file contains your bookmarks, notes, highlights, reading position and preferences (not the Bible texts). Keep a copy somewhere safe; restoring merges it with what is already here.",
+                "Everything is stored only on this phone. A backup file contains your bookmarks, notes, highlights, collections, reading position and preferences (not the texts themselves). Keep a copy somewhere safe; restoring merges it with what is already here.",
                 style = MaterialTheme.typography.bodyMedium, color = muted,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -165,7 +165,10 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
                         val r = container.backup.restore(file)
                         container.ensureCurrentCollection()
                         DailyVerseScheduler.refreshNow(context)
-                        snackbar.showSnackbar("Restored ${r.bookmarks} bookmarks, ${r.notes} notes and ${r.highlights} highlights.")
+                        snackbar.showSnackbar(
+                            "Restored ${r.bookmarks} bookmarks, ${r.notes} notes and ${r.highlights} highlights" +
+                                (if (r.collections > 0) ", and ${r.collections} ${if (r.collections == 1) "collection" else "collections"}." else "."),
+                        )
                     }
                 }) { Text("Restore") }
             },

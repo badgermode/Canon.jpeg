@@ -23,6 +23,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.data.sortedFor
+import com.canonlibrary.app.data.TextGroup
+import com.canonlibrary.app.data.GroupRepository
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -58,6 +60,10 @@ class AppContainer(
     /** Every list and picker of texts uses this order: the user's custom order, or the chosen automatic sort. */
     val orderedCollections: Flow<List<CollectionEntity>> =
         combine(library.collections, settings.librarySort) { cols, sort -> cols.sortedFor(sort) }
+
+    /** The user's own collections of texts, each with its texts in the library's order. */
+    val groups = GroupRepository(db)
+    val textGroups: Flow<List<TextGroup>> = groups.groups(orderedCollections)
 
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

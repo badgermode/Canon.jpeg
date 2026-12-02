@@ -53,6 +53,37 @@ class BackupTest {
         assertEquals(1, b.annotations.notes().first().size)
     }
 
+    /** Collections (1.3.2) travel with a backup: restored once, matched by identifier, never duplicated. */
+    @Test fun collectionsAreBackedUpAndRestoredOnce() = runBlocking {
+        val a = TestEnv.withLibrary(context)
+        val ev = com.canonlibrary.app.data.LibraryTest.EVANGELION
+        val lt = com.canonlibrary.app.data.LibraryTest.LETTERS
+        a.groups.create("True Testament", listOf(ev, lt))
+        val json = a.backup.createBackup()
+        assertTrue(json.contains("\"collections\""))
+
+        val b = TestEnv.withLibrary(context)
+        val summary = b.backup.restore(b.backup.read(json))
+        assertEquals(1, summary.collections)
+        val restored = b.textGroups.first().single()
+        assertEquals("True Testament", restored.name)
+        assertEquals(setOf(ev, lt), restored.memberUids)
+
+        // again: nothing new; a collection that lost a text gets it back, and keeps its own name
+        b.groups.rename(restored.id, "TT")
+        b.groups.setTexts(restored.id, listOf(ev))
+        val again = b.backup.restore(b.backup.read(json))
+        assertEquals(0, again.collections)
+        val merged = b.textGroups.first().single()
+        assertEquals("TT", merged.name)
+        assertEquals(setOf(ev, lt), merged.memberUids)
+
+        // a backup made before 1.3.2 has no collections and still restores
+        val old = json.replace(Regex(",\\s*\"collections\"\\s*:\\s*\\[[\\s\\S]*\\]\\s*\\}\\s*$"), "\n}")
+        assertTrue(!old.contains("\"collections\""))
+        assertEquals(0, b.backup.restore(b.backup.read(old)).collections)
+    }
+
     @Test fun rejectsFilesThatAreNotBackups() {
         val c = TestEnv.container(context)
         for (bad in listOf("not json", """{"format":"canon-collection","books":[]}""", """{"format":"canon-backup","formatVersion":9,"exportedAt":"x","app":"x"}""")) {

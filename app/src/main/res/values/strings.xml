@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gospel</string>
+    <string name="widget_name">Daily verse</string>
+    <string name="widget_description">A verse for each day from your Gospel library.</string>
+</resources>

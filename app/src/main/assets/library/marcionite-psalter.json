@@ -1,0 +1,3464 @@
+{
+ "format": "canon-collection",
+ "formatVersion": 1,
+ "collection": {
+  "id": "marcionite-psalter-1",
+  "name": "The Marcionite Psalter",
+  "abbreviation": "MPs",
+  "language": "en",
+  "edition": "Core Psalms · Secondly Psalms",
+  "description": "Fifty-three psalms arranged for prayer and public reading: 25 Core Psalms and 28 Secondly Psalms. Compiled from the World English Bible.",
+  "source": "Marcionite_Psalter-1.pdf"
+ },
+ "books": [
+  {
+   "name": "Core Psalms",
+   "abbreviation": "Core Ps",
+   "chapterLabel": "Psalm",
+   "chapters": [
+    {
+     "number": 3,
+     "intro": "(Enemies, fear, sleep, protection, salvation, courage.)\n\nA morning prayer after a night of danger: God is a shield, and the believer wakes unafraid.",
+     "title": "Help when enemies multiply",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, how my adversaries have increased!\nMany are those who rise up against me."
+      },
+      {
+       "number": "2",
+       "text": "Many there are who say of my soul,\n“There is no help for him in God.” Selah."
+      },
+      {
+       "number": "3",
+       "text": "But you, LORD, are a shield around me,\nmy glory, and the one who lifts up my head."
+      },
+      {
+       "number": "4",
+       "text": "I cry to the LORD with my voice,\nand he answers me out of his holy hill. Selah."
+      },
+      {
+       "number": "5",
+       "text": "I laid myself down and slept.\nI awakened, for the LORD sustains me."
+      },
+      {
+       "number": "6",
+       "text": "I will not be afraid of tens of thousands of people\nwho have set themselves against me on every side."
+      },
+      {
+       "number": "7",
+       "text": "Arise, LORD!\nSave me, my God!\nFor you have struck all of my enemies on the cheek bone.\nYou have broken the teeth of the wicked."
+      },
+      {
+       "number": "8",
+       "text": "Salvation belongs to the LORD.\nMay your blessing be on your people. Selah."
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "intro": "(Anxiety, righteousness, prayer, inner peace, trust, sleep.)\n\nParticularly useful as an evening prayer: the believer places his troubles in God's hands and finds peace.",
+     "title": "Peace and trust in God",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Answer me when I call, God of my righteousness.\nGive me relief from my distress.\nHave mercy on me, and hear my prayer."
+      },
+      {
+       "number": "2",
+       "text": "You sons of men, how long shall my glory be turned into dishonor?\nWill you love vanity and seek after falsehood? Selah."
+      },
+      {
+       "number": "3",
+       "text": "But know that the LORD has set apart for himself him who is godly;\nThe LORD will hear when I call to him."
+      },
+      {
+       "number": "4",
+       "text": "Stand in awe, and don’t sin.\nSearch your own heart on your bed, and be still. Selah."
+      },
+      {
+       "number": "5",
+       "text": "Offer the sacrifices of righteousness.\nPut your trust in the LORD."
+      },
+      {
+       "number": "6",
+       "text": "Many say, “Who will show us any good?”\nLORD, let the light of your face shine on us."
+      },
+      {
+       "number": "7",
+       "text": "You have put gladness in my heart,\nmore than when their grain and their new wine are increased."
+      },
+      {
+       "number": "8",
+       "text": "In peace I will both lay myself down and sleep,\nfor you alone, LORD, make me live in safety."
+      }
+     ]
+    },
+    {
+     "number": 5,
+     "intro": "(Prayer, wickedness, truth, refuge, guidance, blessing.)\n\nThe day is opened by laying requests before God and asking to be led in a straight path.",
+     "title": "A morning cry for guidance",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Give ear to my words, LORD.\nConsider my meditation."
+      },
+      {
+       "number": "2",
+       "text": "Listen to the voice of my cry, my King and my God,\nfor I pray to you."
+      },
+      {
+       "number": "3",
+       "text": "LORD, in the morning you will hear my voice.\nIn the morning I will lay my requests before you, and will watch expectantly."
+      },
+      {
+       "number": "4",
+       "text": "For you are not a God who has pleasure in wickedness.\nEvil can’t live with you."
+      },
+      {
+       "number": "5",
+       "text": "The arrogant will not stand in your sight.\nYou hate all workers of iniquity."
+      },
+      {
+       "number": "6",
+       "text": "You will destroy those who speak lies.\nThe LORD abhors the bloodthirsty and deceitful man."
+      },
+      {
+       "number": "7",
+       "text": "But as for me, in the abundance of your loving kindness I will come into your house.\nI will bow toward your holy temple in reverence of you."
+      },
+      {
+       "number": "8",
+       "text": "Lead me, LORD, in your righteousness because of my enemies.\nMake your way straight before my face."
+      },
+      {
+       "number": "9",
+       "text": "For there is no faithfulness in their mouth.\nTheir heart is destruction.\nTheir throat is an open tomb.\nThey flatter with their tongue."
+      },
+      {
+       "number": "10",
+       "text": "Hold them guilty, God.\nLet them fall by their own counsels.\nThrust them out in the multitude of their transgressions,\nfor they have rebelled against you."
+      },
+      {
+       "number": "11",
+       "text": "But let all those who take refuge in you rejoice.\nLet them always shout for joy, because you defend them.\nLet them also who love your name be joyful in you."
+      },
+      {
+       "number": "12",
+       "text": "For you will bless the righteous.\nLORD, you will surround him with favor as with a shield."
+      }
+     ]
+    },
+    {
+     "number": 6,
+     "intro": "(Anguish, illness, tears, mercy, weariness, deliverance.)\n\nFor seasons of bodily or spiritual exhaustion, when the soul can only ask God not to rebuke in wrath.",
+     "title": "Mercy in weakness",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, don’t rebuke me in your anger,\nneither discipline me in your wrath."
+      },
+      {
+       "number": "2",
+       "text": "Have mercy on me, LORD, for I am faint.\nLORD, heal me, for my bones are troubled."
+      },
+      {
+       "number": "3",
+       "text": "My soul is also in great anguish.\nBut you, LORD—how long?"
+      },
+      {
+       "number": "4",
+       "text": "Return, LORD. Deliver my soul,\nand save me for your loving kindness’ sake."
+      },
+      {
+       "number": "5",
+       "text": "For in death there is no memory of you.\nIn Sheol, who shall give you thanks?"
+      },
+      {
+       "number": "6",
+       "text": "I am weary with my groaning.\nEvery night I flood my bed.\nI drench my couch with my tears."
+      },
+      {
+       "number": "7",
+       "text": "My eye wastes away because of grief.\nIt grows old because of all my adversaries."
+      },
+      {
+       "number": "8",
+       "text": "Depart from me, all you workers of iniquity,\nfor the LORD has heard the voice of my weeping."
+      },
+      {
+       "number": "9",
+       "text": "The LORD has heard my supplication.\nThe LORD accepts my prayer."
+      },
+      {
+       "number": "10",
+       "text": "May all my enemies be ashamed and dismayed.\nThey shall turn back, they shall be disgraced suddenly."
+      }
+     ]
+    },
+    {
+     "number": 11,
+     "intro": "(Fear, testing, justice, refuge, the upright, God's gaze.)\n\nSpoken when flight seems wiser than faith: the Lord is still in his holy temple.",
+     "title": "Stability when foundations shake",
+     "verses": [
+      {
+       "number": "1",
+       "text": "In the LORD, I take refuge.\nHow can you say to my soul, “Flee as a bird to your mountain”?"
+      },
+      {
+       "number": "2",
+       "text": "For, behold, the wicked bend their bows.\nThey set their arrows on the strings,\nthat they may shoot in darkness at the upright in heart."
+      },
+      {
+       "number": "3",
+       "text": "If the foundations are destroyed,\nwhat can the righteous do?"
+      },
+      {
+       "number": "4",
+       "text": "The LORD is in his holy temple.\nThe LORD is on his throne in heaven.\nHis eyes observe.\nHis eyes examine the children of men."
+      },
+      {
+       "number": "5",
+       "text": "The LORD examines the righteous,\nbut his soul hates the wicked and him who loves violence."
+      },
+      {
+       "number": "6",
+       "text": "On the wicked he will rain blazing coals;\nfire, sulfur, and scorching wind shall be the portion of their cup."
+      },
+      {
+       "number": "7",
+       "text": "For the LORD is righteous.\nHe loves righteousness.\nThe upright shall see his face."
+      }
+     ]
+    },
+    {
+     "number": 12,
+     "intro": "(Lies, oppression, the poor, purity of speech, protection.)\n\nA prayer when words are cheap and the weak are hunted; God promises to keep the needy safe.",
+     "title": "Truth against flattering lips",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Help, LORD; for the godly man ceases.\nFor the faithful fail from among the children of men."
+      },
+      {
+       "number": "2",
+       "text": "Everyone lies to his neighbor.\nThey speak with flattering lips, and with a double heart."
+      },
+      {
+       "number": "3",
+       "text": "May the LORD cut off all flattering lips,\nand the tongue that boasts,"
+      },
+      {
+       "number": "4",
+       "text": "who have said, “With our tongue we will prevail.\nOur lips are our own.\nWho is lord over us?”"
+      },
+      {
+       "number": "5",
+       "text": "“Because of the oppression of the weak and because of the groaning of the needy,\nI will now arise,” says the LORD;\n“I will set him in safety from those who malign him.”"
+      },
+      {
+       "number": "6",
+       "text": "The LORD’s words are flawless words,\nas silver refined in a clay furnace, purified seven times."
+      },
+      {
+       "number": "7",
+       "text": "You will keep them, LORD.\nYou will preserve them from this generation forever."
+      },
+      {
+       "number": "8",
+       "text": "The wicked walk on every side,\nwhen what is vile is exalted among the sons of men."
+      }
+     ]
+    },
+    {
+     "number": 13,
+     "intro": "(Delay, sorrow, enemy, trust, song, steadfast love.)\n\nA brief lament that moves from abandonment to trust, useful whenever God seems silent.",
+     "title": "How long, O Lord?",
+     "verses": [
+      {
+       "number": "1",
+       "text": "How long, LORD?\nWill you forget me forever?\nHow long will you hide your face from me?"
+      },
+      {
+       "number": "2",
+       "text": "How long shall I take counsel in my soul,\nhaving sorrow in my heart every day?\nHow long shall my enemy triumph over me?"
+      },
+      {
+       "number": "3",
+       "text": "Behold, and answer me, LORD, my God.\nGive light to my eyes, lest I sleep in death;"
+      },
+      {
+       "number": "4",
+       "text": "lest my enemy say, “I have prevailed against him;”\nlest my adversaries rejoice when I fall."
+      },
+      {
+       "number": "5",
+       "text": "But I trust in your loving kindness.\nMy heart rejoices in your salvation."
+      },
+      {
+       "number": "6",
+       "text": "I will sing to the LORD,\nbecause he has been good to me."
+      }
+     ]
+    },
+    {
+     "number": 16,
+     "intro": "(Refuge, counsel, presence, joy, life, hope.)\n\nA confession that God himself is the believer's good, even beyond death.",
+     "title": "God as portion and inheritance",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Preserve me, God, for I take refuge in you."
+      },
+      {
+       "number": "2",
+       "text": "My soul, you have said to the LORD, “You are my Lord.\nApart from you I have no good thing.”"
+      },
+      {
+       "number": "3",
+       "text": "As for the saints who are on the earth,\nthey are the excellent ones in whom is all my delight."
+      },
+      {
+       "number": "4",
+       "text": "Their sorrows shall be multiplied who give gifts to another god.\nTheir drink offerings of blood I will not offer,\nnor take their names on my lips."
+      },
+      {
+       "number": "5",
+       "text": "The LORD assigned my portion and my cup.\nYou made my lot secure."
+      },
+      {
+       "number": "6",
+       "text": "The lines have fallen to me in pleasant places.\nYes, I have a good inheritance."
+      },
+      {
+       "number": "7",
+       "text": "I will bless the LORD, who has given me counsel.\nYes, my heart instructs me in the night seasons."
+      },
+      {
+       "number": "8",
+       "text": "I have set the LORD always before me.\nBecause he is at my right hand, I shall not be moved."
+      },
+      {
+       "number": "9",
+       "text": "Therefore my heart is glad, and my tongue rejoices.\nMy body shall also dwell in safety."
+      },
+      {
+       "number": "10",
+       "text": "For you will not leave my soul in Sheol,\nneither will you allow your holy one to see corruption."
+      },
+      {
+       "number": "11",
+       "text": "You will show me the path of life.\nIn your presence is fullness of joy.\nIn your right hand there are pleasures forever more."
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "intro": "(Provision, rest, guidance, death, comfort, hospitality, home.)\n\nThe classic psalm of trust: God leads, feeds, and keeps the soul through every valley.",
+     "title": "The Lord is my shepherd",
+     "verses": [
+      {
+       "number": "1",
+       "text": "The LORD is my shepherd;\nI shall lack nothing."
+      },
+      {
+       "number": "2",
+       "text": "He makes me lie down in green pastures.\nHe leads me beside still waters."
+      },
+      {
+       "number": "3",
+       "text": "He restores my soul.\nHe guides me in the paths of righteousness for his name’s sake."
+      },
+      {
+       "number": "4",
+       "text": "Even though I walk through the valley of the shadow of death,\nI will fear no evil, for you are with me.\nYour rod and your staff,\nthey comfort me."
+      },
+      {
+       "number": "5",
+       "text": "You prepare a table before me\nin the presence of my enemies.\nYou anoint my head with oil.\nMy cup runs over."
+      },
+      {
+       "number": "6",
+       "text": "Surely goodness and loving kindness shall follow me all the days of my life,\nand I will dwell in the LORD’s house forever."
+      }
+     ]
+    },
+    {
+     "number": 31,
+     "intro": "(Shame, slander, trust, deliverance, committal, strength.)\n\nThe prayer of one surrounded yet committing spirit and future into God's hand.",
+     "title": "Refuge in the day of trouble",
+     "verses": [
+      {
+       "number": "1",
+       "text": "In you, LORD, I take refuge.\nLet me never be disappointed.\nDeliver me in your righteousness."
+      },
+      {
+       "number": "2",
+       "text": "Bow down your ear to me.\nDeliver me speedily.\nBe to me a strong rock,\na house of defense to save me."
+      },
+      {
+       "number": "3",
+       "text": "For you are my rock and my fortress,\ntherefore for your name’s sake lead me and guide me."
+      },
+      {
+       "number": "4",
+       "text": "Pluck me out of the net that they have laid secretly for me,\nfor you are my stronghold."
+      },
+      {
+       "number": "5",
+       "text": "Into your hand I commend my spirit.\nYou redeem me, LORD, God of truth."
+      },
+      {
+       "number": "6",
+       "text": "I hate those who regard lying vanities,\nbut I trust in the LORD."
+      },
+      {
+       "number": "7",
+       "text": "I will be glad and rejoice in your loving kindness,\nfor you have seen my affliction.\nYou have known my soul in adversities."
+      },
+      {
+       "number": "8",
+       "text": "You have not shut me up into the hand of the enemy.\nYou have set my feet in a large place."
+      },
+      {
+       "number": "9",
+       "text": "Have mercy on me, LORD, for I am in distress.\nMy eye, my soul, and my body waste away with grief."
+      },
+      {
+       "number": "10",
+       "text": "For my life is spent with sorrow,\nmy years with sighing.\nMy strength fails because of my iniquity.\nMy bones are wasted away."
+      },
+      {
+       "number": "11",
+       "text": "Because of all my adversaries I have become utterly contemptible to my neighbors,\na horror to my acquaintances.\nThose who saw me on the street fled from me."
+      },
+      {
+       "number": "12",
+       "text": "I am forgotten from their hearts like a dead man.\nI am like broken pottery."
+      },
+      {
+       "number": "13",
+       "text": "For I have heard the slander of many, terror on every side,\nwhile they conspire together against me,\nthey plot to take away my life."
+      },
+      {
+       "number": "14",
+       "text": "But I trust in you, LORD.\nI said, “You are my God.”"
+      },
+      {
+       "number": "15",
+       "text": "My times are in your hand.\nDeliver me from the hand of my enemies, and from those who persecute me."
+      },
+      {
+       "number": "16",
+       "text": "Make your face to shine on your servant.\nSave me in your loving kindness."
+      },
+      {
+       "number": "17",
+       "text": "Let me not be disappointed, LORD, for I have called on you.\nLet the wicked be disappointed.\nLet them be silent in Sheol."
+      },
+      {
+       "number": "18",
+       "text": "Let the lying lips be mute,\nwhich speak against the righteous insolently, with pride and contempt."
+      },
+      {
+       "number": "19",
+       "text": "Oh how great is your goodness,\nwhich you have laid up for those who fear you,\nwhich you have worked for those who take refuge in you,\nbefore the sons of men!"
+      },
+      {
+       "number": "20",
+       "text": "In the shelter of your presence you will hide them from the plotting of man.\nYou will keep them secretly in a dwelling away from the strife of tongues."
+      },
+      {
+       "number": "21",
+       "text": "Praise be to the LORD,\nfor he has shown me his marvelous loving kindness in a strong city."
+      },
+      {
+       "number": "22",
+       "text": "As for me, I said in my haste, “I am cut off from before your eyes.”\nNevertheless you heard the voice of my petitions when I cried to you."
+      },
+      {
+       "number": "23",
+       "text": "Oh love the LORD, all you his saints!\nThe LORD preserves the faithful,\nand fully recompenses him who behaves arrogantly."
+      },
+      {
+       "number": "24",
+       "text": "Be strong, and let your heart take courage,\nall you who hope in the LORD."
+      }
+     ]
+    },
+    {
+     "number": 32,
+     "intro": "(Guilt, confession, pardon, instruction, gladness.)\n\nFor use after confession: silence before God dries the bones; honesty brings covering and song.",
+     "title": "The joy of forgiven sin",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Blessed is he whose disobedience is forgiven,\nwhose sin is covered."
+      },
+      {
+       "number": "2",
+       "text": "Blessed is the man to whom the LORD doesn’t impute iniquity,\nin whose spirit there is no deceit."
+      },
+      {
+       "number": "3",
+       "text": "When I kept silence, my bones wasted away through my groaning all day long."
+      },
+      {
+       "number": "4",
+       "text": "For day and night your hand was heavy on me.\nMy strength was sapped in the heat of summer. Selah."
+      },
+      {
+       "number": "5",
+       "text": "I acknowledged my sin to you.\nI didn’t hide my iniquity.\nI said, I will confess my transgressions to the LORD,\nand you forgave the iniquity of my sin. Selah."
+      },
+      {
+       "number": "6",
+       "text": "For this, let everyone who is godly pray to you in a time when you may be found.\nSurely when the great waters overflow, they shall not reach to him."
+      },
+      {
+       "number": "7",
+       "text": "You are my hiding place.\nYou will preserve me from trouble.\nYou will surround me with songs of deliverance. Selah."
+      },
+      {
+       "number": "8",
+       "text": "I will instruct you and teach you in the way which you shall go.\nI will counsel you with my eye on you."
+      },
+      {
+       "number": "9",
+       "text": "Don’t be like the horse, or like the mule, which have no understanding,\nwho are controlled by bit and bridle, or else they will not come near to you."
+      },
+      {
+       "number": "10",
+       "text": "Many sorrows come to the wicked,\nbut loving kindness shall surround him who trusts in the LORD."
+      },
+      {
+       "number": "11",
+       "text": "Be glad in the LORD, and rejoice, you righteous!\nShout for joy, all you who are upright in heart!"
+      }
+     ]
+    },
+    {
+     "number": 34,
+     "intro": "(Praise, deliverance, the poor, fear of God, the brokenhearted.)\n\nA psalm of testimony, teaching that those who seek the Lord lack no good thing.",
+     "title": "Taste and see that the Lord is good",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I will bless the LORD at all times.\nHis praise will always be in my mouth."
+      },
+      {
+       "number": "2",
+       "text": "My soul shall boast in the LORD.\nThe humble shall hear of it and be glad."
+      },
+      {
+       "number": "3",
+       "text": "Oh magnify the LORD with me.\nLet’s exalt his name together."
+      },
+      {
+       "number": "4",
+       "text": "I sought the LORD, and he answered me,\nand delivered me from all my fears."
+      },
+      {
+       "number": "5",
+       "text": "They looked to him, and were radiant.\nTheir faces shall never be covered with shame."
+      },
+      {
+       "number": "6",
+       "text": "This poor man cried, and the LORD heard him,\nand saved him out of all his troubles."
+      },
+      {
+       "number": "7",
+       "text": "The LORD’s angel encamps around those who fear him,\nand delivers them."
+      },
+      {
+       "number": "8",
+       "text": "Oh taste and see that the LORD is good.\nBlessed is the man who takes refuge in him."
+      },
+      {
+       "number": "9",
+       "text": "Oh fear the LORD, you his saints,\nfor there is no lack with those who fear him."
+      },
+      {
+       "number": "10",
+       "text": "The young lions do lack, and suffer hunger,\nbut those who seek the LORD shall not lack any good thing."
+      },
+      {
+       "number": "11",
+       "text": "Come, you children, listen to me.\nI will teach you the fear of the LORD."
+      },
+      {
+       "number": "12",
+       "text": "Who is someone who desires life,\nand loves many days, that he may see good?"
+      },
+      {
+       "number": "13",
+       "text": "Keep your tongue from evil,\nand your lips from speaking lies."
+      },
+      {
+       "number": "14",
+       "text": "Depart from evil, and do good.\nSeek peace, and pursue it."
+      },
+      {
+       "number": "15",
+       "text": "The LORD’s eyes are toward the righteous.\nHis ears listen to their cry."
+      },
+      {
+       "number": "16",
+       "text": "The LORD’s face is against those who do evil,\nto cut off their memory from the earth."
+      },
+      {
+       "number": "17",
+       "text": "The righteous cry, and the LORD hears,\nand delivers them out of all their troubles."
+      },
+      {
+       "number": "18",
+       "text": "The LORD is near to those who have a broken heart,\nand saves those who have a crushed spirit."
+      },
+      {
+       "number": "19",
+       "text": "Many are the afflictions of the righteous,\nbut the LORD delivers him out of them all."
+      },
+      {
+       "number": "20",
+       "text": "He protects all of his bones.\nNot one of them is broken."
+      },
+      {
+       "number": "21",
+       "text": "Evil shall kill the wicked.\nThose who hate the righteous shall be condemned."
+      },
+      {
+       "number": "22",
+       "text": "The LORD redeems the soul of his servants.\nNone of those who take refuge in him shall be condemned."
+      }
+     ]
+    },
+    {
+     "number": 36,
+     "intro": "(Pride, evil, steadfast love, light, refuge, abundance.)\n\nSets the dark heart of the wicked against the fountain of life that is with God.",
+     "title": "Human wickedness and divine kindness",
+     "verses": [
+      {
+       "number": "1",
+       "text": "A revelation is within my heart about the disobedience of the wicked:\nThere is no fear of God before his eyes."
+      },
+      {
+       "number": "2",
+       "text": "For he flatters himself in his own eyes,\ntoo much to detect and hate his sin."
+      },
+      {
+       "number": "3",
+       "text": "The words of his mouth are iniquity and deceit.\nHe has ceased to be wise and to do good."
+      },
+      {
+       "number": "4",
+       "text": "He plots iniquity on his bed.\nHe sets himself in a way that is not good.\nHe doesn’t abhor evil."
+      },
+      {
+       "number": "5",
+       "text": "Your loving kindness, LORD, is in the heavens.\nYour faithfulness reaches to the skies."
+      },
+      {
+       "number": "6",
+       "text": "Your righteousness is like the mountains of God.\nYour judgments are like a great deep.\nLORD, you preserve man and animal."
+      },
+      {
+       "number": "7",
+       "text": "How precious is your loving kindness, God!\nThe children of men take refuge under the shadow of your wings."
+      },
+      {
+       "number": "8",
+       "text": "They shall be abundantly satisfied with the abundance of your house.\nYou will make them drink of the river of your pleasures."
+      },
+      {
+       "number": "9",
+       "text": "For with you is the spring of life.\nIn your light we will see light."
+      },
+      {
+       "number": "10",
+       "text": "Oh continue your loving kindness to those who know you,\nyour righteousness to the upright in heart."
+      },
+      {
+       "number": "11",
+       "text": "Don’t let the foot of pride come against me.\nDon’t let the hand of the wicked drive me away."
+      },
+      {
+       "number": "12",
+       "text": "There the workers of iniquity are fallen.\nThey are thrust down, and shall not be able to rise."
+      }
+     ]
+    },
+    {
+     "number": 39,
+     "intro": "(Silence, frailty, vanity, hope, pilgrimage, prayer.)\n\nA sober meditation on how short our days are, asking God to hear before we depart.",
+     "title": "The brevity of life",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I said, “I will watch my ways, so that I don’t sin with my tongue.\nI will keep my mouth with a bridle while the wicked is before me.”"
+      },
+      {
+       "number": "2",
+       "text": "I was mute with silence.\nI held my peace, even from good.\nMy sorrow was stirred."
+      },
+      {
+       "number": "3",
+       "text": "My heart was hot within me.\nWhile I meditated, the fire burned.\nI spoke with my tongue:"
+      },
+      {
+       "number": "4",
+       "text": "“LORD, show me my end,\nwhat is the measure of my days.\nLet me know how frail I am."
+      },
+      {
+       "number": "5",
+       "text": "Behold, you have made my days hand widths.\nMy lifetime is as nothing before you.\nSurely every man stands as a breath.” Selah."
+      },
+      {
+       "number": "6",
+       "text": "“Surely every man walks like a shadow.\nSurely they busy themselves in vain.\nHe heaps up, and doesn’t know who shall gather."
+      },
+      {
+       "number": "7",
+       "text": "Now, Lord, what do I wait for?\nMy hope is in you."
+      },
+      {
+       "number": "8",
+       "text": "Deliver me from all my transgressions.\nDon’t make me the reproach of the foolish."
+      },
+      {
+       "number": "9",
+       "text": "I was mute.\nI didn’t open my mouth,\nbecause you did it."
+      },
+      {
+       "number": "10",
+       "text": "Remove your scourge away from me.\nI am overcome by the blow of your hand."
+      },
+      {
+       "number": "11",
+       "text": "When you rebuke and correct man for iniquity,\nyou consume his wealth like a moth.\nSurely every man is but a breath.” Selah."
+      },
+      {
+       "number": "12",
+       "text": "“Hear my prayer, LORD, and give ear to my cry.\nDon’t be silent at my tears.\nFor I am a stranger with you,\na foreigner, as all my fathers were."
+      },
+      {
+       "number": "13",
+       "text": "Oh spare me, that I may recover strength,\nbefore I go away and exist no more.”"
+      }
+     ]
+    },
+    {
+     "number": 55,
+     "intro": "(Violence, friendship broken, fear, casting cares, trust.)\n\nFor the wound of treachery from a companion; the burden is to be thrown upon the Lord.",
+     "title": "Betrayal and the desire to flee",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Listen to my prayer, God.\nDon’t hide yourself from my supplication."
+      },
+      {
+       "number": "2",
+       "text": "Attend to me, and answer me.\nI am restless in my complaint,\nand moan"
+      },
+      {
+       "number": "3",
+       "text": "because of the voice of the enemy,\nbecause of the oppression of the wicked.\nFor they bring suffering on me.\nIn anger they hold a grudge against me."
+      },
+      {
+       "number": "4",
+       "text": "My heart is severely pained within me.\nThe terrors of death have fallen on me."
+      },
+      {
+       "number": "5",
+       "text": "Fearfulness and trembling have come on me.\nHorror has overwhelmed me."
+      },
+      {
+       "number": "6",
+       "text": "I said, “Oh that I had wings like a dove!\nThen I would fly away, and be at rest."
+      },
+      {
+       "number": "7",
+       "text": "Behold, then I would wander far off.\nI would lodge in the wilderness.” Selah."
+      },
+      {
+       "number": "8",
+       "text": "“I would hurry to a shelter from the stormy wind and storm.”"
+      },
+      {
+       "number": "9",
+       "text": "Confuse them, Lord, and confound their language,\nfor I have seen violence and strife in the city."
+      },
+      {
+       "number": "10",
+       "text": "Day and night they prowl around on its walls.\nMalice and abuse are also within her."
+      },
+      {
+       "number": "11",
+       "text": "Destructive forces are within her.\nThreats and lies don’t depart from her streets."
+      },
+      {
+       "number": "12",
+       "text": "For it was not an enemy who insulted me,\nthen I could have endured it.\nNeither was it he who hated me who raised himself up against me,\nthen I would have hidden myself from him."
+      },
+      {
+       "number": "13",
+       "text": "But it was you, a man like me,\nmy companion, and my familiar friend."
+      },
+      {
+       "number": "14",
+       "text": "We took sweet fellowship together.\nWe walked in God’s house with company."
+      },
+      {
+       "number": "15",
+       "text": "Let death come suddenly on them.\nLet them go down alive into Sheol.\nFor wickedness is among them, in their dwelling."
+      },
+      {
+       "number": "16",
+       "text": "As for me, I will call on God.\nThe LORD will save me."
+      },
+      {
+       "number": "17",
+       "text": "Evening, morning, and at noon, I will cry out in distress.\nHe will hear my voice."
+      },
+      {
+       "number": "18",
+       "text": "He has redeemed my soul in peace from the battle that was against me,\nalthough there are many who oppose me."
+      },
+      {
+       "number": "19",
+       "text": "God, who is enthroned forever,\nwill hear and answer them. Selah.\nThey never change\nand don’t fear God."
+      },
+      {
+       "number": "20",
+       "text": "He raises his hands against his friends.\nHe has violated his covenant."
+      },
+      {
+       "number": "21",
+       "text": "His mouth was smooth as butter,\nbut his heart was war.\nHis words were softer than oil,\nyet they were drawn swords."
+      },
+      {
+       "number": "22",
+       "text": "Cast your burden on the LORD and he will sustain you.\nHe will never allow the righteous to be moved."
+      },
+      {
+       "number": "23",
+       "text": "But you, God, will bring them down into the pit of destruction.\nBloodthirsty and deceitful men shall not live out half their days,\nbut I will trust in you."
+      }
+     ]
+    },
+    {
+     "number": 56,
+     "intro": "(Fear, pursuit, tears, wanderings, light, vow.)\n\nCourage is not the absence of fear but the memory that God counts every tear.",
+     "title": "Trust when I am afraid",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Be merciful to me, God, for man wants to swallow me up.\nAll day long, he attacks and oppresses me."
+      },
+      {
+       "number": "2",
+       "text": "My enemies want to swallow me up all day long,\nfor they are many who fight proudly against me."
+      },
+      {
+       "number": "3",
+       "text": "When I am afraid,\nI will put my trust in you."
+      },
+      {
+       "number": "4",
+       "text": "In God, I praise his word.\nIn God, I put my trust.\nI will not be afraid.\nWhat can flesh do to me?"
+      },
+      {
+       "number": "5",
+       "text": "All day long they twist my words.\nAll their thoughts are against me for evil."
+      },
+      {
+       "number": "6",
+       "text": "They conspire and lurk,\nwatching my steps.\nThey are eager to take my life."
+      },
+      {
+       "number": "7",
+       "text": "Shall they escape by iniquity?\nIn anger cast down the peoples, God."
+      },
+      {
+       "number": "8",
+       "text": "You count my wanderings.\nYou put my tears into your container.\nAren’t they in your book?"
+      },
+      {
+       "number": "9",
+       "text": "Then my enemies shall turn back in the day that I call.\nI know this: that God is for me."
+      },
+      {
+       "number": "10",
+       "text": "In God, I will praise his word.\nIn the LORD, I will praise his word."
+      },
+      {
+       "number": "11",
+       "text": "I have put my trust in God.\nI will not be afraid.\nWhat can man do to me?"
+      },
+      {
+       "number": "12",
+       "text": "Your vows are on me, God.\nI will give thank offerings to you."
+      },
+      {
+       "number": "13",
+       "text": "For you have delivered my soul from death,\nand prevented my feet from falling,\nthat I may walk before God in the light of the living."
+      }
+     ]
+    },
+    {
+     "number": 57,
+     "intro": "(Refuge, calamity, steadfast love, dawn, praise.)\n\nA night psalm of hiding in God until the storm passes, then waking to sing.",
+     "title": "Under the shadow of his wings",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Be merciful to me, God, be merciful to me,\nfor my soul takes refuge in you.\nYes, in the shadow of your wings, I will take refuge,\nuntil disaster has passed."
+      },
+      {
+       "number": "2",
+       "text": "I cry out to God Most High,\nto God who accomplishes my requests for me."
+      },
+      {
+       "number": "3",
+       "text": "He will send from heaven, and save me,\nhe rebukes the one who is pursuing me. Selah.\nGod will send out his loving kindness and his truth."
+      },
+      {
+       "number": "4",
+       "text": "My soul is among lions.\nI lie among those who are set on fire,\neven the sons of men, whose teeth are spears and arrows,\nand their tongue a sharp sword."
+      },
+      {
+       "number": "5",
+       "text": "Be exalted, God, above the heavens!\nLet your glory be above all the earth!"
+      },
+      {
+       "number": "6",
+       "text": "They have prepared a net for my steps.\nMy soul is bowed down.\nThey dig a pit before me.\nThey fall into the middle of it themselves. Selah."
+      },
+      {
+       "number": "7",
+       "text": "My heart is steadfast, God.\nMy heart is steadfast.\nI will sing, yes, I will sing praises."
+      },
+      {
+       "number": "8",
+       "text": "Wake up, my glory! Wake up, lute and harp!\nI will wake up the dawn."
+      },
+      {
+       "number": "9",
+       "text": "I will give thanks to you, Lord, among the peoples.\nI will sing praises to you among the nations."
+      },
+      {
+       "number": "10",
+       "text": "For your great loving kindness reaches to the heavens,\nand your truth to the skies."
+      },
+      {
+       "number": "11",
+       "text": "Be exalted, God, above the heavens.\nLet your glory be over all the earth."
+      }
+     ]
+    },
+    {
+     "number": 62,
+     "intro": "(Waiting, silence, wealth, power, trust, rest.)\n\nA still psalm against divided hope: salvation is not in men or riches, but in God only.",
+     "title": "God alone is my rock",
+     "verses": [
+      {
+       "number": "1",
+       "text": "My soul rests in God alone.\nMy salvation is from him."
+      },
+      {
+       "number": "2",
+       "text": "He alone is my rock, my salvation, and my fortress.\nI will never be greatly shaken."
+      },
+      {
+       "number": "3",
+       "text": "How long will you assault a man?\nWould all of you throw him down,\nlike a leaning wall, like a tottering fence?"
+      },
+      {
+       "number": "4",
+       "text": "They fully intend to throw him down from his lofty place.\nThey delight in lies.\nThey bless with their mouth, but they curse inwardly. Selah."
+      },
+      {
+       "number": "5",
+       "text": "My soul, wait in silence for God alone,\nfor my expectation is from him."
+      },
+      {
+       "number": "6",
+       "text": "He alone is my rock and my salvation, my fortress.\nI will not be shaken."
+      },
+      {
+       "number": "7",
+       "text": "My salvation and my honor is with God.\nThe rock of my strength, and my refuge, is in God."
+      },
+      {
+       "number": "8",
+       "text": "Trust in him at all times, you people.\nPour out your heart before him.\nGod is a refuge for us. Selah."
+      },
+      {
+       "number": "9",
+       "text": "Surely men of low degree are just a breath,\nand men of high degree are a lie.\nIn the balances they will go up.\nThey are together lighter than a breath."
+      },
+      {
+       "number": "10",
+       "text": "Don’t trust in oppression.\nDon’t become vain in robbery.\nIf riches increase,\ndon’t set your heart on them."
+      },
+      {
+       "number": "11",
+       "text": "God has spoken once;\ntwice I have heard this,\nthat power belongs to God."
+      },
+      {
+       "number": "12",
+       "text": "Also to you, Lord, belongs loving kindness,\nfor you reward every man according to his work."
+      }
+     ]
+    },
+    {
+     "number": 63,
+     "intro": "(Longing, worship, night watches, satisfaction, pursuit.)\n\nFor the wilderness of the soul, when only God's presence can quench the heart.",
+     "title": "Thirst for God in a dry land",
+     "verses": [
+      {
+       "number": "1",
+       "text": "God, you are my God.\nI will earnestly seek you.\nMy soul thirsts for you.\nMy flesh longs for you,\nin a dry and weary land, where there is no water."
+      },
+      {
+       "number": "2",
+       "text": "So I have seen you in the sanctuary,\nwatching your power and your glory."
+      },
+      {
+       "number": "3",
+       "text": "Because your loving kindness is better than life,\nmy lips shall praise you."
+      },
+      {
+       "number": "4",
+       "text": "So I will bless you while I live.\nI will lift up my hands in your name."
+      },
+      {
+       "number": "5",
+       "text": "My soul shall be satisfied as with the richest food.\nMy mouth shall praise you with joyful lips,"
+      },
+      {
+       "number": "6",
+       "text": "when I remember you on my bed,\nand think about you in the night watches."
+      },
+      {
+       "number": "7",
+       "text": "For you have been my help.\nI will rejoice in the shadow of your wings."
+      },
+      {
+       "number": "8",
+       "text": "My soul stays close to you.\nYour right hand holds me up."
+      },
+      {
+       "number": "9",
+       "text": "But those who seek my soul to destroy it\nshall go into the lower parts of the earth."
+      },
+      {
+       "number": "10",
+       "text": "They shall be given over to the power of the sword.\nThey shall be jackal food."
+      },
+      {
+       "number": "11",
+       "text": "But the king shall rejoice in God.\nEveryone who swears by him will praise him,\nfor the mouth of those who speak lies shall be silenced."
+      }
+     ]
+    },
+    {
+     "number": 71,
+     "intro": "(Lifelong trust, enemies, grey hairs, testimony, praise.)\n\nA prayer that God who taught us from childhood will not forsake us when strength fails.",
+     "title": "Hope from youth to old age",
+     "verses": [
+      {
+       "number": "1",
+       "text": "In you, LORD, I take refuge.\nNever let me be disappointed."
+      },
+      {
+       "number": "2",
+       "text": "Deliver me in your righteousness, and rescue me.\nTurn your ear to me, and save me."
+      },
+      {
+       "number": "3",
+       "text": "Be to me a rock of refuge to which I may always go.\nGive the command to save me,\nfor you are my rock and my fortress."
+      },
+      {
+       "number": "4",
+       "text": "Rescue me, my God, from the hand of the wicked,\nfrom the hand of the unrighteous and cruel man."
+      },
+      {
+       "number": "5",
+       "text": "For you are my hope, Lord GOD,\nmy confidence from my youth."
+      },
+      {
+       "number": "6",
+       "text": "I have relied on you from the womb.\nYou are he who took me out of my mother’s womb.\nI will always praise you."
+      },
+      {
+       "number": "7",
+       "text": "I am a marvel to many,\nbut you are my strong refuge."
+      },
+      {
+       "number": "8",
+       "text": "My mouth shall be filled with your praise,\nwith your honor all day long."
+      },
+      {
+       "number": "9",
+       "text": "Don’t reject me in my old age.\nDon’t forsake me when my strength fails."
+      },
+      {
+       "number": "10",
+       "text": "For my enemies talk about me.\nThose who watch for my soul conspire together,"
+      },
+      {
+       "number": "11",
+       "text": "saying, “God has forsaken him.\nPursue and take him, for no one will rescue him.”"
+      },
+      {
+       "number": "12",
+       "text": "God, don’t be far from me.\nMy God, hurry to help me."
+      },
+      {
+       "number": "13",
+       "text": "Let my accusers be disappointed and consumed.\nLet them be covered with disgrace and scorn who want to harm me."
+      },
+      {
+       "number": "14",
+       "text": "But I will always hope,\nand will add to all of your praise."
+      },
+      {
+       "number": "15",
+       "text": "My mouth will tell about your righteousness,\nand of your salvation all day,\nthough I don’t know its full measure."
+      },
+      {
+       "number": "16",
+       "text": "I will come with the mighty acts of the Lord GOD.\nI will make mention of your righteousness, even of yours alone."
+      },
+      {
+       "number": "17",
+       "text": "God, you have taught me from my youth.\nUntil now, I have declared your wondrous works."
+      },
+      {
+       "number": "18",
+       "text": "Yes, even when I am old and gray-haired, God, don’t forsake me,\nuntil I have declared your strength to the next generation,\nyour might to everyone who is to come."
+      },
+      {
+       "number": "19",
+       "text": "God, your righteousness also reaches to the heavens.\nYou have done great things.\nGod, who is like you?"
+      },
+      {
+       "number": "20",
+       "text": "You, who have shown us many and bitter troubles,\nyou will let me live.\nYou will bring us up again from the depths of the earth."
+      },
+      {
+       "number": "21",
+       "text": "Increase my honor\nand comfort me again."
+      },
+      {
+       "number": "22",
+       "text": "I will also praise you with the harp for your faithfulness, my God.\nI sing praises to you with the lyre, Holy One of Israel."
+      },
+      {
+       "number": "23",
+       "text": "My lips shall shout for joy!\nMy soul, which you have redeemed, sings praises to you!"
+      },
+      {
+       "number": "24",
+       "text": "My tongue will also talk about your righteousness all day long,\nfor they are disappointed, and they are confounded,\nwho want to harm me."
+      }
+     ]
+    },
+    {
+     "number": 88,
+     "intro": "(Death, isolation, unanswered prayer, the pit, night.)\n\nThe bleakest psalm in the collection: it ends in darkness, and so gives voice to despair that cannot yet see light.",
+     "title": "The darkest lament",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, the God of my salvation,\nI have cried day and night before you."
+      },
+      {
+       "number": "2",
+       "text": "Let my prayer enter into your presence.\nTurn your ear to my cry."
+      },
+      {
+       "number": "3",
+       "text": "For my soul is full of troubles.\nMy life draws near to Sheol."
+      },
+      {
+       "number": "4",
+       "text": "I am counted among those who go down into the pit.\nI am like a man who has no help,"
+      },
+      {
+       "number": "5",
+       "text": "set apart among the dead,\nlike the slain who lie in the grave,\nwhom you remember no more.\nThey are cut off from your hand."
+      },
+      {
+       "number": "6",
+       "text": "You have laid me in the lowest pit,\nin the darkest depths."
+      },
+      {
+       "number": "7",
+       "text": "Your wrath lies heavily on me.\nYou have afflicted me with all your waves. Selah."
+      },
+      {
+       "number": "8",
+       "text": "You have taken my friends from me.\nYou have made me an abomination to them.\nI am confined, and I can’t escape."
+      },
+      {
+       "number": "9",
+       "text": "My eyes are dim from grief.\nI have called on you daily, LORD.\nI have spread out my hands to you."
+      },
+      {
+       "number": "10",
+       "text": "Do you show wonders to the dead?\nDo the departed spirits rise up and praise you? Selah."
+      },
+      {
+       "number": "11",
+       "text": "Is your loving kindness declared in the grave?\nOr your faithfulness in Destruction?"
+      },
+      {
+       "number": "12",
+       "text": "Are your wonders made known in the dark?\nOr your righteousness in the land of forgetfulness?"
+      },
+      {
+       "number": "13",
+       "text": "But to you, LORD, I have cried.\nIn the morning, my prayer comes before you."
+      },
+      {
+       "number": "14",
+       "text": "LORD, why do you reject my soul?\nWhy do you hide your face from me?"
+      },
+      {
+       "number": "15",
+       "text": "I am afflicted and ready to die from my youth up.\nWhile I suffer your terrors, I am distracted."
+      },
+      {
+       "number": "16",
+       "text": "Your fierce wrath has gone over me.\nYour terrors have cut me off."
+      },
+      {
+       "number": "17",
+       "text": "They came around me like water all day long.\nThey completely engulfed me."
+      },
+      {
+       "number": "18",
+       "text": "You have put lover and friend far from me,\nand my friends into darkness."
+      }
+     ]
+    },
+    {
+     "number": 91,
+     "intro": "(Refuge, pestilence, fear by night, angels, deliverance.)\n\nA psalm of protection, claiming the secret place of God against terror, sickness, and sudden harm.",
+     "title": "Shelter of the Most High",
+     "verses": [
+      {
+       "number": "1",
+       "text": "He who dwells in the secret place of the Most High\nwill rest in the shadow of the Almighty."
+      },
+      {
+       "number": "2",
+       "text": "I will say of the LORD, “He is my refuge and my fortress;\nmy God, in whom I trust.”"
+      },
+      {
+       "number": "3",
+       "text": "For he will deliver you from the snare of the fowler,\nand from the deadly pestilence."
+      },
+      {
+       "number": "4",
+       "text": "He will cover you with his feathers.\nUnder his wings you will take refuge.\nHis faithfulness is your shield and rampart."
+      },
+      {
+       "number": "5",
+       "text": "You shall not be afraid of the terror by night,\nnor of the arrow that flies by day,"
+      },
+      {
+       "number": "6",
+       "text": "nor of the pestilence that walks in darkness,\nnor of the destruction that wastes at noonday."
+      },
+      {
+       "number": "7",
+       "text": "A thousand may fall at your side,\nand ten thousand at your right hand;\nbut it will not come near you."
+      },
+      {
+       "number": "8",
+       "text": "You will only look with your eyes,\nand see the recompense of the wicked."
+      },
+      {
+       "number": "9",
+       "text": "Because you have made the LORD your refuge,\nand the Most High your dwelling place,"
+      },
+      {
+       "number": "10",
+       "text": "no evil shall happen to you,\nneither shall any plague come near your dwelling."
+      },
+      {
+       "number": "11",
+       "text": "For he will put his angels in charge of you,\nto guard you in all your ways."
+      },
+      {
+       "number": "12",
+       "text": "They will bear you up in their hands,\nso that you won’t dash your foot against a stone."
+      },
+      {
+       "number": "13",
+       "text": "You will tread on the lion and cobra.\nYou will trample the young lion and the serpent underfoot."
+      },
+      {
+       "number": "14",
+       "text": "“Because he has set his love on me, therefore I will deliver him.\nI will set him on high, because he has known my name."
+      },
+      {
+       "number": "15",
+       "text": "He will call on me, and I will answer him.\nI will be with him in trouble.\nI will deliver him, and honor him."
+      },
+      {
+       "number": "16",
+       "text": "I will satisfy him with long life,\nand show him my salvation.”"
+      }
+     ]
+    },
+    {
+     "number": 103,
+     "intro": "(Forgiveness, healing, compassion, frailty, steadfast love.)\n\nA hymn that gathers the whole self to remember God's benefits and fatherly mercy.",
+     "title": "Bless the Lord, O my soul",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Praise the LORD, my soul!\nAll that is within me, praise his holy name!"
+      },
+      {
+       "number": "2",
+       "text": "Praise the LORD, my soul,\nand don’t forget all his benefits,"
+      },
+      {
+       "number": "3",
+       "text": "who forgives all your sins,\nwho heals all your diseases,"
+      },
+      {
+       "number": "4",
+       "text": "who redeems your life from destruction,\nwho crowns you with loving kindness and tender mercies,"
+      },
+      {
+       "number": "5",
+       "text": "who satisfies your desire with good things,\nso that your youth is renewed like the eagle’s."
+      },
+      {
+       "number": "6",
+       "text": "The LORD executes righteous acts,\nand justice for all who are oppressed."
+      },
+      {
+       "number": "7",
+       "text": "He made known his ways to Moses,\nhis deeds to the children of Israel."
+      },
+      {
+       "number": "8",
+       "text": "The LORD is merciful and gracious,\nslow to anger, and abundant in loving kindness."
+      },
+      {
+       "number": "9",
+       "text": "He will not always accuse;\nneither will he stay angry forever."
+      },
+      {
+       "number": "10",
+       "text": "He has not dealt with us according to our sins,\nnor repaid us for our iniquities."
+      },
+      {
+       "number": "11",
+       "text": "For as the heavens are high above the earth,\nso great is his loving kindness toward those who fear him."
+      },
+      {
+       "number": "12",
+       "text": "As far as the east is from the west,\nso far has he removed our transgressions from us."
+      },
+      {
+       "number": "13",
+       "text": "Like a father has compassion on his children,\nso the LORD has compassion on those who fear him."
+      },
+      {
+       "number": "14",
+       "text": "For he knows how we are made.\nHe remembers that we are dust."
+      },
+      {
+       "number": "15",
+       "text": "As for man, his days are like grass.\nAs a flower of the field, so he flourishes."
+      },
+      {
+       "number": "16",
+       "text": "For the wind passes over it, and it is gone.\nIts place remembers it no more."
+      },
+      {
+       "number": "17",
+       "text": "But the LORD’s loving kindness is from everlasting to everlasting with those who fear him,\nhis righteousness to children’s children,"
+      },
+      {
+       "number": "18",
+       "text": "to those who keep his covenant,\nto those who remember to obey his precepts."
+      },
+      {
+       "number": "19",
+       "text": "The LORD has established his throne in the heavens.\nHis kingdom rules over all."
+      },
+      {
+       "number": "20",
+       "text": "Praise the LORD, you angels of his,\nwho are mighty in strength, who fulfill his word,\nobeying the voice of his word."
+      },
+      {
+       "number": "21",
+       "text": "Praise the LORD, all you armies of his,\nyou servants of his, who do his pleasure."
+      },
+      {
+       "number": "22",
+       "text": "Praise the LORD, all you works of his,\nin all places of his dominion.\nPraise the LORD, my soul!"
+      }
+     ]
+    },
+    {
+     "number": 130,
+     "intro": "(Guilt, waiting, watchmen, redemption, hope.)\n\nA penitential cry from the deep, teaching the soul to wait for the Lord more than watchmen for the morning.",
+     "title": "Out of the depths",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Out of the depths I have cried to you, LORD."
+      },
+      {
+       "number": "2",
+       "text": "Lord, hear my voice.\nLet your ears be attentive to the voice of my petitions."
+      },
+      {
+       "number": "3",
+       "text": "If you, LORD, kept a record of sins,\nLord, who could stand?"
+      },
+      {
+       "number": "4",
+       "text": "But there is forgiveness with you,\ntherefore you are feared."
+      },
+      {
+       "number": "5",
+       "text": "I wait for the LORD.\nMy soul waits.\nI hope in his word."
+      },
+      {
+       "number": "6",
+       "text": "My soul longs for the Lord more than watchmen long for the morning,\nmore than watchmen for the morning."
+      },
+      {
+       "number": "7",
+       "text": "Israel, hope in the LORD,\nfor there is loving kindness with the LORD.\nAbundant redemption is with him."
+      },
+      {
+       "number": "8",
+       "text": "He will redeem Israel from all their sins."
+      }
+     ]
+    },
+    {
+     "number": 139,
+     "intro": "(Omniscience, presence, creation, the womb, searching, way.)\n\nA meditation on being seen through and through, ending with a prayer to be searched and led.",
+     "title": "Known altogether by God",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, you have searched me,\nand you know me."
+      },
+      {
+       "number": "2",
+       "text": "You know my sitting down and my rising up.\nYou perceive my thoughts from afar."
+      },
+      {
+       "number": "3",
+       "text": "You search out my path and my lying down,\nand are acquainted with all my ways."
+      },
+      {
+       "number": "4",
+       "text": "For there is not a word on my tongue,\nbut behold, LORD, you know it altogether."
+      },
+      {
+       "number": "5",
+       "text": "You hem me in behind and before.\nYou laid your hand on me."
+      },
+      {
+       "number": "6",
+       "text": "This knowledge is beyond me.\nIt’s lofty.\nI can’t attain it."
+      },
+      {
+       "number": "7",
+       "text": "Where could I go from your Spirit?\nOr where could I flee from your presence?"
+      },
+      {
+       "number": "8",
+       "text": "If I ascend up into heaven, you are there.\nIf I make my bed in Sheol, behold, you are there!"
+      },
+      {
+       "number": "9",
+       "text": "If I take the wings of the dawn,\nand settle in the uttermost parts of the sea,"
+      },
+      {
+       "number": "10",
+       "text": "even there your hand will lead me,\nand your right hand will hold me."
+      },
+      {
+       "number": "11",
+       "text": "If I say, “Surely the darkness will overwhelm me.\nThe light around me will be night,”"
+      },
+      {
+       "number": "12",
+       "text": "even the darkness doesn’t hide from you,\nbut the night shines as the day.\nThe darkness is like light to you."
+      },
+      {
+       "number": "13",
+       "text": "For you formed my inmost being.\nYou knit me together in my mother’s womb."
+      },
+      {
+       "number": "14",
+       "text": "I will give thanks to you,\nfor I am fearfully and wonderfully made.\nYour works are wonderful.\nMy soul knows that very well."
+      },
+      {
+       "number": "15",
+       "text": "My frame wasn’t hidden from you,\nwhen I was made in secret,\nwoven together in the depths of the earth."
+      },
+      {
+       "number": "16",
+       "text": "Your eyes saw my body.\nIn your book they were all written,\nthe days that were ordained for me,\nwhen as yet there were none of them."
+      },
+      {
+       "number": "17",
+       "text": "How precious to me are your thoughts, God!\nHow vast is their sum!"
+      },
+      {
+       "number": "18",
+       "text": "If I would count them, they are more in number than the sand.\nWhen I wake up, I am still with you."
+      },
+      {
+       "number": "19",
+       "text": "If only you, God, would kill the wicked.\nGet away from me, you bloodthirsty men!"
+      },
+      {
+       "number": "20",
+       "text": "For they speak against you wickedly.\nYour enemies take your name in vain."
+      },
+      {
+       "number": "21",
+       "text": "LORD, don’t I hate those who hate you?\nAm I not grieved with those who rise up against you?"
+      },
+      {
+       "number": "22",
+       "text": "I hate them with perfect hatred.\nThey have become my enemies."
+      },
+      {
+       "number": "23",
+       "text": "Search me, God, and know my heart.\nTry me, and know my thoughts."
+      },
+      {
+       "number": "24",
+       "text": "See if there is any wicked way in me,\nand lead me in the everlasting way."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Secondly Psalms",
+   "abbreviation": "Sec Ps",
+   "chapterLabel": "Psalm",
+   "chapters": [
+    {
+     "number": 7,
+     "intro": "(False accusation, integrity, justice, wrath, refuge.)\n\nFor the one slandered without cause, who asks God to judge between the innocent and the violent.",
+     "title": "Appeal to the righteous Judge",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, my God, I take refuge in you.\nSave me from all those who pursue me, and deliver me,"
+      },
+      {
+       "number": "2",
+       "text": "lest they tear apart my soul like a lion,\nripping it in pieces, while there is no one to deliver."
+      },
+      {
+       "number": "3",
+       "text": "LORD, my God, if I have done this,\nif there is iniquity in my hands,"
+      },
+      {
+       "number": "4",
+       "text": "if I have rewarded evil to him who was at peace with me\n(yes, I have plundered him who without cause was my adversary),"
+      },
+      {
+       "number": "5",
+       "text": "let the enemy pursue my soul, and overtake it;\nyes, let him tread my life down to the earth,\nand lay my glory in the dust. Selah."
+      },
+      {
+       "number": "6",
+       "text": "Arise, LORD, in your anger.\nLift up yourself against the rage of my adversaries.\nAwake for me. You have commanded judgment."
+      },
+      {
+       "number": "7",
+       "text": "Let the congregation of the peoples surround you.\nRule over them on high."
+      },
+      {
+       "number": "8",
+       "text": "The LORD administers judgment to the peoples.\nJudge me, LORD, according to my righteousness,\nand to my integrity that is in me."
+      },
+      {
+       "number": "9",
+       "text": "Oh let the wickedness of the wicked come to an end,\nbut establish the righteous;\ntheir minds and hearts are searched by the righteous God."
+      },
+      {
+       "number": "10",
+       "text": "My shield is with God,\nwho saves the upright in heart."
+      },
+      {
+       "number": "11",
+       "text": "God is a righteous judge,\nyes, a God who has indignation every day."
+      },
+      {
+       "number": "12",
+       "text": "If a man doesn’t repent, he will sharpen his sword;\nhe has bent and strung his bow."
+      },
+      {
+       "number": "13",
+       "text": "He has also prepared for himself the instruments of death.\nHe makes ready his flaming arrows."
+      },
+      {
+       "number": "14",
+       "text": "Behold, he travails with iniquity.\nYes, he has conceived mischief,\nand brought out falsehood."
+      },
+      {
+       "number": "15",
+       "text": "He has dug a hole,\nand has fallen into the pit which he made."
+      },
+      {
+       "number": "16",
+       "text": "The trouble he causes shall return to his own head.\nHis violence shall come down on the crown of his own head."
+      },
+      {
+       "number": "17",
+       "text": "I will give thanks to the LORD according to his righteousness,\nand will sing praise to the name of the LORD Most High."
+      }
+     ]
+    },
+    {
+     "number": 17,
+     "intro": "(Innocence, hiddenness, enemies, vision of God, awakening.)\n\nA plea to be sheltered under God's wings and, at last, to behold his face.",
+     "title": "Kept as the apple of the eye",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hear, LORD, my righteous plea.\nGive ear to my prayer that doesn’t go out of deceitful lips."
+      },
+      {
+       "number": "2",
+       "text": "Let my sentence come out of your presence.\nLet your eyes look on equity."
+      },
+      {
+       "number": "3",
+       "text": "You have proved my heart.\nYou have visited me in the night.\nYou have tried me, and found nothing.\nI have resolved that my mouth shall not disobey."
+      },
+      {
+       "number": "4",
+       "text": "As for the deeds of men, by the word of your lips,\nI have kept myself from the ways of the violent."
+      },
+      {
+       "number": "5",
+       "text": "My steps have held fast to your paths.\nMy feet have not slipped."
+      },
+      {
+       "number": "6",
+       "text": "I have called on you, for you will answer me, God.\nTurn your ear to me.\nHear my speech."
+      },
+      {
+       "number": "7",
+       "text": "Show your marvelous loving kindness,\nyou who save those who take refuge by your right hand from their enemies."
+      },
+      {
+       "number": "8",
+       "text": "Keep me as the apple of your eye.\nHide me under the shadow of your wings,"
+      },
+      {
+       "number": "9",
+       "text": "from the wicked who oppress me,\nmy deadly enemies, who surround me."
+      },
+      {
+       "number": "10",
+       "text": "They close up their callous hearts.\nWith their mouth they speak proudly."
+      },
+      {
+       "number": "11",
+       "text": "They have now surrounded us in our steps.\nThey set their eyes to cast us down to the earth."
+      },
+      {
+       "number": "12",
+       "text": "He is like a lion that is greedy of his prey,\nas it were a young lion lurking in secret places."
+      },
+      {
+       "number": "13",
+       "text": "Arise, LORD, confront him.\nCast him down.\nDeliver my soul from the wicked by your sword,"
+      },
+      {
+       "number": "14",
+       "text": "from men by your hand, LORD,\nfrom men of the world, whose portion is in this life.\nYou fill the belly of your cherished ones.\nYour sons have plenty,\nand they store up wealth for their children."
+      },
+      {
+       "number": "15",
+       "text": "As for me, I shall see your face in righteousness.\nI shall be satisfied, when I awake, with seeing your form."
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "intro": "(Abandonment, mockery, suffering, deliverance, the nations.)\n\nThe great psalm of desolation that turns to worldwide praise; it gives language to extreme distress.",
+     "title": "Forsaken, then heard",
+     "verses": [
+      {
+       "number": "1",
+       "text": "My God, my God, why have you forsaken me?\nWhy are you so far from helping me, and from the words of my groaning?"
+      },
+      {
+       "number": "2",
+       "text": "My God, I cry in the daytime, but you don’t answer;\nin the night season, and am not silent."
+      },
+      {
+       "number": "3",
+       "text": "But you are holy,\nyou who inhabit the praises of Israel."
+      },
+      {
+       "number": "4",
+       "text": "Our fathers trusted in you.\nThey trusted, and you delivered them."
+      },
+      {
+       "number": "5",
+       "text": "They cried to you, and were delivered.\nThey trusted in you, and were not disappointed."
+      },
+      {
+       "number": "6",
+       "text": "But I am a worm, and no man;\na reproach of men, and despised by the people."
+      },
+      {
+       "number": "7",
+       "text": "All those who see me mock me.\nThey insult me with their lips. They shake their heads, saying,"
+      },
+      {
+       "number": "8",
+       "text": "“He trusts in the LORD.\nLet him deliver him.\nLet him rescue him, since he delights in him.”"
+      },
+      {
+       "number": "9",
+       "text": "But you brought me out of the womb.\nYou made me trust while at my mother’s breasts."
+      },
+      {
+       "number": "10",
+       "text": "I was thrown on you from my mother’s womb.\nYou are my God since my mother bore me."
+      },
+      {
+       "number": "11",
+       "text": "Don’t be far from me, for trouble is near.\nFor there is no one to help."
+      },
+      {
+       "number": "12",
+       "text": "Many bulls have surrounded me.\nStrong bulls of Bashan have encircled me."
+      },
+      {
+       "number": "13",
+       "text": "They open their mouths wide against me,\nlions tearing prey and roaring."
+      },
+      {
+       "number": "14",
+       "text": "I am poured out like water.\nAll my bones are out of joint.\nMy heart is like wax.\nIt is melted within me."
+      },
+      {
+       "number": "15",
+       "text": "My strength is dried up like a potsherd.\nMy tongue sticks to the roof of my mouth.\nYou have brought me into the dust of death."
+      },
+      {
+       "number": "16",
+       "text": "For dogs have surrounded me.\nA company of evildoers have enclosed me.\nThey have pierced my hands and feet."
+      },
+      {
+       "number": "17",
+       "text": "I can count all of my bones.\nThey look and stare at me."
+      },
+      {
+       "number": "18",
+       "text": "They divide my garments among them.\nThey cast lots for my clothing."
+      },
+      {
+       "number": "19",
+       "text": "But don’t be far off, LORD.\nYou are my help. Hurry to help me!"
+      },
+      {
+       "number": "20",
+       "text": "Deliver my soul from the sword,\nmy precious life from the power of the dog."
+      },
+      {
+       "number": "21",
+       "text": "Save me from the lion’s mouth!\nYes, you have rescued me from the horns of the wild oxen."
+      },
+      {
+       "number": "22",
+       "text": "I will declare your name to my brothers.\nAmong the assembly, I will praise you."
+      },
+      {
+       "number": "23",
+       "text": "You who fear the LORD, praise him!\nAll you descendants of Jacob, glorify him!\nStand in awe of him, all you descendants of Israel!"
+      },
+      {
+       "number": "24",
+       "text": "For he has not despised nor abhorred the affliction of the afflicted,\nneither has he hidden his face from him;\nbut when he cried to him, he heard."
+      },
+      {
+       "number": "25",
+       "text": "My praise of you comes in the great assembly.\nI will pay my vows before those who fear him."
+      },
+      {
+       "number": "26",
+       "text": "The humble shall eat and be satisfied.\nThey shall praise the LORD who seek after him.\nLet your hearts live forever."
+      },
+      {
+       "number": "27",
+       "text": "All the ends of the earth shall remember and turn to the LORD.\nAll the relatives of the nations shall worship before you."
+      },
+      {
+       "number": "28",
+       "text": "For the kingdom is the LORD’s.\nHe is the ruler over the nations."
+      },
+      {
+       "number": "29",
+       "text": "All the rich ones of the earth shall eat and worship.\nAll those who go down to the dust shall bow before him,\neven he who can’t keep his soul alive."
+      },
+      {
+       "number": "30",
+       "text": "Posterity shall serve him.\nFuture generations shall be told about the Lord."
+      },
+      {
+       "number": "31",
+       "text": "They shall come and shall declare his righteousness to a people that shall be born,\nfor he has done it."
+      }
+     ]
+    },
+    {
+     "number": 37,
+     "intro": "(Envy, patience, the land, meekness, inheritance, peace.)\n\nWisdom against anxiety over the wicked: wait, do good, and the meek will inherit the earth.",
+     "title": "Do not fret because of evildoers",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Don’t fret because of evildoers,\nneither be envious against those who work unrighteousness."
+      },
+      {
+       "number": "2",
+       "text": "For they shall soon be cut down like the grass,\nand wither like the green herb."
+      },
+      {
+       "number": "3",
+       "text": "Trust in the LORD, and do good.\nDwell in the land, and enjoy safe pasture."
+      },
+      {
+       "number": "4",
+       "text": "Also delight yourself in the LORD,\nand he will give you the desires of your heart."
+      },
+      {
+       "number": "5",
+       "text": "Commit your way to the LORD.\nTrust also in him, and he will do this:"
+      },
+      {
+       "number": "6",
+       "text": "he will make your righteousness shine out like light,\nand your justice as the noon day sun."
+      },
+      {
+       "number": "7",
+       "text": "Rest in the LORD, and wait patiently for him.\nDon’t fret because of him who prospers in his way,\nbecause of the man who makes wicked plots happen."
+      },
+      {
+       "number": "8",
+       "text": "Cease from anger, and forsake wrath.\nDon’t fret; it leads only to evildoing."
+      },
+      {
+       "number": "9",
+       "text": "For evildoers shall be cut off,\nbut those who wait for the LORD shall inherit the land."
+      },
+      {
+       "number": "10",
+       "text": "For yet a little while, and the wicked will be no more.\nYes, though you look for his place, he isn’t there."
+      },
+      {
+       "number": "11",
+       "text": "But the humble shall inherit the land,\nand shall delight themselves in the abundance of peace."
+      },
+      {
+       "number": "12",
+       "text": "The wicked plots against the just,\nand gnashes at him with his teeth."
+      },
+      {
+       "number": "13",
+       "text": "The Lord will laugh at him,\nfor he sees that his day is coming."
+      },
+      {
+       "number": "14",
+       "text": "The wicked have drawn out the sword, and have bent their bow,\nto cast down the poor and needy,\nto kill those who are upright on the path."
+      },
+      {
+       "number": "15",
+       "text": "Their sword shall enter into their own heart.\nTheir bows shall be broken."
+      },
+      {
+       "number": "16",
+       "text": "Better is a little that the righteous has,\nthan the abundance of many wicked."
+      },
+      {
+       "number": "17",
+       "text": "For the arms of the wicked shall be broken,\nbut the LORD upholds the righteous."
+      },
+      {
+       "number": "18",
+       "text": "The LORD knows the days of the perfect.\nTheir inheritance shall be forever."
+      },
+      {
+       "number": "19",
+       "text": "They shall not be disappointed in the time of evil.\nIn the days of famine they shall be satisfied."
+      },
+      {
+       "number": "20",
+       "text": "But the wicked shall perish.\nThe enemies of the LORD shall be like the beauty of the fields.\nThey will vanish—\nvanish like smoke."
+      },
+      {
+       "number": "21",
+       "text": "The wicked borrow, and don’t pay back,\nbut the righteous give generously."
+      },
+      {
+       "number": "22",
+       "text": "For such as are blessed by him shall inherit the land.\nThose who are cursed by him shall be cut off."
+      },
+      {
+       "number": "23",
+       "text": "A man’s steps are established by the LORD.\nHe delights in his way."
+      },
+      {
+       "number": "24",
+       "text": "Though he stumble, he shall not fall,\nfor the LORD holds him up with his hand."
+      },
+      {
+       "number": "25",
+       "text": "I have been young, and now am old,\nyet I have not seen the righteous forsaken,\nnor his children begging for bread."
+      },
+      {
+       "number": "26",
+       "text": "All day long he deals graciously, and lends.\nHis offspring is blessed."
+      },
+      {
+       "number": "27",
+       "text": "Depart from evil, and do good.\nLive securely forever."
+      },
+      {
+       "number": "28",
+       "text": "For the LORD loves justice,\nand doesn’t forsake his saints.\nThey are preserved forever,\nbut the children of the wicked shall be cut off."
+      },
+      {
+       "number": "29",
+       "text": "The righteous shall inherit the land,\nand live in it forever."
+      },
+      {
+       "number": "30",
+       "text": "The mouth of the righteous talks of wisdom.\nHis tongue speaks justice."
+      },
+      {
+       "number": "31",
+       "text": "The law of his God is in his heart.\nNone of his steps shall slide."
+      },
+      {
+       "number": "32",
+       "text": "The wicked watch the righteous,\nand seek to kill him."
+      },
+      {
+       "number": "33",
+       "text": "The LORD will not leave him in his hand,\nnor condemn him when he is judged."
+      },
+      {
+       "number": "34",
+       "text": "Wait for the LORD, and keep his way,\nand he will exalt you to inherit the land.\nWhen the wicked are cut off, you shall see it."
+      },
+      {
+       "number": "35",
+       "text": "I have seen the wicked in great power,\nspreading himself like a green tree in its native soil."
+      },
+      {
+       "number": "36",
+       "text": "But he passed away, and behold, he was not.\nYes, I sought him, but he could not be found."
+      },
+      {
+       "number": "37",
+       "text": "Mark the perfect man, and see the upright,\nfor there is a future for the man of peace."
+      },
+      {
+       "number": "38",
+       "text": "As for transgressors, they shall be destroyed together.\nThe future of the wicked shall be cut off."
+      },
+      {
+       "number": "39",
+       "text": "But the salvation of the righteous is from the LORD.\nHe is their stronghold in the time of trouble."
+      },
+      {
+       "number": "40",
+       "text": "The LORD helps them and rescues them.\nHe rescues them from the wicked and saves them,\nbecause they have taken refuge in him."
+      }
+     ]
+    },
+    {
+     "number": 38,
+     "intro": "(Guilt, wounds, isolation, confession, haste to help.)\n\nA penitential psalm for when body and conscience both accuse, and friends stand far off.",
+     "title": "Sorrow for sin and sickness",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, don’t rebuke me in your wrath,\nneither chasten me in your hot displeasure."
+      },
+      {
+       "number": "2",
+       "text": "For your arrows have pierced me,\nyour hand presses hard on me."
+      },
+      {
+       "number": "3",
+       "text": "There is no soundness in my flesh because of your indignation,\nneither is there any health in my bones because of my sin."
+      },
+      {
+       "number": "4",
+       "text": "For my iniquities have gone over my head.\nAs a heavy burden, they are too heavy for me."
+      },
+      {
+       "number": "5",
+       "text": "My wounds are loathsome and corrupt\nbecause of my foolishness."
+      },
+      {
+       "number": "6",
+       "text": "I am in pain and bowed down greatly.\nI go mourning all day long."
+      },
+      {
+       "number": "7",
+       "text": "For my waist is filled with burning.\nThere is no soundness in my flesh."
+      },
+      {
+       "number": "8",
+       "text": "I am faint and severely bruised.\nI have groaned by reason of the anguish of my heart."
+      },
+      {
+       "number": "9",
+       "text": "Lord, all my desire is before you.\nMy groaning is not hidden from you."
+      },
+      {
+       "number": "10",
+       "text": "My heart throbs.\nMy strength fails me.\nAs for the light of my eyes, it has also left me."
+      },
+      {
+       "number": "11",
+       "text": "My lovers and my friends stand aloof from my plague.\nMy kinsmen stand far away."
+      },
+      {
+       "number": "12",
+       "text": "They also who seek after my life lay snares.\nThose who seek my hurt speak mischievous things,\nand meditate deceits all day long."
+      },
+      {
+       "number": "13",
+       "text": "But I, as a deaf man, don’t hear.\nI am as a mute man who doesn’t open his mouth."
+      },
+      {
+       "number": "14",
+       "text": "Yes, I am as a man who doesn’t hear,\nin whose mouth are no reproofs."
+      },
+      {
+       "number": "15",
+       "text": "For I hope in you, LORD.\nYou will answer, Lord my God."
+      },
+      {
+       "number": "16",
+       "text": "For I said, “Don’t let them gloat over me,\nor exalt themselves over me when my foot slips.”"
+      },
+      {
+       "number": "17",
+       "text": "For I am ready to fall.\nMy pain is continually before me."
+      },
+      {
+       "number": "18",
+       "text": "For I will declare my iniquity.\nI will be sorry for my sin."
+      },
+      {
+       "number": "19",
+       "text": "But my enemies are vigorous and many.\nThose who hate me without reason are numerous."
+      },
+      {
+       "number": "20",
+       "text": "They who give evil for good are also adversaries to me,\nbecause I follow what is good."
+      },
+      {
+       "number": "21",
+       "text": "Don’t forsake me, LORD.\nMy God, don’t be far from me."
+      },
+      {
+       "number": "22",
+       "text": "Hurry to help me,\nLord, my salvation."
+      }
+     ]
+    },
+    {
+     "number": 41,
+     "intro": "(Mercy, illness, betrayal, healing, integrity.)\n\nBlesses those who consider the weak, and prays for healing when even a close companion turns away.",
+     "title": "The poor, the sick, and the false friend",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Blessed is he who considers the poor.\nThe LORD will deliver him in the day of evil."
+      },
+      {
+       "number": "2",
+       "text": "The LORD will preserve him, and keep him alive.\nHe shall be blessed on the earth,\nand he will not surrender him to the will of his enemies."
+      },
+      {
+       "number": "3",
+       "text": "The LORD will sustain him on his sickbed,\nand restore him from his bed of illness."
+      },
+      {
+       "number": "4",
+       "text": "I said, “LORD, have mercy on me!\nHeal me, for I have sinned against you.”"
+      },
+      {
+       "number": "5",
+       "text": "My enemies speak evil against me:\n“When will he die, and his name perish?”"
+      },
+      {
+       "number": "6",
+       "text": "If he comes to see me, he speaks falsehood.\nHis heart gathers iniquity to itself.\nWhen he goes abroad, he tells it."
+      },
+      {
+       "number": "7",
+       "text": "All who hate me whisper together against me.\nThey imagine the worst for me."
+      },
+      {
+       "number": "8",
+       "text": "“An evil disease”, they say, “has afflicted him.\nNow that he lies he shall rise up no more.”"
+      },
+      {
+       "number": "9",
+       "text": "Yes, my own familiar friend, in whom I trusted,\nwho ate bread with me,\nhas lifted up his heel against me."
+      },
+      {
+       "number": "10",
+       "text": "But you, LORD, have mercy on me, and raise me up,\nthat I may repay them."
+      },
+      {
+       "number": "11",
+       "text": "By this I know that you delight in me,\nbecause my enemy doesn’t triumph over me."
+      },
+      {
+       "number": "12",
+       "text": "As for me, you uphold me in my integrity,\nand set me in your presence forever."
+      },
+      {
+       "number": "13",
+       "text": "Blessed be the LORD, the God of Israel,\nfrom everlasting and to everlasting!\nAmen and amen."
+      }
+     ]
+    },
+    {
+     "number": 46,
+     "intro": "(Fear, earthquake, nations, stillness, fortress.)\n\nA psalm for public calamity: though the earth move, God is in the midst of his people.",
+     "title": "God is our refuge and strength",
+     "verses": [
+      {
+       "number": "1",
+       "text": "God is our refuge and strength,\na very present help in trouble."
+      },
+      {
+       "number": "2",
+       "text": "Therefore we won’t be afraid, though the earth changes,\nthough the mountains are shaken into the heart of the seas;"
+      },
+      {
+       "number": "3",
+       "text": "though its waters roar and are troubled,\nthough the mountains tremble with their swelling. Selah."
+      },
+      {
+       "number": "4",
+       "text": "There is a river, the streams of which make the city of God glad,\nthe holy place of the tents of the Most High."
+      },
+      {
+       "number": "5",
+       "text": "God is within her. She shall not be moved.\nGod will help her at dawn."
+      },
+      {
+       "number": "6",
+       "text": "The nations raged. The kingdoms were moved.\nHe lifted his voice and the earth melted."
+      },
+      {
+       "number": "7",
+       "text": "The LORD of Armies is with us.\nThe God of Jacob is our refuge. Selah."
+      },
+      {
+       "number": "8",
+       "text": "Come, see the LORD’s works,\nwhat desolations he has made on the earth."
+      },
+      {
+       "number": "9",
+       "text": "He makes wars cease to the end of the earth.\nHe breaks the bow, and shatters the spear.\nHe burns the chariots in the fire."
+      },
+      {
+       "number": "10",
+       "text": "“Be still, and know that I am God.\nI will be exalted among the nations.\nI will be exalted on the earth.”"
+      },
+      {
+       "number": "11",
+       "text": "The LORD of Armies is with us.\nThe God of Jacob is our refuge. Selah."
+      }
+     ]
+    },
+    {
+     "number": 54,
+     "intro": "(Oppression, the Name, vindication, freewill offering.)\n\nA short cry when strangers rise up; help is expected from the Name of God alone.",
+     "title": "God is my helper",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Save me, God, by your name.\nVindicate me in your might."
+      },
+      {
+       "number": "2",
+       "text": "Hear my prayer, God.\nListen to the words of my mouth."
+      },
+      {
+       "number": "3",
+       "text": "For strangers have risen up against me.\nViolent men have sought after my soul.\nThey haven’t set God before them. Selah."
+      },
+      {
+       "number": "4",
+       "text": "Behold, God is my helper.\nThe Lord is the one who sustains my soul."
+      },
+      {
+       "number": "5",
+       "text": "He will repay the evil to my enemies.\nDestroy them in your truth."
+      },
+      {
+       "number": "6",
+       "text": "With a free will offering, I will sacrifice to you.\nI will give thanks to your name, LORD, for it is good."
+      },
+      {
+       "number": "7",
+       "text": "For he has delivered me out of all trouble.\nMy eye has seen triumph over my enemies."
+      }
+     ]
+    },
+    {
+     "number": 61,
+     "intro": "(Faintness, exile, refuge, vows, the king, inheritance.)\n\nPrayed from the end of the earth, asking to be led to a height the soul cannot climb alone.",
+     "title": "The rock that is higher than I",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hear my cry, God.\nListen to my prayer."
+      },
+      {
+       "number": "2",
+       "text": "From the end of the earth, I will call to you when my heart is overwhelmed.\nLead me to the rock that is higher than I."
+      },
+      {
+       "number": "3",
+       "text": "For you have been a refuge for me,\na strong tower from the enemy."
+      },
+      {
+       "number": "4",
+       "text": "I will dwell in your tent forever.\nI will take refuge in the shelter of your wings. Selah."
+      },
+      {
+       "number": "5",
+       "text": "For you, God, have heard my vows.\nYou have given me the heritage of those who fear your name."
+      },
+      {
+       "number": "6",
+       "text": "You will prolong the king’s life.\nHis years will be for generations."
+      },
+      {
+       "number": "7",
+       "text": "He shall be enthroned in God’s presence forever.\nAppoint your loving kindness and truth, that they may preserve him."
+      },
+      {
+       "number": "8",
+       "text": "So I will sing praise to your name forever,\nthat I may fulfill my vows daily."
+      }
+     ]
+    },
+    {
+     "number": 67,
+     "intro": "(Grace, harvest, the peoples, praise, justice.)\n\nA missionary psalm: God's face shining on his people is meant to bring the whole earth to praise.",
+     "title": "Blessing that the nations may know",
+     "verses": [
+      {
+       "number": "1",
+       "text": "May God be merciful to us, bless us,\nand cause his face to shine on us. Selah."
+      },
+      {
+       "number": "2",
+       "text": "That your way may be known on earth,\nand your salvation among all nations,"
+      },
+      {
+       "number": "3",
+       "text": "let the peoples praise you, God.\nLet all the peoples praise you."
+      },
+      {
+       "number": "4",
+       "text": "Oh let the nations be glad and sing for joy,\nfor you will judge the peoples with equity,\nand govern the nations on earth. Selah."
+      },
+      {
+       "number": "5",
+       "text": "Let the peoples praise you, God.\nLet all the peoples praise you."
+      },
+      {
+       "number": "6",
+       "text": "The earth has yielded its increase.\nGod, even our own God, will bless us."
+      },
+      {
+       "number": "7",
+       "text": "God will bless us.\nAll the ends of the earth shall fear him."
+      }
+     ]
+    },
+    {
+     "number": 70,
+     "intro": "(Urgency, shame of enemies, joy of seekers, poverty.)\n\nA brief, urgent petition when delay itself is the trial: O God, do not tarry.",
+     "title": "Make haste to help me",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hurry, God, to deliver me.\nCome quickly to help me, LORD."
+      },
+      {
+       "number": "2",
+       "text": "Let them be disappointed and confounded who seek my soul.\nLet those who desire my ruin be turned back in disgrace."
+      },
+      {
+       "number": "3",
+       "text": "Let them be turned because of their shame\nwho say, “Aha! Aha!”"
+      },
+      {
+       "number": "4",
+       "text": "Let all those who seek you rejoice and be glad in you.\nLet those who love your salvation continually say,\n“Let God be exalted!”"
+      },
+      {
+       "number": "5",
+       "text": "But I am poor and needy.\nCome to me quickly, God.\nYou are my help and my deliverer.\nLORD, don’t delay."
+      }
+     ]
+    },
+    {
+     "number": 73,
+     "intro": "(Envy, stumbling, sanctuary, nearness of God, end of the wicked.)\n\nThe turning psalm of doubt: the puzzle of unjust success is resolved only in the presence of God.",
+     "title": "When the wicked prosper",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Surely God is good to Israel,\nto those who are pure in heart."
+      },
+      {
+       "number": "2",
+       "text": "But as for me, my feet were almost gone.\nMy steps had nearly slipped."
+      },
+      {
+       "number": "3",
+       "text": "For I was envious of the arrogant,\nwhen I saw the prosperity of the wicked."
+      },
+      {
+       "number": "4",
+       "text": "For there are no struggles in their death,\nbut their strength is firm."
+      },
+      {
+       "number": "5",
+       "text": "They are free from burdens of men,\nneither are they plagued like other men."
+      },
+      {
+       "number": "6",
+       "text": "Therefore pride is like a chain around their neck.\nViolence covers them like a garment."
+      },
+      {
+       "number": "7",
+       "text": "Their eyes bulge with fat.\nTheir minds pass the limits of conceit."
+      },
+      {
+       "number": "8",
+       "text": "They scoff and speak with malice.\nIn arrogance, they threaten oppression."
+      },
+      {
+       "number": "9",
+       "text": "They have set their mouth in the heavens.\nTheir tongue walks through the earth."
+      },
+      {
+       "number": "10",
+       "text": "Therefore their people return to them,\nand they drink up waters of abundance."
+      },
+      {
+       "number": "11",
+       "text": "They say, “How does God know?\nIs there knowledge in the Most High?”"
+      },
+      {
+       "number": "12",
+       "text": "Behold, these are the wicked.\nBeing always at ease, they increase in riches."
+      },
+      {
+       "number": "13",
+       "text": "Surely I have cleansed my heart in vain,\nand washed my hands in innocence,"
+      },
+      {
+       "number": "14",
+       "text": "For all day long I have been plagued,\nand punished every morning."
+      },
+      {
+       "number": "15",
+       "text": "If I had said, “I will speak thus”,\nbehold, I would have betrayed the generation of your children."
+      },
+      {
+       "number": "16",
+       "text": "When I tried to understand this,\nit was too painful for me—"
+      },
+      {
+       "number": "17",
+       "text": "until I entered God’s sanctuary,\nand considered their latter end."
+      },
+      {
+       "number": "18",
+       "text": "Surely you set them in slippery places.\nYou throw them down to destruction."
+      },
+      {
+       "number": "19",
+       "text": "How they are suddenly destroyed!\nThey are completely swept away with terrors."
+      },
+      {
+       "number": "20",
+       "text": "As a dream when one wakes up,\nso, Lord, when you awake, you will despise their fantasies."
+      },
+      {
+       "number": "21",
+       "text": "For my soul was grieved.\nI was embittered in my heart."
+      },
+      {
+       "number": "22",
+       "text": "I was so senseless and ignorant.\nI was a brute beast before you."
+      },
+      {
+       "number": "23",
+       "text": "Nevertheless, I am continually with you.\nYou have held my right hand."
+      },
+      {
+       "number": "24",
+       "text": "You will guide me with your counsel,\nand afterward receive me to glory."
+      },
+      {
+       "number": "25",
+       "text": "Whom do I have in heaven?\nThere is no one on earth whom I desire besides you."
+      },
+      {
+       "number": "26",
+       "text": "My flesh and my heart fails,\nbut God is the strength of my heart and my portion forever."
+      },
+      {
+       "number": "27",
+       "text": "For, behold, those who are far from you shall perish.\nYou have destroyed all those who are unfaithful to you."
+      },
+      {
+       "number": "28",
+       "text": "But it is good for me to come close to God.\nI have made the Lord GOD my refuge,\nthat I may tell of all your works."
+      }
+     ]
+    },
+    {
+     "number": 86,
+     "intro": "(Need, undivided heart, mercy, the nations, strength.)\n\nA humble prayer of the poor and needy, asking for an undivided heart to fear God's name.",
+     "title": "Incline your ear, O Lord",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hear, LORD, and answer me,\nfor I am poor and needy."
+      },
+      {
+       "number": "2",
+       "text": "Preserve my soul, for I am godly.\nYou, my God, save your servant who trusts in you."
+      },
+      {
+       "number": "3",
+       "text": "Be merciful to me, Lord,\nfor I call to you all day long."
+      },
+      {
+       "number": "4",
+       "text": "Bring joy to the soul of your servant,\nfor to you, Lord, do I lift up my soul."
+      },
+      {
+       "number": "5",
+       "text": "For you, Lord, are good, and ready to forgive,\nabundant in loving kindness to all those who call on you."
+      },
+      {
+       "number": "6",
+       "text": "Hear, LORD, my prayer.\nListen to the voice of my petitions."
+      },
+      {
+       "number": "7",
+       "text": "In the day of my trouble I will call on you,\nfor you will answer me."
+      },
+      {
+       "number": "8",
+       "text": "There is no one like you among the gods, Lord,\nnor any deeds like your deeds."
+      },
+      {
+       "number": "9",
+       "text": "All nations you have made will come and worship before you, Lord.\nThey shall glorify your name."
+      },
+      {
+       "number": "10",
+       "text": "For you are great, and do wondrous things.\nYou are God alone."
+      },
+      {
+       "number": "11",
+       "text": "Teach me your way, LORD.\nI will walk in your truth.\nMake my heart undivided to fear your name."
+      },
+      {
+       "number": "12",
+       "text": "I will praise you, Lord my God, with my whole heart.\nI will glorify your name forever more."
+      },
+      {
+       "number": "13",
+       "text": "For your loving kindness is great toward me.\nYou have delivered my soul from the lowest Sheol."
+      },
+      {
+       "number": "14",
+       "text": "God, the proud have risen up against me.\nA company of violent men have sought after my soul,\nand they don’t hold regard for you before them."
+      },
+      {
+       "number": "15",
+       "text": "But you, Lord, are a merciful and gracious God,\nslow to anger, and abundant in loving kindness and truth."
+      },
+      {
+       "number": "16",
+       "text": "Turn to me, and have mercy on me!\nGive your strength to your servant.\nSave the son of your servant."
+      },
+      {
+       "number": "17",
+       "text": "Show me a sign of your goodness,\nthat those who hate me may see it, and be shamed,\nbecause you, LORD, have helped me, and comforted me."
+      }
+     ]
+    },
+    {
+     "number": 92,
+     "intro": "(Thanksgiving, the wicked, flourishing, old age, fruit.)\n\nPraise for God's works and a promise that the righteous will still bear fruit in age.",
+     "title": "A song for the Sabbath",
+     "verses": [
+      {
+       "number": "1",
+       "text": "It is a good thing to give thanks to the LORD,\nto sing praises to your name, Most High,"
+      },
+      {
+       "number": "2",
+       "text": "to proclaim your loving kindness in the morning,\nand your faithfulness every night,"
+      },
+      {
+       "number": "3",
+       "text": "with the ten-stringed lute, with the harp,\nand with the melody of the lyre."
+      },
+      {
+       "number": "4",
+       "text": "For you, LORD, have made me glad through your work.\nI will triumph in the works of your hands."
+      },
+      {
+       "number": "5",
+       "text": "How great are your works, LORD!\nYour thoughts are very deep."
+      },
+      {
+       "number": "6",
+       "text": "A senseless man doesn’t know,\nneither does a fool understand this:"
+      },
+      {
+       "number": "7",
+       "text": "though the wicked spring up as the grass,\nand all the evildoers flourish,\nthey will be destroyed forever."
+      },
+      {
+       "number": "8",
+       "text": "But you, LORD, are on high forever more."
+      },
+      {
+       "number": "9",
+       "text": "For behold, your enemies, LORD,\nfor behold, your enemies shall perish.\nAll the evildoers will be scattered."
+      },
+      {
+       "number": "10",
+       "text": "But you have exalted my horn like that of the wild ox.\nI am anointed with fresh oil."
+      },
+      {
+       "number": "11",
+       "text": "My eye has also seen my enemies.\nMy ears have heard of the wicked enemies who rise up against me."
+      },
+      {
+       "number": "12",
+       "text": "The righteous shall flourish like the palm tree.\nHe will grow like a cedar in Lebanon."
+      },
+      {
+       "number": "13",
+       "text": "They are planted in the LORD’s house.\nThey will flourish in our God’s courts."
+      },
+      {
+       "number": "14",
+       "text": "They will still produce fruit in old age.\nThey will be full of sap and green,"
+      },
+      {
+       "number": "15",
+       "text": "to show that the LORD is upright.\nHe is my rock,\nand there is no unrighteousness in him."
+      }
+     ]
+    },
+    {
+     "number": 93,
+     "intro": "(Majesty, the flood, throne, holiness, stability.)\n\nA short hymn of God's kingship: higher than the roaring waters is the Lord on high.",
+     "title": "The Lord reigns",
+     "verses": [
+      {
+       "number": "1",
+       "text": "The LORD reigns!\nHe is clothed with majesty!\nThe LORD is armed with strength.\nThe world also is established.\nIt can’t be moved."
+      },
+      {
+       "number": "2",
+       "text": "Your throne is established from long ago.\nYou are from everlasting."
+      },
+      {
+       "number": "3",
+       "text": "The floods have lifted up, LORD,\nthe floods have lifted up their voice.\nThe floods lift up their waves."
+      },
+      {
+       "number": "4",
+       "text": "Above the voices of many waters,\nthe mighty breakers of the sea,\nthe LORD on high is mighty."
+      },
+      {
+       "number": "5",
+       "text": "Your statutes stand firm.\nHoliness adorns your house,\nLORD, forever more."
+      }
+     ]
+    },
+    {
+     "number": 97,
+     "intro": "(Fire, justice, idols, Zion, gladness, light.)\n\nA psalm of holy awe and joy, calling all who love the Lord to hate evil.",
+     "title": "The Lord reigns; let the earth rejoice",
+     "verses": [
+      {
+       "number": "1",
+       "text": "The LORD reigns!\nLet the earth rejoice!\nLet the multitude of islands be glad!"
+      },
+      {
+       "number": "2",
+       "text": "Clouds and darkness are around him.\nRighteousness and justice are the foundation of his throne."
+      },
+      {
+       "number": "3",
+       "text": "A fire goes before him,\nand burns up his adversaries on every side."
+      },
+      {
+       "number": "4",
+       "text": "His lightning lights up the world.\nThe earth sees, and trembles."
+      },
+      {
+       "number": "5",
+       "text": "The mountains melt like wax at the presence of the LORD,\nat the presence of the Lord of the whole earth."
+      },
+      {
+       "number": "6",
+       "text": "The heavens declare his righteousness.\nAll the peoples have seen his glory."
+      },
+      {
+       "number": "7",
+       "text": "Let all them be shamed who serve engraved images,\nwho boast in their idols.\nWorship him, all you gods!"
+      },
+      {
+       "number": "8",
+       "text": "Zion heard and was glad.\nThe daughters of Judah rejoiced\nbecause of your judgments, LORD."
+      },
+      {
+       "number": "9",
+       "text": "For you, LORD, are most high above all the earth.\nYou are exalted far above all gods."
+      },
+      {
+       "number": "10",
+       "text": "You who love the LORD, hate evil!\nHe preserves the souls of his saints.\nHe delivers them out of the hand of the wicked."
+      },
+      {
+       "number": "11",
+       "text": "Light is sown for the righteous,\nand gladness for the upright in heart."
+      },
+      {
+       "number": "12",
+       "text": "Be glad in the LORD, you righteous people!\nGive thanks to his holy Name."
+      }
+     ]
+    },
+    {
+     "number": 98,
+     "intro": "(Salvation, the nations, music, sea, judgment.)\n\nAll creation is summoned to praise the God who has made known his salvation.",
+     "title": "A new song of victory",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Sing to the LORD a new song,\nfor he has done marvelous things!\nHis right hand and his holy arm have worked salvation for him."
+      },
+      {
+       "number": "2",
+       "text": "The LORD has made known his salvation.\nHe has openly shown his righteousness in the sight of the nations."
+      },
+      {
+       "number": "3",
+       "text": "He has remembered his loving kindness and his faithfulness toward the house of Israel.\nAll the ends of the earth have seen the salvation of our God."
+      },
+      {
+       "number": "4",
+       "text": "Make a joyful noise to the LORD, all the earth!\nBurst out and sing for joy, yes, sing praises!"
+      },
+      {
+       "number": "5",
+       "text": "Sing praises to the LORD with the harp,\nwith the harp and the voice of melody."
+      },
+      {
+       "number": "6",
+       "text": "With trumpets and sound of the ram’s horn,\nmake a joyful noise before the King, the LORD."
+      },
+      {
+       "number": "7",
+       "text": "Let the sea roar with its fullness;\nthe world, and those who dwell therein."
+      },
+      {
+       "number": "8",
+       "text": "Let the rivers clap their hands.\nLet the mountains sing for joy together."
+      },
+      {
+       "number": "9",
+       "text": "Let them sing before the LORD,\nfor he comes to judge the earth.\nHe will judge the world with righteousness,\nand the peoples with equity."
+      }
+     ]
+    },
+    {
+     "number": 100,
+     "intro": "(Thanksgiving, belonging, the sheep of his pasture, enduring love.)\n\nThe simple psalm of entrance: we are his people; enter his gates with thanksgiving.",
+     "title": "Make a joyful noise",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Shout for joy to the LORD, all you lands!"
+      },
+      {
+       "number": "2",
+       "text": "Serve the LORD with gladness.\nCome before his presence with singing."
+      },
+      {
+       "number": "3",
+       "text": "Know that the LORD, he is God.\nIt is he who has made us, and we are his.\nWe are his people, and the sheep of his pasture."
+      },
+      {
+       "number": "4",
+       "text": "Enter into his gates with thanksgiving,\nand into his courts with praise.\nGive thanks to him, and bless his name."
+      },
+      {
+       "number": "5",
+       "text": "For the LORD is good.\nHis loving kindness endures forever,\nhis faithfulness to all generations."
+      }
+     ]
+    },
+    {
+     "number": 102,
+     "intro": "(Loneliness, wasting, Zion, generations, the unchanging God.)\n\nPersonal misery is laid before God together with hope that he will rebuild and outlast all dust.",
+     "title": "The prayer of the afflicted",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hear my prayer, LORD!\nLet my cry come to you."
+      },
+      {
+       "number": "2",
+       "text": "Don’t hide your face from me in the day of my distress.\nTurn your ear to me.\nAnswer me quickly in the day when I call."
+      },
+      {
+       "number": "3",
+       "text": "For my days consume away like smoke.\nMy bones are burned as a torch."
+      },
+      {
+       "number": "4",
+       "text": "My heart is blighted like grass, and withered,\nfor I forget to eat my bread."
+      },
+      {
+       "number": "5",
+       "text": "By reason of the voice of my groaning,\nmy bones stick to my skin."
+      },
+      {
+       "number": "6",
+       "text": "I am like a pelican of the wilderness.\nI have become as an owl of the waste places."
+      },
+      {
+       "number": "7",
+       "text": "I watch, and have become like a sparrow that is alone on the housetop."
+      },
+      {
+       "number": "8",
+       "text": "My enemies reproach me all day.\nThose who are mad at me use my name as a curse."
+      },
+      {
+       "number": "9",
+       "text": "For I have eaten ashes like bread,\nand mixed my drink with tears,"
+      },
+      {
+       "number": "10",
+       "text": "because of your indignation and your wrath;\nfor you have taken me up and thrown me away."
+      },
+      {
+       "number": "11",
+       "text": "My days are like a long shadow.\nI have withered like grass."
+      },
+      {
+       "number": "12",
+       "text": "But you, LORD, will remain forever;\nyour renown endures to all generations."
+      },
+      {
+       "number": "13",
+       "text": "You will arise and have mercy on Zion,\nfor it is time to have pity on her.\nYes, the set time has come."
+      },
+      {
+       "number": "14",
+       "text": "For your servants take pleasure in her stones,\nand have pity on her dust."
+      },
+      {
+       "number": "15",
+       "text": "So the nations will fear the LORD’s name,\nall the kings of the earth your glory."
+      },
+      {
+       "number": "16",
+       "text": "For the LORD has built up Zion.\nHe has appeared in his glory."
+      },
+      {
+       "number": "17",
+       "text": "He has responded to the prayer of the destitute,\nand has not despised their prayer."
+      },
+      {
+       "number": "18",
+       "text": "This will be written for the generation to come.\nA people which will be created will praise the LORD,"
+      },
+      {
+       "number": "19",
+       "text": "for he has looked down from the height of his sanctuary.\nFrom heaven, the LORD saw the earth,"
+      },
+      {
+       "number": "20",
+       "text": "to hear the groans of the prisoner,\nto free those who are condemned to death,"
+      },
+      {
+       "number": "21",
+       "text": "that men may declare the LORD’s name in Zion,\nand his praise in Jerusalem,"
+      },
+      {
+       "number": "22",
+       "text": "when the peoples are gathered together,\nthe kingdoms, to serve the LORD."
+      },
+      {
+       "number": "23",
+       "text": "He weakened my strength along the course.\nHe shortened my days."
+      },
+      {
+       "number": "24",
+       "text": "I said, “My God, don’t take me away in the middle of my days.\nYour years are throughout all generations."
+      },
+      {
+       "number": "25",
+       "text": "Of old, you laid the foundation of the earth.\nThe heavens are the work of your hands."
+      },
+      {
+       "number": "26",
+       "text": "They will perish, but you will endure.\nYes, all of them will wear out like a garment.\nYou will change them like a cloak, and they will be changed."
+      },
+      {
+       "number": "27",
+       "text": "But you are the same.\nYour years will have no end."
+      },
+      {
+       "number": "28",
+       "text": "The children of your servants will continue.\nTheir offspring will be established before you.”"
+      }
+     ]
+    },
+    {
+     "number": 107,
+     "intro": "(Wandering, prison, sickness, storm, thanksgiving, wisdom.)\n\nFour pictures of rescue — desert, dungeon, disease, and sea — each answered by thanks to the Lord.",
+     "title": "Let the redeemed say so",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Give thanks to the LORD, for he is good,\nfor his loving kindness endures forever."
+      },
+      {
+       "number": "2",
+       "text": "Let the redeemed by the LORD say so,\nwhom he has redeemed from the hand of the adversary,"
+      },
+      {
+       "number": "3",
+       "text": "and gathered out of the lands,\nfrom the east and from the west,\nfrom the north and from the south."
+      },
+      {
+       "number": "4",
+       "text": "They wandered in the wilderness in a desert way.\nThey found no city to live in."
+      },
+      {
+       "number": "5",
+       "text": "Hungry and thirsty,\ntheir soul fainted in them."
+      },
+      {
+       "number": "6",
+       "text": "Then they cried to the LORD in their trouble,\nand he delivered them out of their distresses."
+      },
+      {
+       "number": "7",
+       "text": "He led them also by a straight way,\nthat they might go to a city to live in."
+      },
+      {
+       "number": "8",
+       "text": "Let them praise the LORD for his loving kindness,\nfor his wonderful deeds to the children of men!"
+      },
+      {
+       "number": "9",
+       "text": "For he satisfies the longing soul.\nHe fills the hungry soul with good."
+      },
+      {
+       "number": "10",
+       "text": "Some sat in darkness and in the shadow of death,\nbeing bound in affliction and iron,"
+      },
+      {
+       "number": "11",
+       "text": "because they rebelled against the words of God,\nand condemned the counsel of the Most High."
+      },
+      {
+       "number": "12",
+       "text": "Therefore he brought down their heart with labor.\nThey fell down, and there was no one to help."
+      },
+      {
+       "number": "13",
+       "text": "Then they cried to the LORD in their trouble,\nand he saved them out of their distresses."
+      },
+      {
+       "number": "14",
+       "text": "He brought them out of darkness and the shadow of death,\nand broke away their chains."
+      },
+      {
+       "number": "15",
+       "text": "Let them praise the LORD for his loving kindness,\nfor his wonderful deeds to the children of men!"
+      },
+      {
+       "number": "16",
+       "text": "For he has broken the gates of bronze,\nand cut through bars of iron."
+      },
+      {
+       "number": "17",
+       "text": "Fools are afflicted because of their disobedience,\nand because of their iniquities."
+      },
+      {
+       "number": "18",
+       "text": "Their soul abhors all kinds of food.\nThey draw near to the gates of death."
+      },
+      {
+       "number": "19",
+       "text": "Then they cry to the LORD in their trouble,\nand he saves them out of their distresses."
+      },
+      {
+       "number": "20",
+       "text": "He sends his word, and heals them,\nand delivers them from their graves."
+      },
+      {
+       "number": "21",
+       "text": "Let them praise the LORD for his loving kindness,\nfor his wonderful deeds to the children of men!"
+      },
+      {
+       "number": "22",
+       "text": "Let them offer the sacrifices of thanksgiving,\nand declare his deeds with singing."
+      },
+      {
+       "number": "23",
+       "text": "Those who go down to the sea in ships,\nwho do business in great waters,"
+      },
+      {
+       "number": "24",
+       "text": "these see the LORD’s deeds,\nand his wonders in the deep."
+      },
+      {
+       "number": "25",
+       "text": "For he commands, and raises the stormy wind,\nwhich lifts up its waves."
+      },
+      {
+       "number": "26",
+       "text": "They mount up to the sky; they go down again to the depths.\nTheir soul melts away because of trouble."
+      },
+      {
+       "number": "27",
+       "text": "They reel back and forth, and stagger like a drunken man,\nand are at their wits’ end."
+      },
+      {
+       "number": "28",
+       "text": "Then they cry to the LORD in their trouble,\nand he brings them out of their distress."
+      },
+      {
+       "number": "29",
+       "text": "He makes the storm a calm,\nso that its waves are still."
+      },
+      {
+       "number": "30",
+       "text": "Then they are glad because it is calm,\nso he brings them to their desired haven."
+      },
+      {
+       "number": "31",
+       "text": "Let them praise the LORD for his loving kindness,\nfor his wonderful deeds for the children of men!"
+      },
+      {
+       "number": "32",
+       "text": "Let them exalt him also in the assembly of the people,\nand praise him in the seat of the elders."
+      },
+      {
+       "number": "33",
+       "text": "He turns rivers into a desert,\nwater springs into a thirsty ground,"
+      },
+      {
+       "number": "34",
+       "text": "and a fruitful land into a salt waste,\nfor the wickedness of those who dwell in it."
+      },
+      {
+       "number": "35",
+       "text": "He turns a desert into a pool of water,\nand a dry land into water springs."
+      },
+      {
+       "number": "36",
+       "text": "There he makes the hungry live,\nthat they may prepare a city to live in,"
+      },
+      {
+       "number": "37",
+       "text": "sow fields, plant vineyards,\nand reap the fruits of increase."
+      },
+      {
+       "number": "38",
+       "text": "He blesses them also, so that they are multiplied greatly.\nHe doesn’t allow their livestock to decrease."
+      },
+      {
+       "number": "39",
+       "text": "Again, they are diminished and bowed down\nthrough oppression, trouble, and sorrow."
+      },
+      {
+       "number": "40",
+       "text": "He pours contempt on princes,\nand causes them to wander in a trackless waste."
+      },
+      {
+       "number": "41",
+       "text": "Yet he lifts the needy out of their affliction,\nand increases their families like a flock."
+      },
+      {
+       "number": "42",
+       "text": "The upright will see it, and be glad.\nAll the wicked will shut their mouths."
+      },
+      {
+       "number": "43",
+       "text": "Whoever is wise will pay attention to these things.\nThey will consider the loving kindnesses of the LORD."
+      }
+     ]
+    },
+    {
+     "number": 116,
+     "intro": "(Death, tears, rest, the cup of salvation, public thanks.)\n\nA personal thanksgiving after deliverance from the brink, promising to walk before the Lord in the land of the living.",
+     "title": "I love the Lord, for he heard my voice",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I love the LORD, because he listens to my voice,\nand my cries for mercy."
+      },
+      {
+       "number": "2",
+       "text": "Because he has turned his ear to me,\ntherefore I will call on him as long as I live."
+      },
+      {
+       "number": "3",
+       "text": "The cords of death surrounded me,\nthe pains of Sheol got a hold of me.\nI found trouble and sorrow."
+      },
+      {
+       "number": "4",
+       "text": "Then I called on the LORD’s name:\n“LORD, I beg you, deliver my soul.”"
+      },
+      {
+       "number": "5",
+       "text": "The LORD is gracious and righteous.\nYes, our God is merciful."
+      },
+      {
+       "number": "6",
+       "text": "The LORD preserves the simple.\nI was brought low, and he saved me."
+      },
+      {
+       "number": "7",
+       "text": "Return to your rest, my soul,\nfor the LORD has dealt bountifully with you."
+      },
+      {
+       "number": "8",
+       "text": "For you have delivered my soul from death,\nmy eyes from tears,\nand my feet from falling."
+      },
+      {
+       "number": "9",
+       "text": "I will walk before the LORD in the land of the living."
+      },
+      {
+       "number": "10",
+       "text": "I believed, therefore I said,\n“I was greatly afflicted.”"
+      },
+      {
+       "number": "11",
+       "text": "I said in my haste,\n“All people are liars.”"
+      },
+      {
+       "number": "12",
+       "text": "What will I give to the LORD for all his benefits toward me?"
+      },
+      {
+       "number": "13",
+       "text": "I will take the cup of salvation, and call on the LORD’s name."
+      },
+      {
+       "number": "14",
+       "text": "I will pay my vows to the LORD,\nyes, in the presence of all his people."
+      },
+      {
+       "number": "15",
+       "text": "Precious in the LORD’s sight is the death of his saints."
+      },
+      {
+       "number": "16",
+       "text": "LORD, truly I am your servant.\nI am your servant, the son of your servant girl.\nYou have freed me from my chains."
+      },
+      {
+       "number": "17",
+       "text": "I will offer to you the sacrifice of thanksgiving,\nand will call on the LORD’s name."
+      },
+      {
+       "number": "18",
+       "text": "I will pay my vows to the LORD,\nyes, in the presence of all his people,"
+      },
+      {
+       "number": "19",
+       "text": "in the courts of the LORD’s house,\nin the middle of you, Jerusalem.\nPraise the LORD!"
+      }
+     ]
+    },
+    {
+     "number": 117,
+     "intro": "(The peoples, steadfast love, faithfulness, brevity.)\n\nThe shortest psalm: the whole world is called to praise because God's love and truth endure.",
+     "title": "Praise the Lord, all nations",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Praise the LORD, all you nations!\nExtol him, all you peoples!"
+      },
+      {
+       "number": "2",
+       "text": "For his loving kindness is great toward us.\nThe LORD’s faithfulness endures forever.\nPraise the LORD!"
+      }
+     ]
+    },
+    {
+     "number": 118,
+     "intro": "(Distress, the rejected stone, gates of righteousness, festival.)\n\nA processional song of deliverance, confessing that it is better to take refuge in the Lord than in man.",
+     "title": "His steadfast love endures forever",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Give thanks to the LORD, for he is good,\nfor his loving kindness endures forever."
+      },
+      {
+       "number": "2",
+       "text": "Let Israel now say\nthat his loving kindness endures forever."
+      },
+      {
+       "number": "3",
+       "text": "Let the house of Aaron now say\nthat his loving kindness endures forever."
+      },
+      {
+       "number": "4",
+       "text": "Now let those who fear the LORD say\nthat his loving kindness endures forever."
+      },
+      {
+       "number": "5",
+       "text": "Out of my distress, I called on the LORD.\nThe LORD answered me with freedom."
+      },
+      {
+       "number": "6",
+       "text": "The LORD is on my side. I will not be afraid.\nWhat can man do to me?"
+      },
+      {
+       "number": "7",
+       "text": "The LORD is on my side among those who help me.\nTherefore I will look in triumph at those who hate me."
+      },
+      {
+       "number": "8",
+       "text": "It is better to take refuge in the LORD,\nthan to put confidence in man."
+      },
+      {
+       "number": "9",
+       "text": "It is better to take refuge in the LORD,\nthan to put confidence in princes."
+      },
+      {
+       "number": "10",
+       "text": "All the nations surrounded me,\nbut in the LORD’s name I cut them off."
+      },
+      {
+       "number": "11",
+       "text": "They surrounded me, yes, they surrounded me.\nIn the LORD’s name I indeed cut them off."
+      },
+      {
+       "number": "12",
+       "text": "They surrounded me like bees.\nThey are quenched like the burning thorns.\nIn the LORD’s name I cut them off."
+      },
+      {
+       "number": "13",
+       "text": "You pushed me back hard, to make me fall,\nbut the LORD helped me."
+      },
+      {
+       "number": "14",
+       "text": "The LORD is my strength and song.\nHe has become my salvation."
+      },
+      {
+       "number": "15",
+       "text": "The voice of rejoicing and salvation is in the tents of the righteous.\n“The right hand of the LORD does valiantly."
+      },
+      {
+       "number": "16",
+       "text": "The right hand of the LORD is exalted!\nThe right hand of the LORD does valiantly!”"
+      },
+      {
+       "number": "17",
+       "text": "I will not die, but live,\nand declare the LORD’s works."
+      },
+      {
+       "number": "18",
+       "text": "The LORD has punished me severely,\nbut he has not given me over to death."
+      },
+      {
+       "number": "19",
+       "text": "Open to me the gates of righteousness.\nI will enter into them.\nI will give thanks to the LORD."
+      },
+      {
+       "number": "20",
+       "text": "This is the gate of the LORD;\nthe righteous will enter into it."
+      },
+      {
+       "number": "21",
+       "text": "I will give thanks to you, for you have answered me,\nand have become my salvation."
+      },
+      {
+       "number": "22",
+       "text": "The stone which the builders rejected\nhas become the cornerstone."
+      },
+      {
+       "number": "23",
+       "text": "This is the LORD’s doing.\nIt is marvelous in our eyes."
+      },
+      {
+       "number": "24",
+       "text": "This is the day that the LORD has made.\nWe will rejoice and be glad in it!"
+      },
+      {
+       "number": "25",
+       "text": "Save us now, we beg you, LORD!\nLORD, we beg you, send prosperity now."
+      },
+      {
+       "number": "26",
+       "text": "Blessed is he who comes in the LORD’s name!\nWe have blessed you out of the LORD’s house."
+      },
+      {
+       "number": "27",
+       "text": "The LORD is God, and he has given us light.\nBind the sacrifice with cords, even to the horns of the altar."
+      },
+      {
+       "number": "28",
+       "text": "You are my God, and I will give thanks to you.\nYou are my God, I will exalt you."
+      },
+      {
+       "number": "29",
+       "text": "Oh give thanks to the LORD, for he is good,\nfor his loving kindness endures forever."
+      }
+     ]
+    },
+    {
+     "number": 121,
+     "intro": "(Help, keeper, travel, night, going out and coming in.)\n\nA pilgrim blessing: the Lord who made heaven and earth neither slumbers nor sleeps.",
+     "title": "I lift up my eyes to the hills",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I will lift up my eyes to the hills.\nWhere does my help come from?"
+      },
+      {
+       "number": "2",
+       "text": "My help comes from the LORD,\nwho made heaven and earth."
+      },
+      {
+       "number": "3",
+       "text": "He will not allow your foot to be moved.\nHe who keeps you will not slumber."
+      },
+      {
+       "number": "4",
+       "text": "Behold, he who keeps Israel\nwill neither slumber nor sleep."
+      },
+      {
+       "number": "5",
+       "text": "The LORD is your keeper.\nThe LORD is your shade on your right hand."
+      },
+      {
+       "number": "6",
+       "text": "The sun will not harm you by day,\nnor the moon by night."
+      },
+      {
+       "number": "7",
+       "text": "The LORD will keep you from all evil.\nHe will keep your soul."
+      },
+      {
+       "number": "8",
+       "text": "The LORD will keep your going out and your coming in,\nfrom this time forward, and forever more."
+      }
+     ]
+    },
+    {
+     "number": 131,
+     "intro": "(Pride, weaned child, stillness, hope.)\n\nThe brief psalm of humility: the heart is stilled like a child at rest with its mother.",
+     "title": "A quieted soul",
+     "verses": [
+      {
+       "number": "1",
+       "text": "LORD, my heart isn’t arrogant, nor my eyes lofty;\nnor do I concern myself with great matters,\nor things too wonderful for me."
+      },
+      {
+       "number": "2",
+       "text": "Surely I have stilled and quieted my soul,\nlike a weaned child with his mother,\nlike a weaned child is my soul within me."
+      },
+      {
+       "number": "3",
+       "text": "Israel, hope in the LORD,\nfrom this time forward and forever more."
+      }
+     ]
+    },
+    {
+     "number": 138,
+     "intro": "(The Name, lowliness, trouble, purpose, steadfast love.)\n\nPraise for answered prayer, and confidence that God will fulfill his purpose for the lowly.",
+     "title": "Thanksgiving before the gods",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I will give you thanks with my whole heart.\nBefore the gods, I will sing praises to you."
+      },
+      {
+       "number": "2",
+       "text": "I will bow down toward your holy temple,\nand give thanks to your Name for your loving kindness and for your truth;\nfor you have exalted your Name and your Word above all."
+      },
+      {
+       "number": "3",
+       "text": "In the day that I called, you answered me.\nYou encouraged me with strength in my soul."
+      },
+      {
+       "number": "4",
+       "text": "All the kings of the earth will give you thanks, LORD,\nfor they have heard the words of your mouth."
+      },
+      {
+       "number": "5",
+       "text": "Yes, they will sing of the ways of the LORD,\nfor the LORD’s glory is great!"
+      },
+      {
+       "number": "6",
+       "text": "For though the LORD is high, yet he looks after the lowly;\nbut he knows the proud from afar."
+      },
+      {
+       "number": "7",
+       "text": "Though I walk in the middle of trouble, you will revive me.\nYou will stretch out your hand against the wrath of my enemies.\nYour right hand will save me."
+      },
+      {
+       "number": "8",
+       "text": "The LORD will fulfill that which concerns me.\nYour loving kindness, LORD, endures forever.\nDon’t forsake the works of your own hands."
+      }
+     ]
+    },
+    {
+     "number": 142,
+     "intro": "(Isolation, pursuit, no one cares, prison, the righteous.)\n\nFor utter loneliness, when refuge fails among men and only God knows the path.",
+     "title": "A cry from the cave",
+     "verses": [
+      {
+       "number": "1",
+       "text": "I cry with my voice to the LORD.\nWith my voice, I ask the LORD for mercy."
+      },
+      {
+       "number": "2",
+       "text": "I pour out my complaint before him.\nI tell him my troubles."
+      },
+      {
+       "number": "3",
+       "text": "When my spirit was overwhelmed within me,\nyou knew my route.\nOn the path in which I walk,\nthey have hidden a snare for me."
+      },
+      {
+       "number": "4",
+       "text": "Look on my right, and see;\nfor there is no one who is concerned for me.\nRefuge has fled from me.\nNo one cares for my soul."
+      },
+      {
+       "number": "5",
+       "text": "I cried to you, LORD.\nI said, “You are my refuge,\nmy portion in the land of the living.”"
+      },
+      {
+       "number": "6",
+       "text": "Listen to my cry,\nfor I am in desperate need.\nDeliver me from my persecutors,\nfor they are too strong for me."
+      },
+      {
+       "number": "7",
+       "text": "Bring my soul out of prison,\nthat I may give thanks to your name.\nThe righteous will surround me,\nfor you will be good to me."
+      }
+     ]
+    },
+    {
+     "number": 143,
+     "intro": "(Persecution, fainting spirit, morning mercy, guidance, servant.)\n\nA last plea for hearing and leading, asking not to be judged, but to be shown the way.",
+     "title": "Teach me to do your will",
+     "verses": [
+      {
+       "number": "1",
+       "text": "Hear my prayer, LORD.\nListen to my petitions.\nIn your faithfulness and righteousness, relieve me."
+      },
+      {
+       "number": "2",
+       "text": "Don’t enter into judgment with your servant,\nfor in your sight no man living is righteous."
+      },
+      {
+       "number": "3",
+       "text": "For the enemy pursues my soul.\nHe has struck my life down to the ground.\nHe has made me live in dark places, as those who have been long dead."
+      },
+      {
+       "number": "4",
+       "text": "Therefore my spirit is overwhelmed within me.\nMy heart within me is desolate."
+      },
+      {
+       "number": "5",
+       "text": "I remember the days of old.\nI meditate on all your doings.\nI contemplate the work of your hands."
+      },
+      {
+       "number": "6",
+       "text": "I spread out my hands to you.\nMy soul thirsts for you, like a parched land. Selah."
+      },
+      {
+       "number": "7",
+       "text": "Hurry to answer me, LORD.\nMy spirit fails.\nDon’t hide your face from me,\nso that I don’t become like those who go down into the pit."
+      },
+      {
+       "number": "8",
+       "text": "Cause me to hear your loving kindness in the morning,\nfor I trust in you.\nCause me to know the way in which I should walk,\nfor I lift up my soul to you."
+      },
+      {
+       "number": "9",
+       "text": "Deliver me, LORD, from my enemies.\nI flee to you to hide me."
+      },
+      {
+       "number": "10",
+       "text": "Teach me to do your will,\nfor you are my God.\nYour Spirit is good.\nLead me in the land of uprightness."
+      },
+      {
+       "number": "11",
+       "text": "Revive me, LORD, for your name’s sake.\nIn your righteousness, bring my soul out of trouble."
+      },
+      {
+       "number": "12",
+       "text": "In your loving kindness, cut off my enemies,\nand destroy all those who afflict my soul,\nfor I am your servant."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

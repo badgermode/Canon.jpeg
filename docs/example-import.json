@@ -1,0 +1,99 @@
+{
+  "format": "canon-collection",
+  "formatVersion": 1,
+  "collection": {
+    "id": "example-selections",
+    "name": "Example Selections",
+    "abbreviation": "EX",
+    "language": "en",
+    "edition": "Example import file",
+    "description": "A small example showing every part of the Canon JSON import format. Text: World English Bible (public domain).",
+    "source": "docs/example-import.json"
+  },
+  "books": [
+    {
+      "name": "Genesis",
+      "abbreviation": "Gen",
+      "intro": "An optional book introduction, shown above the first chapter.\n\n## Headings inside an introduction start with two hashes\n\n• Bullet points start with a bullet and a space.",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "The Creation",
+          "intro": "An optional chapter introduction.",
+          "verses": [
+            {
+              "number": 1,
+              "heading": "The first day",
+              "text": "In the beginning, God created the heavens and the earth.",
+              "marker": "[John 1:1–3]"
+            },
+            {
+              "number": 2,
+              "text": "The earth was formless and empty. Darkness was on the surface of the deep and God’s Spirit was hovering over the surface of the waters."
+            },
+            {
+              "number": 3,
+              "text": "God said, “Let there be light,” and there was light.",
+              "tags": [
+                "Theme: Light"
+              ]
+            },
+            {
+              "number": 4,
+              "text": "God saw the light, and saw that it was good. God divided the light from the darkness."
+            },
+            {
+              "number": 5,
+              "text": "God called the light “day”, and the darkness he called “night”. There was evening and there was morning, the first day."
+            }
+          ],
+          "commentary": [
+            {
+              "from": "1",
+              "to": "2",
+              "text": "Commentary (editor’s notes) can be attached to one verse or a range of verses. It is shown when you tap a verse."
+            }
+          ],
+          "summary": "An optional summary line shown after the last verse."
+        }
+      ]
+    },
+    {
+      "name": "Psalms",
+      "abbreviation": "Ps",
+      "chapterLabel": "Psalm",
+      "chapters": [
+        {
+          "number": 23,
+          "title": "The Lord is my shepherd",
+          "verses": [
+            {
+              "number": "1",
+              "text": "The LORD is my shepherd;\nI shall lack nothing."
+            },
+            {
+              "number": "2",
+              "text": "He makes me lie down in green pastures.\nHe leads me beside still waters."
+            },
+            {
+              "number": "3",
+              "text": "He restores my soul.\nHe guides me in the paths of righteousness for his name’s sake."
+            },
+            {
+              "number": "4",
+              "text": "Even though I walk through the valley of the shadow of death,\nI will fear no evil, for you are with me.\nYour rod and your staff,\nthey comfort me."
+            },
+            {
+              "number": "5",
+              "text": "You prepare a table before me\nin the presence of my enemies.\nYou anoint my head with oil.\nMy cup runs over."
+            },
+            {
+              "number": "6",
+              "text": "Surely goodness and loving kindness shall follow me all the days of my life,\nand I will dwell in the LORD’s house forever."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

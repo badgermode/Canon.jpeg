@@ -10,6 +10,8 @@ import com.canonlibrary.app.data.SettingsRepository
 import com.canonlibrary.app.data.db.CanonDatabase
 import com.canonlibrary.app.data.db.SourceType
 import com.canonlibrary.app.importer.BundledLibrary
+import com.canonlibrary.app.study.StudyLibrary
+import com.canonlibrary.app.study.StudyRepository
 import com.canonlibrary.app.importer.DocumentImporter
 import com.canonlibrary.app.importer.CollectionExporter
 import com.canonlibrary.app.importer.LibraryWriter
@@ -42,6 +44,8 @@ class AppContainer(
     settingsStore: DataStore<Preferences>? = null,
     dailyVerseStore: DataStore<Preferences>? = null,
     clock: () -> Clock = { Clock.systemDefaultZone() },
+    /** Install the Study texts in the background after start-up (tests that do not need them turn this off). */
+    private val installStudyOnStart: Boolean = true,
 ) {
     private val appContext = context.applicationContext
 
@@ -54,6 +58,10 @@ class AppContainer(
     val backup = BackupManager(db, settings, BuildConfig.VERSION_NAME)
     val dailyVerse = dailyVerseStore?.let { DailyVerseManager(it, library, settings, clock) }
         ?: DailyVerseManager(appContext, library, settings)
+    /** The interlinear Study texts (1.4.0): their installation, words, lexicon and search. */
+    val studyLibrary = StudyLibrary(appContext, db, settings)
+    val study = StudyRepository(db, library)
+
     /** Reads files of every supported format into a reviewable draft. */
     val documents by lazy { DocumentImporter(appContext) }
 
@@ -89,6 +97,8 @@ class AppContainer(
                 _ready.value = true
             }
         }
+        // The Study texts are large; they are installed after the library is ready, without holding it up.
+        if (installStudyOnStart) scope.launch { studyLibrary.installIfNeeded() }
         // The widget follows the selected translation: refresh it whenever that changes.
         scope.launch {
             settings.currentCollectionUid.filterNotNull().distinctUntilChanged().drop(1).collect {

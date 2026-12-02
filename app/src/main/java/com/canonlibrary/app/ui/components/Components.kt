@@ -329,7 +329,7 @@ fun ReferencePickerDialog(
                                         }.padding(vertical = 8.dp, horizontal = 4.dp),
                                     ) {
                                         Text(
-                                            v.printedLabel?.let { "Verse $it" } ?: "${Refs.blockNoun(v.kind)} ${Refs.blockPosition(v.label)}",
+                                            v.printedLabel?.let { "Verse $it" } ?: Refs.unnumberedName(v.kind, v.label),
                                             style = MaterialTheme.typography.labelLarge,
                                             color = LocalCanonColors.current.verseNumber,
                                         )

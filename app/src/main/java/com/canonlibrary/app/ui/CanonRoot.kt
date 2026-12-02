@@ -35,6 +35,11 @@ import com.canonlibrary.app.ui.random.RandomVerseScreen
 import com.canonlibrary.app.ui.reader.ReaderScreen
 import com.canonlibrary.app.ui.search.SearchScreen
 import com.canonlibrary.app.ui.settings.SettingsScreen
+import com.canonlibrary.app.study.StudyTexts
+import com.canonlibrary.app.ui.study.SourcesScreen
+import com.canonlibrary.app.ui.study.StudyHomeScreen
+import com.canonlibrary.app.ui.study.StudySearchScreen
+import androidx.navigation.NavDestination.Companion.hasRoute
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
@@ -56,17 +61,25 @@ import kotlinx.serialization.Serializable
 @Serializable object LibraryRoute
 @Serializable object ImportRoute
 @Serializable object SettingsRoute
+@Serializable object StudyHomeRoute
+@Serializable data class StudySearchRoute(val collectionUid: String, val query: String = "")
+@Serializable object SourcesRoute
 
 /** Navigation actions shared by the screens. */
 class Nav(private val controller: NavHostController) {
     fun back() = controller.popBackStack()
     fun reader(collectionUid: String, book: String, chapter: Int, verse: String? = null) {
+        // A Study text opens above the Study home when that is on the stack, so Back returns there.
+        val study = StudyTexts.isStudy(collectionUid) && controller.currentBackStack.value.any { it.destination.hasRoute<StudyHomeRoute>() }
         controller.navigate(ReaderRoute(collectionUid, book, chapter, verse)) {
             // Keep a single reader on the stack.
-            popUpTo(HomeRoute) { inclusive = false }
+            if (study) popUpTo<StudyHomeRoute> { inclusive = false } else popUpTo(HomeRoute) { inclusive = false }
             launchSingleTop = true
         }
     }
+    fun study() = controller.navigate(StudyHomeRoute) { launchSingleTop = true }
+    fun studySearch(collectionUid: String, query: String = "") = controller.navigate(StudySearchRoute(collectionUid, query))
+    fun sources() = controller.navigate(SourcesRoute) { launchSingleTop = true }
     fun search() = controller.navigate(SearchRoute) { launchSingleTop = true }
     fun random() = controller.navigate(RandomRoute) { launchSingleTop = true }
     fun bookmarks() = controller.navigate(BookmarksRoute) { launchSingleTop = true }
@@ -109,6 +122,9 @@ fun CanonRoot(container: AppContainer, openRequests: StateFlow<OpenVerseRequest?
             composable<LibraryRoute> { LibraryScreen(container, nav) }
             composable<ImportRoute> { ImportScreen(container, nav) }
             composable<SettingsRoute> { SettingsScreen(container, nav) }
+            composable<StudyHomeRoute> { StudyHomeScreen(container, nav) }
+            composable<StudySearchRoute> { entry -> StudySearchScreen(container, nav, entry.toRoute()) }
+            composable<SourcesRoute> { SourcesScreen(nav) }
         }
     }
 }

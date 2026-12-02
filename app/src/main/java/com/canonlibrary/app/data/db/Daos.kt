@@ -401,3 +401,79 @@ interface GroupDao {
         insertMembers(collectionUids.distinct().map { kept[it] ?: TextGroupMemberEntity(groupId, it, now) })
     }
 }
+
+/** The interlinear words and lexicon of the Study texts (schema 4). */
+@Dao
+interface StudyDao {
+    @Insert
+    suspend fun insertWords(words: List<StudyWordEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLexicon(entries: List<LexiconEntity>)
+
+    @Query("DELETE FROM study_words WHERE collectionId = :collectionId")
+    suspend fun deleteWordsOf(collectionId: Long)
+
+    @Query("DELETE FROM lexicon")
+    suspend fun clearLexicon()
+
+    @Query(
+        "SELECT v.id AS id, b.name AS book, c.number AS chapter, v.label AS label FROM verses v " +
+            "JOIN books b ON b.id = v.bookId JOIN chapters c ON c.id = v.chapterId WHERE v.collectionId = :collectionId",
+    )
+    suspend fun verseKeys(collectionId: Long): List<StudyVerseKey>
+
+    @Query("SELECT COUNT(*) FROM study_words WHERE collectionId = :collectionId")
+    suspend fun countWords(collectionId: Long): Int
+
+    @Query("SELECT COUNT(*) FROM lexicon")
+    suspend fun countLexicon(): Int
+
+    /** Every word of a section, by block and position. */
+    @Query(
+        "SELECT w.* FROM study_words w JOIN verses v ON v.id = w.verseId " +
+            "WHERE v.chapterId = :chapterId ORDER BY v.ordinal, w.position",
+    )
+    suspend fun wordsOfChapter(chapterId: Long): List<StudyWordEntity>
+
+    @Query("SELECT * FROM study_words WHERE verseId = :verseId ORDER BY position")
+    suspend fun wordsOfVerse(verseId: Long): List<StudyWordEntity>
+
+    @Query("SELECT * FROM lexicon WHERE `key` = :key")
+    suspend fun lexicon(key: String): LexiconEntity?
+
+    @Query("SELECT * FROM lexicon WHERE `key` IN (:keys)")
+    suspend fun lexicon(keys: List<String>): List<LexiconEntity>
+
+    /** Blocks containing a word with this Strong's key, in reading order. */
+    @Query(
+        "SELECT $VERSE_CONTEXT_COLUMNS $VERSE_CONTEXT_FROM " +
+            "WHERE v.id IN (SELECT verseId FROM study_words WHERE strong = :strong) ORDER BY v.collectionId, v.seq LIMIT :limit",
+    )
+    suspend fun versesWithStrong(strong: String, limit: Int): List<VerseWithContext>
+
+    @Query("SELECT COUNT(DISTINCT verseId) FROM study_words WHERE strong = :strong")
+    suspend fun countVersesWithStrong(strong: String): Int
+
+    @Query("SELECT COUNT(*) FROM study_words WHERE strong = :strong")
+    suspend fun countOccurrences(strong: String): Int
+
+    /** Lexicon entries whose key, lemma or transliteration matches, for the search's "Words" list. */
+    @Query(
+        "SELECT * FROM lexicon WHERE `key` LIKE :prefix || '%' AND (lemmaKey LIKE :pattern ESCAPE '\\' OR transliterationKey LIKE :pattern ESCAPE '\\') " +
+            "ORDER BY length(transliterationKey), `key` LIMIT :limit",
+    )
+    suspend fun searchLexicon(prefix: String, pattern: String, limit: Int): List<LexiconEntity>
+
+    @RawQuery(observedEntities = [VerseEntity::class, StudyWordEntity::class])
+    suspend fun searchRaw(query: SupportSQLiteQuery): List<VerseWithContext>
+
+    @RawQuery(observedEntities = [StudyWordEntity::class])
+    suspend fun countRaw(query: SupportSQLiteQuery): Int
+
+    @RawQuery(observedEntities = [StudyWordEntity::class])
+    suspend fun wordsRaw(query: SupportSQLiteQuery): List<StudyWordEntity>
+}
+
+/** A block's identity, used to attach study words to the blocks just written. */
+data class StudyVerseKey(val id: Long, val book: String, val chapter: Int, val label: String)

@@ -77,9 +77,22 @@ lists group members in that order). `LibraryDao.reorderBooks` renumbers book ord
 by first "parking" them at negative values, because those columns have unique indices.
 
 **Database** (`data/db/CanonDatabase.kt`): schema 1 = 1.2.0, 2 = 1.3.0 (flexible structure, sortOrder,
-annotation snapshots), 3 = 1.3.2 (collections tables). Migrations are additive and never destructive (user
+annotation snapshots), 3 = 1.3.2 (collections tables), 4 = Study (`study_words`, `lexicon`). Migrations are additive and never destructive (user
 notes live here); schemas are exported to `app/schemas/` and exposed to tests through the **debug** assets
 source set (MigrationTestHelper reads them as assets). `canon.db` and the application id must never change.
+
+**Study** (`study/`, `ui/study/`, branch `claude/study-tab`, unreleased): the interlinear Hebrew Bible and
+Greek NT are ordinary collections with `sourceType = "study"` and uids `study-hebrew-bible` / `study-greek-nt`
+(BSB as block text), so search, annotations and backups work unchanged. `LibraryRepository.collections` and
+"all texts" search exclude them (`allCollections` includes them, used for orphan detection). `StudyLibrary`
+installs them from `assets/study` in the background after `ready` (not in tests unless
+`TestEnv.container(installStudy = true)` or `installIfNeeded()` is called); a text counts as installed once
+its revision is recorded in DataStore, so an interrupted install reruns. Words go to `study_words` (by
+`verseId`, so a reinstall rewrites them), the lexicon to `lexicon`. The reader shows study mode for these texts
+(`StudyVerseItem`, `WordSheet`); positions are stored per study text (`studyPosition`), never in the main
+position/current text. `Nav.reader` pops to the Study home when it is on the stack. Block key `"title"` is a
+psalm title (`Refs.unnumberedName` → "Title"). 17 Greek verses have empty BSB text (kept so the numbering stays
+whole; Romans 16:24 and Revelation 12:18 have Greek). Transliteration is the lemma's (from the lexicon).
 
 **Other pieces:** `data/SettingsRepository` (DataStore: reader prefs, reading position, current text, sort,
 search scope, bundled/default-group bookkeeping); `backup/BackupManager` (JSON of annotations, preferences and
@@ -113,6 +126,8 @@ collections; restore merges by uid, idempotent); `widget/` (daily verse, Glance 
 
 - All work since the initial commit is on branch `ccr-bccde619-vl0tvj`; `main` still has only the initial
   commit (merging was offered, never requested). Latest release: 1.3.2.
+- Study tab built on `claude/study-tab` (tests J `study/StudyDataTest`, K `ui/StudyUiTest`); not released, no
+  version bump yet. Possible follow-ups: per-word Greek transliteration of the inflected form.
 - Test D (Epistle to Diognetus) was never run: no copy of the text could be fetched here; the user may supply one.
 - Waiting on the user: whether to strip the "(Systematic Theology, …)" citations from 372 of the 538
   True Testament footnotes (they point into a part of the book the app leaves out).

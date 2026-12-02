@@ -19,14 +19,17 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         HighlightEntity::class,
         TextGroupEntity::class,
         TextGroupMemberEntity::class,
+        StudyWordEntity::class,
+        LexiconEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class CanonDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
     abstract fun annotationDao(): AnnotationDao
     abstract fun groupDao(): GroupDao
+    abstract fun studyDao(): StudyDao
 
     companion object {
         const val NAME = "canon.db"
@@ -87,7 +90,18 @@ abstract class CanonDatabase : RoomDatabase() {
             }
         }
 
-        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3)
+        /**
+         * 1.3.2 (schema 3) → 1.4.0 (schema 4): the Study texts' words and the Strong's lexicon. Two new,
+         * empty tables are created (they are filled from the bundled files on the next start); nothing
+         * that exists is changed.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                STUDY_TABLES_SQL.forEach(db::execSQL)
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
 
         fun create(context: Context): CanonDatabase =
             Room.databaseBuilder(context.applicationContext, CanonDatabase::class.java, NAME)
@@ -101,3 +115,12 @@ abstract class CanonDatabase : RoomDatabase() {
                 .build()
     }
 }
+
+/** The tables added by schema 4, exactly as Room creates them (see app/schemas/…/4.json). */
+internal val STUDY_TABLES_SQL = listOf(
+    "CREATE TABLE IF NOT EXISTS `study_words` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `collectionId` INTEGER NOT NULL, `verseId` INTEGER NOT NULL, `position` INTEGER NOT NULL, `original` TEXT NOT NULL, `strong` TEXT NOT NULL, `gloss` TEXT NOT NULL, `morph` TEXT NOT NULL, `glossKind` TEXT NOT NULL, `lemma` TEXT, `searchKey` TEXT NOT NULL)",
+    "CREATE UNIQUE INDEX IF NOT EXISTS `index_study_words_verseId_position` ON `study_words` (`verseId`, `position`)",
+    "CREATE INDEX IF NOT EXISTS `index_study_words_strong` ON `study_words` (`strong`)",
+    "CREATE INDEX IF NOT EXISTS `index_study_words_collectionId` ON `study_words` (`collectionId`)",
+    "CREATE TABLE IF NOT EXISTS `lexicon` (`key` TEXT NOT NULL, `lemma` TEXT NOT NULL, `transliteration` TEXT NOT NULL, `pronunciation` TEXT NOT NULL, `origin` TEXT NOT NULL, `definition` TEXT NOT NULL, `renderings` TEXT NOT NULL, `lemmaKey` TEXT NOT NULL, `transliterationKey` TEXT NOT NULL, PRIMARY KEY(`key`))",
+)

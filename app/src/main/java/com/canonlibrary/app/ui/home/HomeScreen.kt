@@ -102,7 +102,7 @@ fun goToFields(content: ChapterContent, blockKey: String?): GoToFields {
         v == null && !numbered && content.verses.isNotEmpty() -> Refs.blockNoun(content.verses.first().kind)
         else -> "Verse"
     }
-    val block = v?.let { it.printedLabel ?: Refs.blockPosition(it.label) } ?: "—"
+    val block = v?.let { it.printedLabel ?: if (it.label == Refs.TITLE_KEY) "Title" else Refs.blockPosition(it.label) } ?: "—"
     return GoToFields(if (plain) "Book" else "Work", book.name, sectionField, section, blockField, block)
 }
 
@@ -299,6 +299,7 @@ fun HomeScreen(container: AppContainer, nav: Nav) {
                 HomeLink(R.drawable.ic_bookmark, "Bookmarks", counts.first.toString(), nav::bookmarks)
                 HomeLink(R.drawable.ic_note, "Notes", counts.second.toString(), nav::notes)
                 HomeLink(R.drawable.ic_highlighter, "Highlights", counts.third.toString(), nav::highlights)
+                HomeLink(R.drawable.ic_translate, "Study", "Hebrew · Greek", nav::study)
                 HomeLink(R.drawable.ic_library, "Library", "${collections.size} ${if (collections.size == 1) "text" else "texts"}", nav::library)
             }
             Spacer(Modifier.height(12.dp))

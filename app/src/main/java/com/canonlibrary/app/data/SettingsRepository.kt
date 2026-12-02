@@ -74,6 +74,11 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val searchVersion = intPreferencesKey("search_normalizer_version")
         val librarySort = stringPreferencesKey("library_sort")
         val searchAll = booleanPreferencesKey("search_all_texts")
+        /** "uid=revision" of each Study text whose words are fully installed (1.4.0). */
+        val studyRevisions = stringSetPreferencesKey("study_revisions")
+        val studyShowTransliteration = booleanPreferencesKey("study_show_transliteration")
+        val studyShowGloss = booleanPreferencesKey("study_show_gloss")
+        fun studyPosition(uid: String) = stringPreferencesKey("study_position_$uid")
     }
 
     val readerSettings: Flow<ReaderSettings> = store.data.map { p ->
@@ -121,6 +126,40 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         it[Keys.posBook] = pos.bookName
         it[Keys.posChapter] = pos.chapter
         if (pos.verseLabel != null) it[Keys.posVerse] = pos.verseLabel else it.remove(Keys.posVerse)
+    }
+
+    // ---- Study (1.4.0) ------------------------------------------------------------
+    // The Study reader keeps its own place in each study text, so reading there never changes the
+    // main reader's text, position or the daily-verse widget.
+
+    /** Where the Study reader was last in study text [uid]. */
+    fun studyPosition(uid: String): Flow<ReadingPosition?> = store.data.map { p ->
+        val parts = p[Keys.studyPosition(uid)]?.split('\u001F') ?: return@map null
+        val chapter = parts.getOrNull(1)?.toIntOrNull() ?: return@map null
+        ReadingPosition(uid, parts[0], chapter, parts.getOrNull(2)?.ifEmpty { null })
+    }
+
+    suspend fun setStudyPosition(pos: ReadingPosition) = store.edit {
+        it[Keys.studyPosition(pos.collectionUid)] = listOf(pos.bookName, pos.chapter.toString(), pos.verseLabel ?: "").joinToString("\u001F")
+    }
+
+    data class StudyDisplay(val transliteration: Boolean = true, val gloss: Boolean = true)
+
+    val studyDisplay: Flow<StudyDisplay> = store.data.map { p ->
+        StudyDisplay(p[Keys.studyShowTransliteration] ?: true, p[Keys.studyShowGloss] ?: true)
+    }
+    suspend fun setStudyShowTransliteration(v: Boolean) = store.edit { it[Keys.studyShowTransliteration] = v }
+    suspend fun setStudyShowGloss(v: Boolean) = store.edit { it[Keys.studyShowGloss] = v }
+
+    suspend fun studyRevisions(): Map<String, Int> =
+        (store.data.first()[Keys.studyRevisions] ?: emptySet()).mapNotNull { e ->
+            val i = e.lastIndexOf('=')
+            if (i <= 0) null else e.substring(0, i) to (e.substring(i + 1).toIntOrNull() ?: return@mapNotNull null)
+        }.toMap()
+
+    suspend fun setStudyRevision(id: String, revision: Int?) = store.edit {
+        val others = (it[Keys.studyRevisions] ?: emptySet()).filterNot { e -> e.substringBeforeLast('=') == id }.toSet()
+        it[Keys.studyRevisions] = if (revision == null) others else others + "$id=$revision"
     }
 
     suspend fun searchVersion(): Int = store.data.first()[Keys.searchVersion] ?: 0

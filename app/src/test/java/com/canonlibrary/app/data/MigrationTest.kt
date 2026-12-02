@@ -86,6 +86,36 @@ class MigrationTest {
         }
     }
 
+    /** 1.3.2 → 1.4.0: the Study tables are added, empty; texts, annotations and collections are untouched. */
+    @Test fun version3To4AddsStudyTablesAndKeepsEverything() {
+        seedVersion1()
+        helper.runMigrationsAndValidate(name, 2, true, CanonDatabase.MIGRATION_1_2).close()
+        helper.runMigrationsAndValidate(name, 3, true, CanonDatabase.MIGRATION_2_3).apply {
+            execSQL("INSERT INTO text_groups (uid, name, sortOrder, createdAt) VALUES ('g1', 'Mine', 0, 1)")
+            execSQL("INSERT INTO text_group_members (groupId, collectionUid, addedAt) VALUES (1, 'bsb', 1)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(name, 4, true, CanonDatabase.MIGRATION_3_4)
+        db.query("SELECT COUNT(*) FROM study_words").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM lexicon").use { c -> c.moveToFirst(); assertEquals(0, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM verses").use { c -> c.moveToFirst(); assertEquals(3, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM bookmarks").use { c -> c.moveToFirst(); assertEquals(2, c.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM text_group_members").use { c -> c.moveToFirst(); assertEquals(1, c.getInt(0)) }
+        db.query("SELECT id FROM collections ORDER BY sortOrder").use { c ->
+            val order = ArrayList<Long>()
+            while (c.moveToNext()) order += c.getLong(0)
+            assertEquals(listOf(3L, 2L, 1L), order)
+        }
+        db.close()
+        // the whole chain, from 1.2.0, opens with the app's own migrations
+        val room = Room.databaseBuilder(context, CanonDatabase::class.java, name).addMigrations(*CanonDatabase.MIGRATIONS).allowMainThreadQueries().build()
+        try {
+            runBlocking { assertEquals(0, room.studyDao().countLexicon()) }
+        } finally {
+            room.close()
+        }
+    }
+
     @Test fun version1To2KeepsTextsAnnotationsAndOrder() {
         seedVersion1()
         val db = helper.runMigrationsAndValidate(name, 2, true, *CanonDatabase.MIGRATIONS)

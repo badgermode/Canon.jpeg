@@ -23,10 +23,11 @@ object TestEnv {
         db: CanonDatabase = CanonDatabase.inMemory(context),
         dir: File = Files.createTempDirectory("canon-test").toFile(),
         scope: CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+        installStudy: Boolean = false,
     ): AppContainer {
         val settings = PreferenceDataStoreFactory.create(scope = scope) { File(dir, "settings.preferences_pb") }
         val daily = PreferenceDataStoreFactory.create(scope = scope) { File(dir, "daily.preferences_pb") }
-        return AppContainer(context, db, settings, daily, clock)
+        return AppContainer(context, db, settings, daily, clock, installStudyOnStart = installStudy)
     }
 
     /** A container with the three built-in texts installed (as on first launch). */

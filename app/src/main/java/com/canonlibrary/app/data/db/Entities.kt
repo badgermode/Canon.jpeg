@@ -55,6 +55,11 @@ object SourceType {
     const val BUNDLED = "bundled"
     const val JSON = "json"
     const val PDF = "pdf"
+    /**
+     * The interlinear Study texts (1.4.0): installed from app/src/main/assets/study, kept out of the
+     * Library, the main reader and "all texts" search, and read in the Study reader.
+     */
+    const val STUDY = "study"
 }
 
 @Entity(tableName = "collections", indices = [Index(value = ["uid"], unique = true)])
@@ -295,4 +300,59 @@ data class VerseWithContext(
     val sectionNumbered: Boolean,
     val collectionUid: String,
     val collectionName: String,
+)
+
+/*
+ * Study texts (schema 4, 1.4.0)
+ * -----------------------------
+ * The interlinear Hebrew Bible and Greek New Testament are ordinary texts (collections whose
+ * sourceType is [SourceType.STUDY]) whose blocks hold the Berean Standard Bible, so search,
+ * bookmarks, notes and highlights work on them unchanged. Their original-language words and the
+ * Strong's lexicon live in the two tables below. Both are rebuilt from the bundled files whenever a
+ * study text is installed again, so nothing personal is stored here.
+ */
+
+/** One original-language word of a study block, in reading order. */
+@Entity(
+    tableName = "study_words",
+    indices = [Index(value = ["verseId", "position"], unique = true), Index(value = ["strong"]), Index(value = ["collectionId"])],
+)
+data class StudyWordEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val collectionId: Long,
+    /** The block ([VerseEntity.id]) the word belongs to. */
+    val verseId: Long,
+    /** Position of the word in its block (0-based). */
+    val position: Int,
+    /** The word as printed in the Hebrew/Aramaic or Greek text. */
+    val original: String,
+    /** Strong's key: "H7225", "G3056", or a Hebrew particle key such as "Hb" (the prefix be-). */
+    val strong: String,
+    /** English gloss; multi-word glosses are joined with hyphens ("in-the-beginning"). */
+    val gloss: String,
+    /** Morphology code: OSHB for Hebrew and Aramaic ("HR/Ncfsa"), MorphGNT style for Greek ("V-3AAI-S--"). */
+    val morph: String,
+    /** How the gloss was found: "" aligned with the BSB, "l" the word's most common BSB rendering, "r" by rule. */
+    val glossKind: String,
+    /** Greek lemma (dictionary form) from MorphGNT; null for Hebrew. */
+    val lemma: String?,
+    /** [original] normalised for search (no accents or vowel points, final letters folded). */
+    val searchKey: String,
+)
+
+/** A Strong's dictionary entry, with how the BSB renders the word. */
+@Entity(tableName = "lexicon")
+data class LexiconEntity(
+    @PrimaryKey val key: String,
+    val lemma: String,
+    val transliteration: String,
+    val pronunciation: String,
+    val origin: String,
+    val definition: String,
+    /** "father (533); fathers (352); …": the BSB renderings with their counts, most frequent first. */
+    val renderings: String,
+    /** [lemma] normalised for search. */
+    val lemmaKey: String,
+    /** [transliteration] normalised for search ("ʼâb" → "ab"). */
+    val transliterationKey: String,
 )

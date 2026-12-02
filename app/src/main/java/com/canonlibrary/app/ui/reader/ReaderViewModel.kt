@@ -14,6 +14,13 @@ import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.data.db.VerseEntity
 import com.canonlibrary.app.data.db.VerseRefColumns
 import com.canonlibrary.app.ui.ReaderRoute
+import com.canonlibrary.app.data.SettingsRepository
+import com.canonlibrary.app.data.db.SourceType
+import com.canonlibrary.app.data.db.StudyWordEntity
+import com.canonlibrary.app.study.StudyTexts
+import com.canonlibrary.app.study.StudyWord
+import com.canonlibrary.app.study.WordDetail
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -45,7 +52,9 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
         c.orderedCollections.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val state: StateFlow<ReaderState> = location.mapLatest { loc ->
-        val col = c.library.collection(loc.collectionUid) ?: c.library.collections().firstOrNull()
+        val col = c.library.collection(loc.collectionUid)
+            ?: if (StudyTexts.isStudy(loc.collectionUid)) return@mapLatest ReaderState.Missing("The Study texts are still being prepared. Try again in a moment.")
+            else c.library.collections().firstOrNull()
             ?: return@mapLatest ReaderState.Missing("No texts are installed. Import one in the Library.")
         var content = c.library.loadChapter(col, loc.book, loc.chapter)
         var focus = loc.verse
@@ -57,9 +66,35 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
             focus = pos.verseLabel
         }
         val label = focus?.takeIf { f -> content.verses.any { it.label == f } }
-        c.settings.setPosition(ReadingPosition(col.uid, content.book.name, content.chapter.number, label))
+        storePosition(ReadingPosition(col.uid, content.book.name, content.chapter.number, label))
         ReaderState.Ready(content, label, System.nanoTime())
     }.stateIn(viewModelScope, SharingStarted.Eagerly, ReaderState.Loading)
+
+    /** The Study reader keeps its own place, so it never changes the main reader's text or position. */
+    private suspend fun storePosition(pos: ReadingPosition) {
+        if (StudyTexts.isStudy(pos.collectionUid)) c.settings.setStudyPosition(pos) else c.settings.setPosition(pos)
+    }
+
+    /** True when reading a Study text: the interlinear words are shown above each verse. */
+    val isStudy: StateFlow<Boolean> = state.map { s -> (s as? ReaderState.Ready)?.content?.collection?.sourceType == SourceType.STUDY }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, StudyTexts.isStudy(route.collectionUid))
+
+    /** The original-language words of the section, by block id (Study texts only). */
+    val studyWords: StateFlow<Map<Long, List<StudyWord>>> = state.mapLatest { s ->
+        val content = (s as? ReaderState.Ready)?.content ?: return@mapLatest emptyMap()
+        if (content.collection.sourceType != SourceType.STUDY) emptyMap() else c.study.chapterWords(content.chapter.id)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    val studyDisplay: StateFlow<SettingsRepository.StudyDisplay> =
+        c.settings.studyDisplay.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsRepository.StudyDisplay())
+
+    private val _word = MutableStateFlow<StudyWordEntity?>(null)
+
+    /** The word whose sheet is open, with its dictionary entry, grammar and other occurrences. */
+    val wordDetail: StateFlow<WordDetail?> = _word.mapLatest { w -> w?.let { c.study.detail(it) } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun openWord(word: StudyWordEntity?) { _word.value = word }
 
     val annotations: StateFlow<ChapterAnnotations> = state.flatMapLatest { s ->
         if (s is ReaderState.Ready) {
@@ -108,7 +143,7 @@ class ReaderViewModel(private val c: AppContainer, route: ReaderRoute) : ViewMod
 
     private fun savePosition(content: ChapterContent, label: String?) {
         viewModelScope.launch {
-            c.settings.setPosition(ReadingPosition(content.collection.uid, content.book.name, content.chapter.number, label))
+            storePosition(ReadingPosition(content.collection.uid, content.book.name, content.chapter.number, label))
         }
     }
 

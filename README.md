@@ -60,6 +60,7 @@ verse number is ever invented.
 | **Reading** | Serif typography (system serif, EB Garamond or sans), adjustable size and line spacing, clear verse numbers, section headings, chapter introductions, poetry set line by line, previous/next chapter across books, switch translation without losing your place. Texts without verse numbers are shown as their own paragraphs and stanzas, with sections named as printed (*Ode 1*, *Chapter V*, *Introduction*, *Book II › Chapter 3*). Reading position is remembered. |
 | **Verse actions** | Tap a verse, paragraph or stanza: bookmark, add or edit notes, highlight (olive, amber, brown, blue), copy, share. References follow the text's structure: *Luke 2:10*, *Odes of Solomon – Ode 1:3*, *Epistle to Diognetus – Chapter 5 – Paragraph 2*. The text's own footnotes are shown too. |
 | **Search** | The text you are reading or all texts, as you type. All words must match (any order); put a phrase in "quotes" to match it exactly. Ignores case, accents and punctuation (works for polytonic Greek too). Results show their structural reference, matches are highlighted; tap to open the passage. |
+| **Study** | The Hebrew Bible (Hebrew and Aramaic) and the Greek New Testament, word by word: each original word with a transliteration of its dictionary form and an English gloss (Hebrew rows right to left), and the Berean Standard Bible beneath. Tap a word for its meaning (Strong's), grammar in plain words, how the BSB translates it and the other verses where it occurs. Search by Hebrew or Greek word, transliteration, Strong's number (*G3056*) or English. Bookmarks, notes and highlights work as in the reader. Kept apart from the Library and the main reader. |
 | **Random verse** | Every verse of the selected collection is equally likely. Open it in its chapter, or draw another. |
 | **Bookmarks / Notes / Highlights** | Lists with reference, collection and text; newest first or by reference (texts in your library order); tap to open; remove/edit/delete. Notes can be long, multi-paragraph, several per verse, and are searchable. |
 | **Library** | See installed texts, choose the active one, import a file (any supported format) with a preview you can correct, export any text as JSON, rename, remove. Group texts into **collections** with names of your own (the app starts with *Marcionite texts*: Evangelion and Letters); a text can be in several. Arrange texts by long-press and drag (kept in the database; new imports go to the end), or view them alphabetically or by date added without losing your order; reorder the works inside a text. Reinstall removed built-in texts. Move annotations of a removed text to another one. |
@@ -238,6 +239,12 @@ refused.
   Verses with a note show a small note mark; bookmarked verses a small ribbon.
 - **Text size, font, line spacing, theme**: the *TT* icon in the reader, or Settings.
   Settings can also hide section headings and verse references/marks for a plainer page.
+- **Study**: *Study* on the home screen opens the Hebrew Bible and the Greek New Testament.
+  *Open* goes to where you were (or the beginning), *Choose passage* to any book and chapter.
+  Tap an original word for its sheet; tap the English verse for bookmarks, notes and highlights.
+  The *TT* icon can hide the transliteration or the gloss lines. Study keeps its own place in
+  each text and never changes the text or position of the main reader. The first start after
+  installing prepares the Study texts in the background (a few seconds).
 - **Footnotes**: where a text has footnotes (the BSB's translation and manuscript notes,
   the True Testament's commentary), they appear when you tap a verse, and collapsed at
   the end of each chapter.
@@ -334,9 +341,12 @@ app/src/main/java/com/canonlibrary/app/
   widget/          daily-verse logic, Glance widget, scheduling (WorkManager)
   ui/              Jetpack Compose screens, navigation, theme
   util/            search normalisation
+  study/           the Study texts: installation, words and lexicon, search, morphology decoder
 app/src/main/assets/library/   the built-in texts (in the JSON import format)
+app/src/main/assets/study/     the Study texts, words and Strong's lexicon (built by tools/study-data)
 app/src/test/                  unit, integration and UI tests (Robolectric)
 tools/pdf-extraction/          the development-time extraction pipeline (Python)
+tools/study-data/              builds the Study data from the Bíblia Interlinear export (Python)
 tools/icon/                    the Chi-Rho source image and the icon generator
 docs/                          JSON format, extraction report, screenshots, examples
 keystore/                      personal signing key (see "Signing and updating")
@@ -375,6 +385,15 @@ installed copy is corrected in place with everything personal kept; 1.3.2 adds t
 collections (making, editing and deleting them, the dialog, the home screen's Collections box
 opening a text, backups, and the database upgrade).
 
+The Study tab adds:
+
+| Test | Data | What is checked |
+|---|---|---|
+| J | The bundled Study texts, installed as on a phone | Every block and word installed (23,208 Hebrew Bible blocks with 305,516 words; 7,958 Greek New Testament blocks with 137,607 words; 14,204 lexicon entries); hidden from the Library, the reader's pickers and "all texts" search. Genesis 1:1 word by word (Strong's numbers, transliteration, grammar "Preposition + Noun, feminine, singular, absolute"); John 1:1 (λόγος, G3056); Psalm 3's title as its own block, *Psalms 3 – Title*; Daniel 2:4, where the words after "Aramaic" are parsed as Aramaic; John 8:1, which has no Greek counterpart; the verses the BSB leaves out (Matthew 17:21 empty, Romans 16:24 with its Greek). Search by Strong's number, Greek and Hebrew words without accents or points, transliteration and English. Bookmarks and highlights on study blocks, kept through a reinstallation. |
+| K | The Study screens | The home screen's Study link, the Study home, Genesis 1 right to left, the word sheet, Psalm 3, Daniel's Aramaic, a bookmark on John 1:1, John 8:1, search by Strong's number, dark theme, Sources and licences; the main reader's text and position untouched. |
+
+The database upgrade to schema 4 (the Study tables) is checked with the earlier upgrades (H).
+
 Test D (the Epistle to Diognetus) is not included: no copy of the text could be obtained
 in the development environment. Add `-Proborazzi.test.record=true` to also save
 screenshots to `app/build/screenshots/`.
@@ -402,6 +421,16 @@ Regenerating the built-in texts from the PDFs: see
 - **The Marcionite Psalter**: compiled from the World English Bible (public domain).
 - **New Testament (BSB)**: the Berean Standard Bible, produced by Bible Hub and dedicated
   to the public domain (BereanBible.com).
+- **Study texts**: Hebrew and Aramaic with morphology from the Open Scriptures Hebrew Bible
+  (morphhb, on the Westminster Leningrad Codex), CC BY 4.0; Greek from the SBL Greek New
+  Testament, © 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0; Greek
+  morphology and lemmas from MorphGNT (J. K. Tauber), CC BY-SA 3.0; English verses from the
+  Berean Standard Bible (public domain); word glosses and BSB rendering counts from the Bíblia
+  Interlinear project, CC BY-SA 4.0; lexicon from James Strong's dictionary (Open Scriptures
+  digital edition), CC BY-SA. The glosses are not part of the BSB. The Study data stays under
+  CC BY-SA 4.0 if shared. All credits are also in the app, under *Sources and licences*.
+- **Noto Serif Hebrew** © 2022 The Noto Project Authors, SIL Open Font License 1.1
+  (`app/src/main/assets/licenses/Noto-Serif-Hebrew-OFL.txt`).
 - **EB Garamond** © 2010–2012 Georg Duffner, SIL Open Font License 1.1
   (`app/src/main/assets/licenses/EB-Garamond-OFL.txt`).
 - **Material Symbols** icons © Google, Apache License 2.0.

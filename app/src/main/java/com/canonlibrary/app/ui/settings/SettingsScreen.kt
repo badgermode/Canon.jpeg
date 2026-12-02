@@ -143,6 +143,7 @@ fun SettingsScreen(container: AppContainer, nav: Nav) {
                     "EB Garamond font: SIL Open Font License 1.1. Icons: Material Symbols, Apache License 2.0. PDF reading: PdfBox-Android, Apache License 2.0.",
                 style = MaterialTheme.typography.bodySmall, color = muted,
             )
+            TextButton(onClick = nav::sources) { Text("Sources and licences") }
             Spacer(Modifier.height(24.dp))
         }
     }

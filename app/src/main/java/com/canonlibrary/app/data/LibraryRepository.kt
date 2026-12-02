@@ -7,6 +7,7 @@ import com.canonlibrary.app.data.db.CanonDatabase
 import com.canonlibrary.app.data.db.ChapterEntity
 import com.canonlibrary.app.data.db.CollectionEntity
 import com.canonlibrary.app.data.db.CommentaryEntity
+import com.canonlibrary.app.data.db.SourceType
 import com.canonlibrary.app.data.db.VERSE_CONTEXT_COLUMNS
 import com.canonlibrary.app.data.db.VERSE_CONTEXT_FROM
 import com.canonlibrary.app.data.db.VerseEntity
@@ -14,6 +15,7 @@ import com.canonlibrary.app.data.db.VerseKey
 import com.canonlibrary.app.data.db.VerseWithContext
 import com.canonlibrary.app.util.SearchQuery
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.security.SecureRandom
 import java.text.Collator
 import kotlin.random.Random
@@ -55,9 +57,16 @@ class LibraryRepository(private val db: CanonDatabase) {
     private val dao = db.libraryDao()
     private val random: Random = SecureRandom().asKotlinRandom()
 
-    val collections: Flow<List<CollectionEntity>> = dao.observeCollections()
+    /**
+     * The library: every installed text except the Study texts (1.4.0), which are read only in Study and
+     * so stay out of the Library, the main reader, its pickers and "all texts" search.
+     */
+    val collections: Flow<List<CollectionEntity>> = dao.observeCollections().map { cols -> cols.filter { it.sourceType != SourceType.STUDY } }
 
-    suspend fun collections(): List<CollectionEntity> = dao.getCollections()
+    suspend fun collections(): List<CollectionEntity> = dao.getCollections().filter { it.sourceType != SourceType.STUDY }
+
+    /** Every installed text, the Study texts included (an annotation on one of them is not orphaned). */
+    val allCollections: Flow<List<CollectionEntity>> = dao.observeCollections()
     suspend fun collection(uid: String): CollectionEntity? = dao.getCollectionByUid(uid)
     suspend fun books(collectionId: Long): List<BookEntity> = dao.getBooks(collectionId)
     suspend fun chapters(bookId: Long): List<ChapterEntity> = dao.getChapters(bookId)
@@ -198,7 +207,10 @@ class LibraryRepository(private val db: CanonDatabase) {
      */
     suspend fun search(collectionId: Long?, query: SearchQuery, limit: Int = 500): SearchResults {
         if (query.isEmpty) return SearchResults(query, emptyList(), 0)
-        val where = StringBuilder(if (collectionId != null) "v.collectionId = ?" else "1")
+        val where = StringBuilder(
+            if (collectionId != null) "v.collectionId = ?"
+            else "v.collectionId IN (SELECT id FROM collections WHERE sourceType != '${SourceType.STUDY}')",
+        )
         val args = mutableListOf<Any>()
         if (collectionId != null) args += collectionId
         for (term in query.terms) {

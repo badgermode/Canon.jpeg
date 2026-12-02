@@ -95,26 +95,26 @@ class AnnotationRepository(private val db: CanonDatabase, private val library: L
 
     // ---- lists, with orphan status ------------------------------------------------
     fun bookmarks(): Flow<List<AnnotationItem<BookmarkEntity>>> =
-        combine(dao.observeBookmarks(), library.collections) { items, cols ->
+        combine(dao.observeBookmarks(), library.allCollections) { items, cols ->
             val uids = cols.map { it.uid }.toSet()
             items.map { AnnotationItem(it, it.ref, it.ref.collectionUid !in uids) }
         }
 
     fun notes(): Flow<List<AnnotationItem<NoteEntity>>> =
-        combine(dao.observeNotes(), library.collections) { items, cols ->
+        combine(dao.observeNotes(), library.allCollections) { items, cols ->
             val uids = cols.map { it.uid }.toSet()
             items.map { AnnotationItem(it, it.ref, it.ref.collectionUid !in uids) }
         }
 
     fun highlights(): Flow<List<AnnotationItem<HighlightEntity>>> =
-        combine(dao.observeHighlights(), library.collections) { items, cols ->
+        combine(dao.observeHighlights(), library.allCollections) { items, cols ->
             val uids = cols.map { it.uid }.toSet()
             items.map { AnnotationItem(it, it.ref, it.ref.collectionUid !in uids) }
         }
 
     /** Annotations whose collection has been removed, grouped by that collection. */
     fun orphanGroups(): Flow<List<OrphanGroup>> =
-        combine(dao.observeBookmarks(), dao.observeNotes(), dao.observeHighlights(), library.collections) { b, n, h, cols ->
+        combine(dao.observeBookmarks(), dao.observeNotes(), dao.observeHighlights(), library.allCollections) { b, n, h, cols ->
             val uids = cols.map { it.uid }.toSet()
             (b.map { it.ref } + n.map { it.ref } + h.map { it.ref })
                 .filter { it.collectionUid !in uids }

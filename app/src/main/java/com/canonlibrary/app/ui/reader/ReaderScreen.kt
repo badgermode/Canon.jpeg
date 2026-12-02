@@ -85,6 +85,10 @@ import com.canonlibrary.app.ui.components.ReferencePickerDialog
 import com.canonlibrary.app.ui.components.SectionLabel
 import com.canonlibrary.app.ui.theme.LocalCanonColors
 import com.canonlibrary.app.ui.theme.readingFontFamily
+import com.canonlibrary.app.study.StudyTexts
+import com.canonlibrary.app.ui.study.StudyVerseItem
+import com.canonlibrary.app.ui.study.StudyView
+import com.canonlibrary.app.ui.study.WordSheet
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.debounce
@@ -124,6 +128,10 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
     val annotations by vm.annotations.collectAsState()
     val selected by vm.selected.collectAsState()
     val collections by vm.collections.collectAsState()
+    val isStudy by vm.isStudy.collectAsState()
+    val studyWords by vm.studyWords.collectAsState()
+    val studyDisplay by vm.studyDisplay.collectAsState()
+    val wordDetail by vm.wordDetail.collectAsState()
     var showPicker by remember { mutableStateOf(false) }
     var showCollections by remember { mutableStateOf(false) }
     var showTextSettings by remember { mutableStateOf(false) }
@@ -151,9 +159,10 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
                 onBack = { nav.back() },
                 onTitleClick = { if (content != null) showPicker = true },
                 actions = {
-                    IconButton(onClick = { showCollections = true }) { CIcon(R.drawable.ic_translate, "Switch translation") }
+                    // a Study text is read on its own: no translation switch, and search looks in it
+                    if (!isStudy) IconButton(onClick = { showCollections = true }) { CIcon(R.drawable.ic_translate, "Switch translation") }
                     IconButton(onClick = { showTextSettings = true }) { CIcon(R.drawable.ic_format_size, "Text size") }
-                    IconButton(onClick = nav::search) { CIcon(R.drawable.ic_search, "Search") }
+                    IconButton(onClick = { if (isStudy) nav.studySearch(route.collectionUid) else nav.search() }) { CIcon(R.drawable.ic_search, "Search") }
                 },
             )
         },
@@ -169,6 +178,7 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
             }
             is ReaderState.Ready -> ChapterList(
                 ready = s,
+                study = StudyTexts.of(s.content.collection.uid)?.takeIf { isStudy }?.let { StudyView(it, studyWords, studyDisplay, vm::openWord) },
                 settings = settings,
                 annotations = annotations,
                 selected = selected,
@@ -224,7 +234,18 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
         CollectionPickerDialog(collections, content?.collection?.uid, onPick = { vm.switchCollection(it) }, onDismiss = { showCollections = false })
     }
     if (showTextSettings) {
-        TextSettingsSheet(container, settings) { showTextSettings = false }
+        TextSettingsSheet(container, settings, study = isStudy) { showTextSettings = false }
+    }
+    val detail = wordDetail
+    val studyText = StudyTexts.of(content?.collection?.uid)
+    if (detail != null && studyText != null) {
+        WordSheet(
+            detail = detail,
+            text = studyText,
+            onDismiss = { vm.openWord(null) },
+            onOpenVerse = { v -> vm.openWord(null); vm.goTo(v.bookName, v.chapterNumber, v.verse.label) },
+            onShowAll = { key -> vm.openWord(null); nav.studySearch(studyText.uid, key) },
+        )
     }
 }
 
@@ -232,6 +253,7 @@ fun ReaderScreen(container: AppContainer, nav: Nav, route: ReaderRoute) {
 @Composable
 private fun ChapterList(
     ready: ReaderState.Ready,
+    study: StudyView?,
     settings: ReaderSettings,
     annotations: ChapterAnnotations,
     selected: VerseEntity?,
@@ -296,7 +318,20 @@ private fun ChapterList(
                     }
                 }
                 is Item.Empty -> EmptySection(item.content, onNavigate)
-                is Item.Verse -> {
+                is Item.Verse -> if (study != null) {
+                    val v = item.verse
+                    StudyVerseItem(
+                        verse = v,
+                        study = study,
+                        settings = settings,
+                        highlight = annotations.highlights[v.label],
+                        bookmarked = v.label in annotations.bookmarks,
+                        noteCount = annotations.notes[v.label]?.size ?: 0,
+                        selected = selected?.id == v.id,
+                        focused = focused == v.label,
+                        onClick = { onVerseClick(v) },
+                    )
+                } else {
                     val v = item.verse
                     VerseItem(
                         verse = v,

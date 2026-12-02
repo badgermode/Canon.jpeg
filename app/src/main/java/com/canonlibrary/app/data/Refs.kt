@@ -39,6 +39,13 @@ object Refs {
     /** Position of an unnumbered block from its internal key ("p3" → "3"). */
     fun blockPosition(key: String): String = key.trimStart('p', 'P')
 
+    /** Internal key of a psalm's title (the Study texts, 1.4.0), named "Title" rather than by position. */
+    const val TITLE_KEY = "title"
+
+    /** An unnumbered block named inside its section: "Paragraph 3", "Stanza 2", or "Title" for a psalm title. */
+    fun unnumberedName(kind: String?, key: String): String =
+        if (key == TITLE_KEY) "Title" else "${blockNoun(kind)} ${blockPosition(key)}"
+
     /**
      * Short name of a section inside its work, used as the reader's title and inside
      * references: "Romans 8", "Psalm 23", "Ode 1", "Chapter 5", "Introduction".
@@ -70,13 +77,13 @@ object Refs {
     ): String {
         val unnumbered = printedLabel == null
         if (sectionKind == SectionKind.TEXT) {
-            return if (unnumbered) "$bookName – ${blockNoun(blockKind)} ${blockPosition(key)}" else "$bookName $printedLabel"
+            return if (unnumbered) "$bookName – ${unnumberedName(blockKind, key)}" else "$bookName $printedLabel"
         }
         return if (!isNamedSection(sectionLabel)) {
-            if (unnumbered) "$bookName $number – ${blockNoun(blockKind)} ${blockPosition(key)}" else "$bookName $number:$printedLabel"
+            if (unnumbered) "$bookName $number – ${unnumberedName(blockKind, key)}" else "$bookName $number:$printedLabel"
         } else {
             val sec = section(bookName, chapterNoun, number, sectionLabel, sectionKind, sectionNumbered)
-            if (unnumbered) "$bookName – $sec – ${blockNoun(blockKind)} ${blockPosition(key)}" else "$bookName – $sec:$printedLabel"
+            if (unnumbered) "$bookName – $sec – ${unnumberedName(blockKind, key)}" else "$bookName – $sec:$printedLabel"
         }
     }
 
@@ -89,14 +96,14 @@ object Refs {
     /** Reference stored with a bookmark, note or highlight (works for 1.x rows too). */
     fun annotation(r: VerseRefColumns): String {
         val printed = r.blockLabel ?: r.verseLabel.takeIf { r.blockKind == null }
-        val noun = blockNoun(r.blockKind)
+        val name = unnumberedName(r.blockKind, r.verseLabel)
         return when {
             r.sectionLabel == null && printed != null -> "${r.bookName} ${r.chapter}:$printed"
-            r.sectionLabel == null -> "${r.bookName} ${r.chapter} – $noun ${blockPosition(r.verseLabel)}"
+            r.sectionLabel == null -> "${r.bookName} ${r.chapter} – $name"
             r.sectionLabel == r.bookName && printed != null -> "${r.bookName} $printed"
-            r.sectionLabel == r.bookName -> "${r.bookName} – $noun ${blockPosition(r.verseLabel)}"
+            r.sectionLabel == r.bookName -> "${r.bookName} – $name"
             printed != null -> "${r.bookName} – ${r.sectionLabel}:$printed"
-            else -> "${r.bookName} – ${r.sectionLabel} – $noun ${blockPosition(r.verseLabel)}"
+            else -> "${r.bookName} – ${r.sectionLabel} – $name"
         }
     }
 
@@ -119,7 +126,7 @@ object Refs {
     }
 
     /** A block named inside its section, for footnote and note lists: "v. 3", "Paragraph 2", "Stanza 4". */
-    fun blockName(v: VerseEntity): String = v.printedLabel?.let { "v. $it" } ?: "${blockNoun(v.kind)} ${blockPosition(v.label)}"
+    fun blockName(v: VerseEntity): String = v.printedLabel?.let { "v. $it" } ?: unnumberedName(v.kind, v.label)
 
     /** The stored reference for a bookmark, note or highlight made in the reader. */
     fun ref(collection: CollectionEntity, book: BookEntity, ch: ChapterEntity, v: VerseEntity): VerseRefColumns {

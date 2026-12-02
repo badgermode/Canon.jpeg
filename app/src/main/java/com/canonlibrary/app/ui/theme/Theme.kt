@@ -95,6 +95,9 @@ val Garamond = FontFamily(
     Font(R.font.eb_garamond_italic, FontWeight.Normal, FontStyle.Italic),
 )
 
+/** Hebrew and Aramaic in the Study texts (Noto Serif Hebrew, SIL Open Font License 1.1). */
+val HebrewSerif = FontFamily(Font(R.font.noto_serif_hebrew_regular, FontWeight.Normal, FontStyle.Normal))
+
 fun readingFontFamily(font: ReadingFont): FontFamily = when (font) {
     ReadingFont.SERIF -> FontFamily.Serif
     ReadingFont.GARAMOND -> Garamond

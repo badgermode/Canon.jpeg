@@ -67,6 +67,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val posChapter = intPreferencesKey("position_chapter")
         val posVerse = stringPreferencesKey("position_verse")
         val bundledOffered = stringSetPreferencesKey("bundled_offered")
+        /** "uid=revision" for each built-in text, as installed; texts installed before 1.3.1 have none (revision 1). */
+        val bundledRevisions = stringSetPreferencesKey("bundled_revisions")
         val searchVersion = intPreferencesKey("search_normalizer_version")
         val librarySort = stringPreferencesKey("library_sort")
         val searchAll = booleanPreferencesKey("search_all_texts")
@@ -123,6 +125,18 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setSearchVersion(v: Int) = store.edit { it[Keys.searchVersion] = v }
 
     suspend fun bundledOffered(): Set<String> = store.data.first()[Keys.bundledOffered] ?: emptySet()
+
+    /** The content revision of each built-in text as installed (absent: 1, the revision of 1.0–1.3.0). */
+    suspend fun bundledRevisions(): Map<String, Int> =
+        (store.data.first()[Keys.bundledRevisions] ?: emptySet()).mapNotNull { e ->
+            val i = e.lastIndexOf('=')
+            if (i <= 0) null else e.substring(0, i) to (e.substring(i + 1).toIntOrNull() ?: return@mapNotNull null)
+        }.toMap()
+
+    suspend fun setBundledRevision(id: String, revision: Int) = store.edit {
+        val others = (it[Keys.bundledRevisions] ?: emptySet()).filterNot { e -> e.substringBeforeLast('=') == id }
+        it[Keys.bundledRevisions] = others.toSet() + "$id=$revision"
+    }
 
     suspend fun markBundledOffered(id: String) = store.edit {
         it[Keys.bundledOffered] = (it[Keys.bundledOffered] ?: emptySet()) + id

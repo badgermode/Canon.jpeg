@@ -81,7 +81,8 @@ class LibraryTest {
         assertEquals("It was the fifteenth year of Tiberius Caesar’s reign, in the days of Pilate.", v.verse.text)
         assertEquals("[Lk. 3:1] (A)", v.verse.marker)
         assertEquals("Christ’s Revelation of Authority", v.verse.heading)
-        assertEquals("Doctrine: Our Scripture: Evangelion, Apostolikon, Canon", v.verse.tags)
+        // the "Doctrine:" line printed under this verse points into a part of the book the app leaves out
+        assertEquals(null, v.verse.tags)
 
         val last = c.library.findVerse(col(LETTERS).id, "Philemon", 1, "25")!!
         assertEquals("The grace of the Lord Jesus Christ be with your spirit.", last.verse.text)
@@ -89,6 +90,27 @@ class LibraryTest {
         val ps = col(PSALTER)
         assertEquals("The LORD is my shepherd;\nI shall lack nothing.", c.library.findVerse(ps.id, "Core Psalms", 23, "1")!!.verse.text)
         assertEquals("Help when enemies multiply", c.library.loadChapter(ps, "Core Psalms", 3)!!.chapter.title)
+    }
+
+    /**
+     * The True Testament prints a "Doctrine: <chapter>" line under 309 verses, pointing into its
+     * "Doctrines of the True Testament" section, which the app does not include; they are left out.
+     * The commentary footnotes are kept in full.
+     */
+    @Test fun trueTestamentCarriesNoDoctrineReferences() = runBlocking {
+        val dao = c.db.libraryDao()
+        var footnotes = 0
+        for (uid in listOf(EVANGELION, LETTERS)) {
+            val col = col(uid)
+            for (b in c.library.books(col.id)) for (ch in c.library.chapters(b.id)) {
+                for (v in dao.getVerses(ch.id)) {
+                    assertEquals("${b.name} ${ch.number}:${v.label}", null, v.tags)
+                    for (t in listOfNotNull(v.text, v.heading, v.marker)) assertTrue(t, "Doctrine:" !in t)
+                }
+                footnotes += dao.getCommentary(ch.id).size
+            }
+        }
+        assertEquals(538, footnotes)
     }
 
     @Test fun bsbNewTestamentMatchesThePdf() = runBlocking {

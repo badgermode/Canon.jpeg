@@ -7,10 +7,12 @@ v7.6, print edition with Greek) into two JSON collections for the app:
   * Letters     (the ten letters of Paul: Galatians … Philemon)
 
 Both carry the English reading text with its section headings, the Orthodox
-reference + attestation marker, doctrine marks, book and chapter introductions,
-chapter summaries and the verse commentary footnotes. The Greek printed under
-every verse is recognised (so it can never leak into the English) but is not
-exported.
+reference + attestation marker, book and chapter introductions, chapter
+summaries and the verse commentary footnotes. The Greek printed under every
+verse, and the "Doctrine:" mark printed under some verses, are recognised (so
+they can never leak into the English) but are not exported: the doctrine marks
+point into the book's "Doctrines of the True Testament" section, which the app
+does not include (removed in version 1.3.1 of the app; revision 2 of the files).
 
 How the PDF is laid out (verified by inspecting fonts, sizes and colours):
 
@@ -23,7 +25,7 @@ How the PDF is laid out (verified by inspecting fonts, sizes and colours):
   Verse text                 Regular 10pt black
   Orthodox ref + attestation Italic 8pt #666666            " [Lk. 3:1] (A)"
   Greek                      Regular 9.5pt #1f1f1f (indented)
-  Doctrine mark              Bold 7.5pt "Doctrine: " + Italic 7.5pt
+  Doctrine mark              Bold 7.5pt "Doctrine: " + Italic 7.5pt   (recognised, not exported)
   Commentary footnotes       Italic 8pt #404040             "TT 1:2–3 — ..."
   Chapter summary            "CHAPTER SUMMARY" + authentic verse count
   End-of-book essay          Bold 14pt title + "Appendix — <Book>"   (not imported)
@@ -562,8 +564,7 @@ def main() -> int:
                     e["heading"] = v["heading"]
                 if v["marker"]:
                     e["marker"] = v["marker"]
-                if v["tags"]:
-                    e["tags"] = v["tags"]
+                # v["tags"] holds the doctrine marks: recognised above, deliberately not exported
                 verses_en.append(e)
             c_en = {"number": ch["number"]}
             if ch.get("intro"):
@@ -600,10 +601,11 @@ def main() -> int:
             "description": "The ten letters of Paul (the Apostolikon), " + source_note, "books": letter_books},
     }
     for filename, c in collections.items():
+        # revision 2: the doctrine marks are left out (installed copies are updated by the app)
         doc = {"format": "canon-collection", "formatVersion": 1,
                "collection": {"id": c["id"], "name": c["name"], "abbreviation": c["abbreviation"],
                               "language": "en", "edition": "True Testament, Seventh Edition (v7.6)",
-                              "description": c["description"], "source": source},
+                              "description": c["description"], "source": source, "revision": 2},
                "books": c["books"]}
         (outdir / filename).write_text(json.dumps(doc, ensure_ascii=False, indent=1))
 
@@ -623,7 +625,7 @@ def main() -> int:
     summary_lines = [
         f"Books: {len(ex.books)}; chapters: {sum(len(b['chapters']) for b in ex.books)}; "
         f"verses: {total} (expected {EXPECTED_TOTAL}); lettered sub-verses: {n_lettered}",
-        f"Section headings: {n_head}; doctrine marks: {n_tags}; commentary notes: {n_notes}",
+        f"Section headings: {n_head}; doctrine marks (recognised, not exported): {n_tags}; commentary notes: {n_notes}",
         f"Problems: {len(problems)}",
     ]
     print("\n".join(summary_lines))

@@ -8,7 +8,8 @@
   "language": "en",
   "edition": "True Testament, Seventh Edition (v7.6)",
   "description": "The Evangelion, from True Testament: The Restored Marcionite Canon, by W. C. Muenchow IV. Seventh Edition, v7.6. © 2026 True Testament Publishing. Licensed CC BY-NC-ND 4.0. truetestament.org",
-  "source": "true-testament-v7.6-print-with-greek.pdf"
+  "source": "true-testament-v7.6-print-with-greek.pdf",
+  "revision": 2
  },
  "books": [
   {
@@ -24,43 +25,28 @@
        "number": "1",
        "text": "It was the fifteenth year of Tiberius Caesar’s reign, in the days of Pilate.",
        "heading": "Christ’s Revelation of Authority",
-       "marker": "[Lk. 3:1] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Lk. 3:1] (A)"
       },
       {
        "number": "2",
        "text": "That’s when Jesus descended into Capernaum, a town in Galilee. Every Sabbath, he taught the people there.",
-       "marker": "[Lk. 4:31] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 4:31] (A)"
       },
       {
        "number": "3",
        "text": "They were amazed at what he taught, because his word had authority.",
-       "marker": "[Lk. 4:32] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 4:32] (A)"
       },
       {
        "number": "4",
        "text": "In the synagogue there was a man possessed by a demon, and he suddenly shouted out in a loud voice,",
        "heading": "Liberation from Demonic Bondage",
-       "marker": "[Lk. 4:33] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 4:33] (A)"
       },
       {
        "number": "5",
        "text": "“What do you want with us, Jesus? Did you come here to destroy us? I know who you are: the holy one of God!”",
-       "marker": "[Lk. 4:34] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 4:34] (A)"
       },
       {
        "number": "6",
@@ -250,10 +236,7 @@
       {
        "number": "23",
        "text": "But so that you’ll know the Son of Man has the right to forgive sins here on earth,” he turned to the paralyzed man and said, “I tell you, get up, pick up your stretcher, and go home.”",
-       "marker": "[Lk. 5:24] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 5:24] (A)"
       },
       {
        "number": "24",
@@ -279,10 +262,7 @@
       {
        "number": "26",
        "text": "And Jesus said, “People who are healthy don’t need a doctor; the sick do.”",
-       "marker": "[Lk. 5:31] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[Lk. 5:31] (A)"
       }
      ],
      "summary": "28 authentic verses\n18 Attested by patristic source\n10 Unattested–Probable\n6 Verses added by orthodox editors (set aside)\n28 of 34 verses preserved from the canonical Luke 4 + Luke 5\nSpanning 2 canonical chapters",
@@ -398,10 +378,7 @@
       {
        "number": "15",
        "text": "then said to the man, “Stretch out your hand.” The man did, and his hand was completely restored. And Jesus said, “The Son of Man is Lord, even over the Sabbath.”",
-       "marker": "[Lk. 6:10] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 6:10] (A)"
       },
       {
        "number": "16",
@@ -448,10 +425,7 @@
       {
        "number": "24",
        "text": "Blessed are the hungry, because they will be satisfied. Blessed are those who weep, because they will laugh.",
-       "marker": "[Lk. 6:21] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 6:21] (A)"
       },
       {
        "number": "25",
@@ -482,10 +456,7 @@
        "number": "29",
        "text": "But I say to you who are listening: love your enemies. Do good to those who hate you.",
        "heading": "The Superior Ethic of Unconditional Love and Mercy",
-       "marker": "[Lk. 6:27] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 6:27] (A)"
       },
       {
        "number": "30",
@@ -495,18 +466,12 @@
       {
        "number": "31",
        "text": "If someone hits you on one cheek, offer the other as well. If someone takes your coat, let them have your shirt too.",
-       "marker": "[Lk. 6:29] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 6:29] (A)"
       },
       {
        "number": "32",
        "text": "Give to everyone who asks from you, and if someone takes from you, don’t demand it back.",
-       "marker": "[Lk. 6:30] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 6:30] (A)"
       },
       {
        "number": "33",
@@ -516,26 +481,17 @@
       {
        "number": "34",
        "text": "If you lend only to those you expect to be paid back from, what kind of generosity is that? Even sinners lend to sinners to get back the same amount.",
-       "marker": "[Lk. 6:34] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 6:34] (A)"
       },
       {
        "number": "35",
        "text": "Instead, love your enemies, do good, and lend without expecting anything in return. Then your reward will be great, and you will be children of God. For he is kind even to the ungrateful and the wicked.",
-       "marker": "[Lk. 6:35] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 6:35] (A)"
       },
       {
        "number": "36",
        "text": "Be compassionate, just as your Father has shown you compassion.",
-       "marker": "[Lk. 6:36] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 6:36] (A)"
       },
       {
        "number": "37",
@@ -545,10 +501,7 @@
       {
        "number": "38",
        "text": "Give, and it will be given to you: a good, overflowing measure, pressed down and running over, will be poured into your lap. With the same measure you use, it will be measured back to you.”",
-       "marker": "[Lk. 6:38] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 6:38] (A)"
       },
       {
        "number": "39",
@@ -569,10 +522,7 @@
       {
        "number": "42",
        "text": "A good tree can’t produce bad fruit, and a bad tree can’t produce good fruit.",
-       "marker": "[Lk. 6:43] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 6:43] (A)"
       },
       {
        "number": "43",
@@ -749,18 +699,12 @@
       {
        "number": "15",
        "text": "and told them, “Go ask him, ‘Are you the one who’s supposed to come, or should we wait for someone else?’”",
-       "marker": "[Lk. 7:19] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 7:19] (A)"
       },
       {
        "number": "16",
        "text": "Jesus answered them, “Go back and tell John what you’ve seen with your own eyes and heard with your own ears: blind people are seeing again, the lame are walking, those with leprosy are made clean, the deaf are hearing, the dead are being awoken, and the poor are hearing the good news.",
-       "marker": "[Lk. 7:22] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Lk. 7:22] (A)"
       },
       {
        "number": "16a",
@@ -837,10 +781,7 @@
        "number": "28",
        "text": "Some women had been cured of evil spirits and illnesses: Mary, called Magdalene, from whom seven demons had been cast out,",
        "heading": "Support for the Good Father’s Mission",
-       "marker": "[Lk. 8:2] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 8:2] (A)"
       },
       {
        "number": "28a",
@@ -871,10 +812,7 @@
       {
        "number": "33",
        "text": "But other seed fell into good soil, started to grow, and produced a harvest a hundred times over.” As he said this, he called out, “Whoever has ears, listen!”",
-       "marker": "[Lk. 8:8] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Lk. 8:8] (A)"
       },
       {
        "number": "34",
@@ -885,10 +823,7 @@
       {
        "number": "35",
        "text": "Nothing hidden will stay hidden, and nothing secret will remain unknown; everything will come into the open.",
-       "marker": "[Lk. 8:17] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 8:17] (A)"
       },
       {
        "number": "35a",
@@ -903,10 +838,7 @@
       {
        "number": "36",
        "text": "Then Jesus said, “Who is my mother, and who are my brothers? It’s those who hear my words and live them out.”",
-       "marker": "[Lk. 8:21] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 8:21] (A)"
       },
       {
        "number": "37",
@@ -1162,10 +1094,7 @@
       {
        "number": "33",
        "text": "saying, “The Son of Man must suffer many things, be rejected by the elders, the scribes and the chief priests, be killed, and after three days be awakened.",
-       "marker": "[Lk. 9:22] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 9:22] (A)"
       },
       {
        "number": "34",
@@ -1191,18 +1120,12 @@
       {
        "number": "38",
        "text": "Suddenly two men appeared, talking with him: Moses and Elijah,",
-       "marker": "[Lk. 9:30] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 9:30] (A)"
       },
       {
        "number": "39",
        "text": "in his glory.",
-       "marker": "[Lk. 9:31] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 9:31] (A)"
       },
       {
        "number": "39a",
@@ -1222,18 +1145,12 @@
       {
        "number": "42",
        "text": "A voice came from the cloud: “This is my beloved son. Listen to him!”",
-       "marker": "[Lk. 9:35] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 9:35] (A)"
       },
       {
        "number": "43",
        "text": "When the voice had passed, Jesus was there alone. They kept silent, and in those days told no one what they had seen.",
-       "marker": "[Lk. 9:36] (P)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[Lk. 9:36] (P)"
       }
      ],
      "summary": "44 authentic verses\n37 Attested by patristic source\n7 Unattested–Probable\n23 Verses added by orthodox editors (set aside)\n44 of 67 verses preserved from the canonical Luke 8 + Luke 9\nSpanning 2 canonical chapters",
@@ -1370,18 +1287,12 @@
       {
        "number": "11",
        "text": "When his disciples James and John saw this, they said, “Lord, do you want us to call down fire from the sky to destroy them, like Elijah did?”",
-       "marker": "[Lk. 9:54] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 9:54] (A)"
       },
       {
        "number": "12",
        "text": "But Jesus turned and warned them sharply. He said, “You don’t know what kind of spirit you belong to.”",
-       "marker": "[Lk. 9:55] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 9:55] (A)"
       },
       {
        "number": "13",
@@ -1392,10 +1303,7 @@
       {
        "number": "14",
        "text": "Jesus answered, “Foxes have holes, and birds have nests, but the Son of Man has no place to rest.”",
-       "marker": "[Lk. 9:58] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 9:58] (A)"
       },
       {
        "number": "15",
@@ -1477,34 +1385,22 @@
        "number": "29",
        "text": "Then Jesus rejoiced in the Spirit and said, “I thank you and praise you, Lord of heaven, because what was hidden from the wise and educated you have revealed to the simple. Yes, Father, because this was pleasing to you.",
        "heading": "The Good Father’s Revelation to the Simple",
-       "marker": "[Lk. 10:21] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Lk. 10:21] (A)"
       },
       {
        "number": "30",
        "text": "Everything has been entrusted to me by the Father. No one knows the Father except the Son, and no one knows the Son except the Father, and anyone to whom the Son reveals him.”",
-       "marker": "[Lk. 10:22] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 10:22] (A)"
       },
       {
        "number": "31",
        "text": "Then, turning to his disciples, he said privately, “Blessed are the eyes that see what you see.",
-       "marker": "[Lk. 10:23] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 10:23] (A)"
       },
       {
        "number": "32",
        "text": "For I tell you, the prophets did not see what you see.”",
-       "marker": "[Lk. 10:24] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 10:24] (A)"
       },
       {
        "number": "33",
@@ -1600,26 +1496,17 @@
       {
        "number": "2",
        "text": "Jesus said, “When you pray, say: ‘Father, may your Spirit come upon us and make us clean. Let your kingdom come.",
-       "marker": "[Lk. 11:2] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 11:2] (A)"
       },
       {
        "number": "3",
        "text": "Give us your sustaining bread day by day.",
-       "marker": "[Lk. 11:3] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 11:3] (A)"
       },
       {
        "number": "4",
        "text": "Forgive us our debts, the wrongs we owe, for we ourselves forgive everyone who owes us. And don’t let us be dragged into temptation.’”",
-       "marker": "[Lk. 11:4] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 11:4] (A)"
       },
       {
        "number": "5",
@@ -1660,10 +1547,7 @@
       {
        "number": "11",
        "text": "If you, though evil, know how to give good gifts to your children, how much more will your Father from heaven give the Spirit to those who ask him?”",
-       "marker": "[Lk. 11:13] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 11:13] (A)"
       },
       {
        "number": "12",
@@ -1699,35 +1583,23 @@
       {
        "number": "18",
        "text": "When a strong man, fully armed, guards his house, his possessions are safe.",
-       "marker": "[Lk. 11:21] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 11:21] (A)"
       },
       {
        "number": "19",
        "text": "But when someone stronger comes and overpowers him, he takes away the weapons he was relying on and divides up the plunder.”",
-       "marker": "[Lk. 11:22] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 11:22] (A)"
       },
       {
        "number": "20",
        "text": "As Jesus was saying these things, a woman in the crowd called out, “Blessed is the mother who gave birth to you and nursed you!”",
        "heading": "True Blessedness: Hearing the Good Father’s Word",
-       "marker": "[Lk. 11:27] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 11:27] (A)"
       },
       {
        "number": "21",
        "text": "But he replied, “No, blessed are those who hear God’s word and live it out.”",
-       "marker": "[Lk. 11:28] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Lk. 11:28] (A)"
       },
       {
        "number": "22",
@@ -1769,10 +1641,7 @@
        "number": "29",
        "text": "How terrible for you Pharisees! You give a tenth of your mint, your rue, and every little herb, but you ignore God’s love and his call.",
        "heading": "Woes Against the Law-Keepers and Their Rejection of Grace",
-       "marker": "[Lk. 11:42] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 11:42] (A)"
       },
       {
        "number": "30",
@@ -1792,10 +1661,7 @@
       {
        "number": "33",
        "text": "You show that you agree with what your ancestors did: they killed the prophets, and you build the tombs.",
-       "marker": "[Lk. 11:48] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 11:48] (A)"
       },
       {
        "number": "34",
@@ -1896,19 +1762,13 @@
       {
        "number": "5",
        "text": "I’ll tell you who you should fear: fear the one who, after killing, has the authority to cast you into Gehenna. Yes, I’m telling you, fear that one.”",
-       "marker": "[Lk. 12:5] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 12:5] (A)"
       },
       {
        "number": "6",
        "text": "“I tell you this: Whoever stands with me before people, I will stand with them before God.",
        "heading": "Confessing Christ and the Spirit’s Grace",
-       "marker": "[Lk. 12:8] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 12:8] (A)"
       },
       {
        "number": "7",
@@ -1918,10 +1778,7 @@
       {
        "number": "8",
        "text": "Anyone who speaks a word against the Son of Man will be forgiven. But whoever speaks against the Spirit will not be forgiven.",
-       "marker": "[Lk. 12:10] (A)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[Lk. 12:10] (A)"
       },
       {
        "number": "9",
@@ -1985,10 +1842,7 @@
       {
        "number": "20",
        "text": "Look at the ravens: they don’t plant or harvest or store food in barns, and yet God feeds them. And you are worth far more than the birds!",
-       "marker": "[Lk. 12:24] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 12:24] (A)"
       },
       {
        "number": "21",
@@ -2008,10 +1862,7 @@
       {
        "number": "24",
        "text": "The nations of this world run after these things, but your Father knows you need them.",
-       "marker": "[Lk. 12:30] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 12:30] (A)"
       },
       {
        "number": "25",
@@ -2022,10 +1873,7 @@
        "number": "26",
        "text": "Don’t be afraid, little flock, because the Father is pleased to give you the kingdom.”",
        "heading": "The Good Father’s Pleasure in Giving the Kingdom",
-       "marker": "[Lk. 12:32] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 12:32] (A)"
       },
       {
        "number": "27",
@@ -2056,10 +1904,7 @@
       {
        "number": "31",
        "text": "You also must be ready, because the Son of Man will come at an hour you don’t expect.”",
-       "marker": "[Lk. 12:40] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[Lk. 12:40] (A)"
       },
       {
        "number": "32",
@@ -2247,10 +2092,7 @@
       {
        "number": "7",
        "text": "Then shouldn’t this woman, one of Abraham’s descendants, whom the Adversary held captive for eighteen years, be set free from this bondage on the Sabbath day?”",
-       "marker": "[Lk. 13:16] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Lk. 13:16] (A)"
       },
       {
        "number": "8",
@@ -2292,19 +2134,13 @@
       {
        "number": "15",
        "text": "There will be weeping and clenching your teeth in despair when you see all the righteous in the kingdom of God, while you yourselves are shut outside.”",
-       "marker": "[Lk. 13:28] (A)",
-       "tags": [
-        "Doctrine: Incorruption and the Resurrection"
-       ]
+       "marker": "[Lk. 13:28] (A)"
       },
       {
        "number": "16",
        "text": "“When you host a dinner or banquet, don’t invite your friends, your brothers, your relatives, or rich neighbors; otherwise they’ll just invite you back and repay you.",
        "heading": "Inviting the Marginalized to the Good Father’s Feast of Grace",
-       "marker": "[Lk. 14:12] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[Lk. 14:12] (A)"
       },
       {
        "number": "17",
@@ -2371,10 +2207,7 @@
       {
        "number": "28",
        "text": "In the same way, none of you can be my disciple unless you let go of all your possessions.”",
-       "marker": "[Lk. 14:33] (P)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 14:33] (P)"
       }
      ],
      "summary": "29 authentic verses\n25 Attested by patristic source\n4 Unattested–Probable\n41 Verses added by orthodox editors (set aside)\n29 of 70 verses preserved from the canonical Luke 13 + Luke 14\nSpanning 2 canonical chapters",
@@ -2434,10 +2267,7 @@
        "number": "1",
        "text": "“Suppose one of you has a hundred sheep and loses one of them. Wouldn’t you leave the ninety-nine out in the wilderness and go looking for the lost one until you find it?",
        "heading": "The Good Father’s Joy in Grace and Repentance",
-       "marker": "[Lk. 15:4] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Lk. 15:4] (A)"
       },
       {
        "number": "2",
@@ -2447,10 +2277,7 @@
       {
        "number": "3",
        "text": "I tell you, in a similar way there is more joy in heaven over one sinner who repents than over ninety-nine righteous people who have no need to repent!",
-       "marker": "[Lk. 15:7] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Lk. 15:7] (A)"
       },
       {
        "number": "4",
@@ -2460,10 +2287,7 @@
       {
        "number": "5",
        "text": "In the same way, I tell you, there is joy in God’s presence over one wrongdoer who has a change of heart.”",
-       "marker": "[Lk. 15:10] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 15:10] (A)"
       },
       {
        "number": "6",
@@ -2525,10 +2349,7 @@
       {
        "number": "17",
        "text": "No one can serve two Lords. You will hate one and love the other, or you will be loyal to one and despise the other. You cannot serve both God and wealth.”",
-       "marker": "[Lk. 16:13] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Lk. 16:13] (A)"
       },
       {
        "number": "18",
@@ -2545,26 +2366,17 @@
        "number": "20",
        "text": "The Law and the Prophets were in effect until John. Since then, the kingdom of God is being announced, and everyone is pushing to get in.",
        "heading": "The Abolition of the Law and the New Revelation",
-       "marker": "[Lk. 16:16] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 16:16] (A)"
       },
       {
        "number": "21",
        "text": "But it’s easier for heaven and earth to pass away than for even the smallest part of my words to fail.",
-       "marker": "[Lk. 16:17] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 16:17] (A)"
       },
       {
        "number": "22",
        "text": "Whoever divorces his wife and marries another commits adultery, and whoever marries a divorced woman is like an adulterer.”",
-       "marker": "[Lk. 16:18] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[Lk. 16:18] (A)"
       },
       {
        "number": "23",
@@ -2585,34 +2397,22 @@
       {
        "number": "26",
        "text": "The beggar died, and angels carried him to be with Abraham. The rich man also died and was buried.",
-       "marker": "[Lk. 16:22] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 16:22] (A)"
       },
       {
        "number": "27",
        "text": "In the place of the dead, where he was in torment, he looked up and saw Abraham far away, with Lazarus at his side.",
-       "marker": "[Lk. 16:23] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Lk. 16:23] (A)"
       },
       {
        "number": "28",
        "text": "So he called out, ‘Father Abraham, have pity on me and send Lazarus to dip the tip of his finger in water to cool my tongue, because I’m suffering in these flames.’",
-       "marker": "[Lk. 16:24] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Lk. 16:24] (A)"
       },
       {
        "number": "29",
        "text": "But Abraham replied, ‘Child, remember that in your lifetime you had good things, while Lazarus had hardship. Now he is comforted here, and you are in torment.",
-       "marker": "[Lk. 16:25] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 16:25] (A)"
       },
       {
        "number": "30",
@@ -2632,10 +2432,7 @@
       {
        "number": "33",
        "text": "He said to him, ‘They have Moses and the prophets; they should listen to them.’",
-       "marker": "[Lk. 16:29] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Lk. 16:29] (A)"
       },
       {
        "number": "34",
@@ -2730,10 +2527,7 @@
       {
        "number": "4",
        "text": "And if he sins against you seven times in a single day, and seven times turns back to you saying, ‘I’ve changed,’ you must forgive him.”",
-       "marker": "[Lk. 17:4] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 17:4] (A)"
       },
       {
        "number": "5",
@@ -2749,10 +2543,7 @@
       {
        "number": "7",
        "text": "He sent them, saying, “Go and show yourselves to the priests. There were many with leprosy in Israel in the days of the prophet Elisha, and not one of them was cleansed except Naaman the Syrian.” And as they went, they were healed.",
-       "marker": "[Lk. 17:14] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 17:14] (A)"
       },
       {
        "number": "8",
@@ -2876,10 +2667,7 @@
        "number": "31",
        "text": "Jesus called to them and said, “Let the children come to me, because the kingdom of God belongs to those like them.”",
        "heading": "The Kingdom of Grace for the Humble and Trusting",
-       "marker": "[Lk. 18:16] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Lk. 18:16] (A)"
       }
      ],
      "summary": "31 authentic verses\n30 Attested by patristic source\n1 Unattested–Probable\n23 Verses added by orthodox editors (set aside)\n31 of 54 verses preserved from the canonical Luke 17 + Luke 18\nSpanning 2 canonical chapters",
@@ -2954,10 +2742,7 @@
       {
        "number": "2",
        "text": "He replied, “Don’t call me good. Only one is good: the Father.”",
-       "marker": "[Lk. 18:19] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 18:19] (A)"
       },
       {
        "number": "3",
@@ -3054,10 +2839,7 @@
       {
        "number": "19",
        "text": "because the Son of Man came to rescue what was lost.”",
-       "marker": "[Lk. 19:10] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Lk. 19:10] (A)"
       },
       {
        "number": "20",
@@ -3254,10 +3036,7 @@
       {
        "number": "13",
        "text": "He said to them, “Then give to Caesar what belongs to Caesar, and give to God what belongs to God.”",
-       "marker": "[Lk. 20:25] (A)",
-       "tags": [
-        "Doctrine: The World and Political Life"
-       ]
+       "marker": "[Lk. 20:25] (A)"
       },
       {
        "number": "14",
@@ -3288,26 +3067,17 @@
       {
        "number": "19",
        "text": "Jesus replied, “The people of this aeon marry and are married.",
-       "marker": "[Lk. 20:34] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[Lk. 20:34] (A)"
       },
       {
        "number": "20",
        "text": "But those whom the God of that age has considered worthy to take part in the resurrection from the dead neither marry nor are married.",
-       "marker": "[Lk. 20:35] (A)",
-       "tags": [
-        "Doctrine: Incorruption and the Resurrection"
-       ]
+       "marker": "[Lk. 20:35] (A)"
       },
       {
        "number": "21",
        "text": "For they will no longer die because they will be like angels. They will be children of God, having become children of the resurrection.”",
-       "marker": "[Lk. 20:36] (A)",
-       "tags": [
-        "Doctrine: Incorruption and the Resurrection"
-       ]
+       "marker": "[Lk. 20:36] (A)"
       },
       {
        "number": "22",
@@ -3589,19 +3359,13 @@
       {
        "number": "7",
        "text": "He said to them, “I have eagerly desired to eat this Passover meal with you before I suffer.”",
-       "marker": "[Lk. 22:15] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 22:15] (A)"
       },
       {
        "number": "8",
        "text": "He took bread, gave thanks, broke it, and gave it to them, saying, “This is my body, which is given for you.”",
        "heading": "The Dispensation of Grace in Christ’s Blood",
-       "marker": "[Lk. 22:19] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[Lk. 22:19] (A)"
       },
       {
        "number": "9",
@@ -3668,10 +3432,7 @@
        "number": "1",
        "text": "Jesus stepped away from them about the distance of a stone’s throw. He knelt down and prayed.",
        "heading": "Christ’s Prayer and Disciples’ Weakness",
-       "marker": "[Lk. 22:41] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 22:41] (A)"
       },
       {
        "number": "2",
@@ -3692,10 +3453,7 @@
       {
        "number": "5",
        "text": "Jesus said to him, “Judas, are you betraying the Son of Man with a kiss?”",
-       "marker": "[Lk. 22:48] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 22:48] (A)"
       },
       {
        "number": "6",
@@ -3774,10 +3532,7 @@
       {
        "number": "20",
        "text": "They began accusing him: “We found this man misleading the people, opposing the Law and the Prophets, telling them not to pay taxes, turning wives and children away, and claiming to be the Christ, a king.”",
-       "marker": "[Lk. 23:2] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 23:2] (A)"
       },
       {
        "number": "21",
@@ -3787,10 +3542,7 @@
       {
        "number": "22",
        "text": "Pilate said to the chief priests and the crowd, “I find nothing wrong with this man.”",
-       "marker": "[Lk. 23:4] (P)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 23:4] (P)"
       },
       {
        "number": "23",
@@ -3827,10 +3579,7 @@
       {
        "number": "29",
        "text": "He released the man who had been thrown into prison for insurrection and murder, the one they asked for, and he handed Jesus over to their will.",
-       "marker": "[Lk. 23:25] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 23:25] (A)"
       },
       {
        "number": "30",
@@ -3847,19 +3596,13 @@
        "number": "32",
        "text": "Jesus said, “Father, forgive them, for they don’t know what they’re doing.”",
        "heading": "Christ’s Forgiveness: The Essence of Grace",
-       "marker": "[Lk. 23:34] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Lk. 23:34] (A)"
       },
       {
        "number": "33",
        "text": "Around the sixth hour, darkness covered the whole land until the ninth hour.",
        "heading": "Cosmic Signs of the Creator’s Defeat",
-       "marker": "[Lk. 23:44] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 23:44] (A)"
       },
       {
        "number": "34",
@@ -3870,10 +3613,7 @@
        "number": "35",
        "text": "Jesus cried out with a loud voice, “Father, I entrust my spirit into your hands!” After saying this, he breathed his last.",
        "heading": "Christ’s Surrender to the Good Father",
-       "marker": "[Lk. 23:46] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Lk. 23:46] (A)"
       }
      ],
      "summary": "35 authentic verses\n23 Attested by patristic source\n12 Unattested–Probable\n42 Verses added by orthodox editors (set aside)\n35 of 77 verses preserved from the canonical Luke 22 + Luke 23\nSpanning 2 canonical chapters",
@@ -3953,34 +3693,22 @@
        "number": "1",
        "text": "A man named Joseph was there, a member of the council, a good and righteous man,",
        "heading": "The Burial and Sabbath Observance",
-       "marker": "[Lk. 23:50] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 23:50] (A)"
       },
       {
        "number": "2",
        "text": "who had not agreed with the council or their decision. He was from Arimathea, a town of the Jews, and he was waiting for the kingdom of God.",
-       "marker": "[Lk. 23:51] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 23:51] (A)"
       },
       {
        "number": "3",
        "text": "He went to Pilate and asked for Jesus’ body.",
-       "marker": "[Lk. 23:52] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 23:52] (A)"
       },
       {
        "number": "4",
        "text": "After taking it down, he wrapped it in linen and placed it in a tomb cut out of rock, where no one had yet been laid.",
-       "marker": "[Lk. 23:53] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 23:53] (A)"
       },
       {
        "number": "5",
@@ -4104,10 +3832,7 @@
        "number": "28",
        "text": "Startled and afraid, they thought they were seeing a ghost.",
        "heading": "Dispelling Doubt: The Reality of Christ’s Awakened Form",
-       "marker": "[Lk. 24:37] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 24:37] (A)"
       },
       {
        "number": "29",
@@ -4117,34 +3842,22 @@
       {
        "number": "30",
        "text": "Look at my hands and my feet. It’s really me. A spirit doesn’t have bones, as you see I have.”",
-       "marker": "[Lk. 24:39] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 24:39] (A)"
       },
       {
        "number": "31",
        "text": "While they were still disbelieving for joy and were amazed, he asked them, “Do you have anything here to eat?”",
-       "marker": "[Lk. 24:41] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 24:41] (A)"
       },
       {
        "number": "32",
        "text": "They gave him a piece of broiled fish.",
-       "marker": "[Lk. 24:42] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 24:42] (A)"
       },
       {
        "number": "33",
        "text": "He took it and ate it in front of them.",
-       "marker": "[Lk. 24:43] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Lk. 24:43] (A)"
       },
       {
        "number": "34",
@@ -4155,10 +3868,7 @@
       {
        "number": "35",
        "text": "“Go and proclaim this to all peoples.”",
-       "marker": "[Lk. 24:47] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Lk. 24:47] (A)"
       }
      ],
      "summary": "35 authentic verses\n29 Attested by patristic source\n6 Unattested–Probable\n28 Verses added by orthodox editors (set aside)\n35 of 63 verses preserved from the canonical Luke 23 + Luke 24\nSpanning 2 canonical chapters",

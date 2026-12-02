@@ -62,6 +62,7 @@ Files must be UTF-8 JSON. Comments and trailing commas are tolerated.
 | `abbreviation` | no | Short form, e.g. `WEB`. |
 | `language` | no | Language code, e.g. `en`, `grc`, `he`. |
 | `edition`, `description`, `source` | no | Shown in the Library. |
+| `revision` | no | A whole number for the version of the content (1 if absent). Used for the built-in texts: when an app update ships a higher revision, the installed copy's text is replaced in place, keeping annotations, its name and its place in the library. |
 
 `format` and `formatVersion` identify the file; they are optional when importing. (The
 identifier `canon-collection` dates from the app's first name and is kept for compatibility.)
@@ -104,7 +105,7 @@ identifier `canon-collection` dates from the app's first name and is kept for co
 | `text` | **yes** | The verse text, exactly as it should be read. For poetry, put each line on its own line using `\n`; the app indents continuation lines and wraps long lines neatly. |
 | `heading` | no | A section heading printed before this verse. |
 | `marker` | no | A short apparatus printed after the verse in small type, e.g. a cross-reference `"[Lk. 3:1] (A)"`. Not part of the verse text (not copied, not searched). Can be hidden in Settings. |
-| `tags` | no | List of short lines printed under the verse in small italics, e.g. `["Doctrine: …"]`. Can be hidden in Settings. |
+| `tags` | no | List of short lines printed under the verse in small italics, e.g. `["See also the Introduction"]`. Can be hidden in Settings. |
 
 ---
 

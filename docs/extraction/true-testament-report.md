@@ -1,7 +1,7 @@
 # True Testament extraction report
 
 - Books: 11; chapters: 88; verses: 1521 (expected 1521); lettered sub-verses: 46
-- Section headings: 361; doctrine marks: 309; commentary notes: 538
+- Section headings: 361; doctrine marks (recognised, not exported): 309; commentary notes: 538
 - Problems: 0
 
 ## Problems

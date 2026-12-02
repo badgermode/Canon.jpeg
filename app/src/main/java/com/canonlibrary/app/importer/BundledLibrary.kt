@@ -11,7 +11,8 @@ import kotlinx.coroutines.withContext
  * The texts shipped inside the APK (the JSON files in app/src/main/assets/library), produced
  * from the supplied PDFs by tools/pdf-extraction. Each bundled text is installed
  * once, on first launch; if the user later removes one it is not silently put
- * back, but the Library screen offers to reinstall it.
+ * back, but the Library screen offers to reinstall it. A file whose "revision" is
+ * higher than the installed copy's replaces that copy's text in place.
  */
 class BundledLibrary(
     private val context: Context,
@@ -44,6 +45,7 @@ class BundledLibrary(
             if (id in offered) continue
             if (id !in installedUids) {
                 writer.write(parsed, SourceType.BUNDLED, parsed.meta.source, preferredUid = id)
+                settings.setBundledRevision(id, parsed.meta.revision ?: 1)
                 installed++
             }
             settings.markBundledOffered(id)
@@ -53,7 +55,35 @@ class BundledLibrary(
 
     suspend fun install(asset: String) = withContext(Dispatchers.IO) {
         val parsed = read(asset)
-        writer.write(parsed, SourceType.BUNDLED, parsed.meta.source, preferredUid = parsed.meta.id)
+        val saved = writer.write(parsed, SourceType.BUNDLED, parsed.meta.source, preferredUid = parsed.meta.id)
+        if (saved.uid == parsed.meta.id) settings.setBundledRevision(saved.uid, parsed.meta.revision ?: 1)
+        saved
+    }
+
+    /**
+     * Brings installed built-in texts up to date when this version of the app ships a newer
+     * revision of them (1.3.1, for example, leaves out the True Testament's "Doctrine:" lines,
+     * which point into a part of the book the app does not include). The text is replaced in
+     * place, so bookmarks, notes, highlights, the reading position, the name the user gave it and
+     * its place in the library are all kept. Texts the user imported are never touched.
+     * Returns the names of the texts that were updated.
+     */
+    suspend fun refreshChanged(): List<String> = withContext(Dispatchers.IO) {
+        val installed = settings.bundledRevisions()
+        val updated = ArrayList<String>()
+        for (asset in assetNames()) {
+            val meta = header(asset) ?: read(asset).meta
+            val id = meta.id ?: continue
+            val revision = meta.revision ?: 1
+            if (revision <= (installed[id] ?: 1)) continue
+            val existing = db.libraryDao().getCollectionByUid(id)
+            if (existing != null && existing.sourceType == SourceType.BUNDLED) {
+                writer.replaceContent(existing, read(asset))
+                updated += existing.name
+            }
+            settings.setBundledRevision(id, revision)
+        }
+        updated
     }
 
     private fun assetNames(): List<String> =

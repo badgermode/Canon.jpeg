@@ -48,6 +48,7 @@ object JsonImporter {
             edition = collObj?.str("edition") ?: obj.str("edition"),
             description = collObj?.str("description") ?: obj.str("description"),
             source = collObj?.str("source") ?: obj.str("source"),
+            revision = collObj?.int("revision"),
         )
 
         val books = when {
@@ -100,6 +101,7 @@ object JsonImporter {
             edition = obj.str("edition"),
             description = obj.str("description"),
             source = obj.str("source"),
+            revision = obj.int("revision"),
         )
     }
 

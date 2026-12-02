@@ -73,6 +73,7 @@ class AppContainer(
             try {
                 reindexSearchIfNeeded()
                 bundled.installNew()
+                bundled.refreshChanged()
                 retireReplacedBuiltIns()
                 ensureCurrentCollection()
             } catch (e: Exception) {

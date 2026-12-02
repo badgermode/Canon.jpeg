@@ -78,8 +78,10 @@ They are installed on first launch and are ready immediately.
 Evangelion and Letters are separate collections, so each can be chosen, searched,
 drawn from for a random verse and used for the widget on its own. Both keep the
 edition's section headings, the Orthodox cross-reference and attestation mark printed
-with each verse (e.g. `[Lk. 3:1] (A)`), doctrine marks, book and chapter introductions,
-chapter summaries and the verse commentary. The Greek printed in the PDF is not included.
+with each verse (e.g. `[Lk. 3:1] (A)`), book and chapter introductions, chapter summaries
+and the verse commentary. The Greek printed in the PDF is not included, and neither are the
+"Doctrine:" lines printed under some verses: they refer to the book's "Doctrines of the
+True Testament" section, which the app does not include.
 
 The New Testament (BSB) is the Berean Standard Bible exactly as printed from Matthew 1:1
 to Revelation 22:21; nothing before Matthew or after Revelation was taken. Its section
@@ -104,10 +106,10 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.0.apk`](apk/Gospel-1.3.0.apk)**
+A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.1.apk`](apk/Gospel-1.3.1.apk)**
 (or build your own — see below). Android 8.0 or newer is required.
 
-1. **Get the APK onto the phone** — either open `apk/Gospel-1.3.0.apk` on GitHub in the
+1. **Get the APK onto the phone** — either open `apk/Gospel-1.3.1.apk` on GitHub in the
    phone's browser and tap the download button, or download it on a computer and copy
    it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
@@ -121,6 +123,11 @@ A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.0.apk`](apk/
 
 To add the widget: long-press an empty part of the home screen → **Widgets** →
 **Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
+
+**Updating from version 1.3.0**: install the new APK over the old one. On first start,
+Evangelion and Letters are corrected in place (the "Doctrine:" lines under 309 verses are
+removed); your bookmarks, notes, highlights, reading position, the names you gave the texts
+and your library order are all kept.
 
 **Updating from version 1.2.0**: install the new APK over the old one. The database is
 upgraded in place on first start: every text, bookmark, note and highlight is kept, your

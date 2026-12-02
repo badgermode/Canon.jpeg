@@ -8,7 +8,8 @@
   "language": "en",
   "edition": "True Testament, Seventh Edition (v7.6)",
   "description": "The ten letters of Paul (the Apostolikon), from True Testament: The Restored Marcionite Canon, by W. C. Muenchow IV. Seventh Edition, v7.6. © 2026 True Testament Publishing. Licensed CC BY-NC-ND 4.0. truetestament.org",
-  "source": "true-testament-v7.6-print-with-greek.pdf"
+  "source": "true-testament-v7.6-print-with-greek.pdf",
+  "revision": 2
  },
  "books": [
   {
@@ -24,67 +25,43 @@
        "number": "1",
        "text": "Paul, an apostle, not sent from men nor through the agency of man, but through Christ Jesus, who awakened himself from the dead,",
        "heading": "Apostolic Authority and the Good Father’s Grace",
-       "marker": "[Gal. 1:1] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 1:1] (A)"
       },
       {
        "number": "2",
        "text": "and all the brothers and sisters with me, to the assemblies of Galatia.",
-       "marker": "[Gal. 1:2] (P)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Gal. 1:2] (P)"
       },
       {
        "number": "3",
        "text": "Grace to you and peace from God our Father and the Lord Jesus,",
-       "marker": "[Gal. 1:3] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Gal. 1:3] (A)"
       },
       {
        "number": "4",
        "text": "who gave himself for our sins so that he might deliver us from the present evil aeon according to the will of God the Father.",
-       "marker": "[Gal. 1:4] (P)",
-       "tags": [
-        "Doctrine: Rescued, Not Saved"
-       ]
+       "marker": "[Gal. 1:4] (P)"
       },
       {
        "number": "5",
        "text": "I am astonished that you are so quickly turning from the one who called you by grace to a different message.",
        "heading": "Warning Against Perverting the Message of Grace",
-       "marker": "[Gal. 1:6] (A)",
-       "tags": [
-        "Doctrine: Rupture: Christ's Sudden Descent"
-       ]
+       "marker": "[Gal. 1:6] (A)"
       },
       {
        "number": "6",
        "text": "There is no other according to my Evangelion, except that some are disturbing you and wish to change it into a different message of Christ.",
-       "marker": "[Gal. 1:7] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 1:7] (A)"
       },
       {
        "number": "7",
        "text": "Even if we or an angel from heaven should proclaim a message contrary to what we proclaimed to you, let him be condemned.",
-       "marker": "[Gal. 1:8] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 1:8] (A)"
       },
       {
        "number": "8",
        "text": "As I have said before, I say again: if anyone proclaims a message contrary to what you received, let him be condemned.",
-       "marker": "[Gal. 1:9] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 1:9] (A)"
       },
       {
        "number": "9",
@@ -95,18 +72,12 @@
        "number": "10",
        "text": "I make known to you, brothers and sisters, that the Evangelion proclaimed by me is not according to man.",
        "heading": "Christ’s Revelation: A Message Apart from Human Tradition",
-       "marker": "[Gal. 1:11] (P)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 1:11] (P)"
       },
       {
        "number": "11",
        "text": "For I neither received it from man nor was I taught it, but I received it through a revelation of Christ Jesus.",
-       "marker": "[Gal. 1:12] (P)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 1:12] (P)"
       },
       {
        "number": "12",
@@ -121,18 +92,12 @@
       {
        "number": "14",
        "text": "But when God, who set me apart from birth and called me through his grace, was pleased",
-       "marker": "[Gal. 1:15] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Gal. 1:15] (A)"
       },
       {
        "number": "15",
        "text": "to reveal his Son in me so that I might proclaim him among the nations, I did not immediately consult flesh and blood,",
-       "marker": "[Gal. 1:16] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Gal. 1:16] (A)"
       },
       {
        "number": "16",
@@ -187,59 +152,38 @@
        "number": "1",
        "text": "Then after an interval of fourteen years I went up to Jerusalem with Barnabas, taking Titus also.",
        "heading": "Upholding the Purity of Grace Against Legalism",
-       "marker": "[Gal. 2:1] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 2:1] (A)"
       },
       {
        "number": "2",
        "text": "It was because of a revelation that I went up, and I set before them the Evangelion that I proclaim among the nations, but I did so privately to those of reputation, lest perhaps I had run, or should be running, in vain.",
-       "marker": "[Gal. 2:2] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 2:2] (A)"
       },
       {
        "number": "3",
        "text": "But not even Titus, who was with me, though a Greek, was compelled to be circumcised.",
-       "marker": "[Gal. 2:3] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 2:3] (A)"
       },
       {
        "number": "4",
        "text": "It was because of false brothers who came in secretly to spy on the freedom we have in Christ, in order to enslave us.",
-       "marker": "[Gal. 2:4] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 2:4] (A)"
       },
       {
        "number": "5",
        "text": "But we did not yield in submission for an hour, so that the truth of the Evangelion might remain with you.",
-       "marker": "[Gal. 2:5] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 2:5] (A)"
       },
       {
        "number": "6",
        "text": "But from those who were of high reputation, what they were makes no difference to me; God shows no partiality. Those of reputation contributed nothing to me.",
        "heading": "The Good Father’s Impartial Grace and Apostolic Recognition",
-       "marker": "[Gal. 2:6] (P)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 2:6] (P)"
       },
       {
        "number": "7",
        "text": "Recognizing the grace that had been given to me, Peter and James and John, who were regarded as pillars, gave to me the right hand of fellowship, that I should go to the nations and they to the circumcised.",
-       "marker": "[Gal. 2:9] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 2:9] (A)"
       },
       {
        "number": "8",
@@ -250,18 +194,12 @@
        "number": "9",
        "text": "But when Peter came to Antioch, I opposed him to his face, because he stood condemned.",
        "heading": "Confronting Hypocrisy and the Abandonment of Grace",
-       "marker": "[Gal. 2:11] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 2:11] (A)"
       },
       {
        "number": "10",
        "text": "For before certain men came from James, he used to eat with the nations; but when they came, he withdrew and separated himself, fearing those of the circumcision.",
-       "marker": "[Gal. 2:12] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 2:12] (A)"
       },
       {
        "number": "11",
@@ -383,35 +321,23 @@
        "number": "6",
        "text": "For whoever is under Law is under a curse.",
        "heading": "The Curse of the Creator’s Law",
-       "marker": "[Gal. 3:10] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 3:10] (A)"
       },
       {
        "number": "7",
        "text": "Learn that the vindicated will live by faith.",
-       "marker": "[Gal. 3:11] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 3:11] (A)"
       },
       {
        "number": "8",
        "text": "But the one who does these things will live by them.",
-       "marker": "[Gal. 3:12] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 3:12] (A)"
       },
       {
        "number": "9",
        "text": "Christ purchased us from the curse of Law by becoming a curse for us, for it is written: “Cursed is everyone who hangs on a tree.”",
        "heading": "Christ’s Redemption from the Law’s Curse",
-       "marker": "[Gal. 3:13] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Gal. 3:13] (A)"
       },
       {
        "number": "10",
@@ -421,10 +347,7 @@
       {
        "number": "12",
        "text": "But the Law has shut up all under sin, so that the promise by faith in Jesus Christ might be given to those who believe.",
-       "marker": "[Gal. 3:22] (P)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Gal. 3:22] (P)"
       },
       {
        "number": "13",
@@ -435,10 +358,7 @@
       {
        "number": "14",
        "text": "There is no Jew or Greek, no slave or free, no male or female, for all of you are one in Christ Jesus.",
-       "marker": "[Gal. 3:28] (P)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[Gal. 3:28] (P)"
       }
      ],
      "summary": "13 authentic verses\n6 Attested by patristic source\n7 Unattested–Probable\n16 Verses added by orthodox editors (set aside)\n13 of 29 verses preserved from the canonical Galatians 3",
@@ -488,75 +408,48 @@
        "number": "1",
        "text": "Now I say that as long as the heir is a child, he is no different from a slave, though he is lord of all,",
        "heading": "Liberation from the Creator’s Law Through Adoption by the Good Father",
-       "marker": "[Gal. 4:1] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Gal. 4:1] (P)"
       },
       {
        "number": "2",
        "text": "but he is under guardians and stewards until the time appointed by the father.",
-       "marker": "[Gal. 4:2] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Gal. 4:2] (P)"
       },
       {
        "number": "3",
        "text": "I still say, speaking in human terms, that while we were children, we were enslaved under the elements of the world.",
-       "marker": "[Gal. 4:3] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Gal. 4:3] (A)"
       },
       {
        "number": "4",
        "text": "But when the time was fulfilled, God sent forth his Son,",
-       "marker": "[Gal. 4:4] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Gal. 4:4] (A)"
       },
       {
        "number": "5",
        "text": "so that he might purchase those under Law, that we might receive adoption.",
-       "marker": "[Gal. 4:5] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Gal. 4:5] (A)"
       },
       {
        "number": "6",
        "text": "Because you are God’s children, he has sent his Spirit into our hearts, crying, “Abba, Father.”",
-       "marker": "[Gal. 4:6] (A)",
-       "tags": [
-        "Doctrine: Possessed: The Spirit and Adoption"
-       ]
+       "marker": "[Gal. 4:6] (A)"
       },
       {
        "number": "7",
        "text": "Therefore you are no longer a slave but a child, and if a child, then also an heir through God.",
-       "marker": "[Gal. 4:7] (P)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 4:7] (P)"
       },
       {
        "number": "8",
        "text": "Formerly, when you did not know God, you were enslaved to those who are gods by nature.",
        "heading": "A Warning Against Returning to the Bondage of the Creator’s Elements",
-       "marker": "[Gal. 4:8] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Gal. 4:8] (A)"
       },
       {
        "number": "9",
        "text": "But now, having come to know God, or rather to be known by God, how do you turn again to the weak and poor elements, to which you want to be enslaved once more?",
-       "marker": "[Gal. 4:9] (A)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Gal. 4:9] (A)"
       },
       {
        "number": "10",
@@ -592,10 +485,7 @@
       {
        "number": "16",
        "text": "These things are spoken allegorically, for they are two revelations: one from Mount Sinai, for the synagogue of the Jews according to the Law, bearing children for slavery.",
-       "marker": "[Gal. 4:24] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 4:24] (A)"
       },
       {
        "number": "17",
@@ -675,10 +565,7 @@
        "number": "1",
        "text": "Stand firm, then, in the freedom with which Christ freed us, and do not again submit to the yoke of slavery.",
        "heading": "Freedom in Christ: A Rejection of Legalism",
-       "marker": "[Gal. 5:1] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Gal. 5:1] (A)"
       },
       {
        "number": "2",
@@ -688,18 +575,12 @@
       {
        "number": "3",
        "text": "And I testify again that a circumcised person is obligated to fulfill the whole Law.",
-       "marker": "[Gal. 5:3] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 5:3] (A)"
       },
       {
        "number": "4",
        "text": "You who seek to be justified in Law have been severed from Christ; you have fallen from grace.",
-       "marker": "[Gal. 5:4] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Gal. 5:4] (P)"
       },
       {
        "number": "5",
@@ -725,10 +606,7 @@
       {
        "number": "9",
        "text": "A little leaven spoils the whole lump.",
-       "marker": "[Gal. 5:9] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 5:9] (A)"
       },
       {
        "number": "10",
@@ -754,10 +632,7 @@
       {
        "number": "14",
        "text": "For the whole Law has been fulfilled in you: “You shall love your neighbor as yourself.”",
-       "marker": "[Gal. 5:14] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Gal. 5:14] (A)"
       },
       {
        "number": "15",
@@ -773,10 +648,7 @@
       {
        "number": "17",
        "text": "For the flesh desires against the Spirit, and the Spirit against the flesh; for these are opposed to one another, so that you may not do what you wish.",
-       "marker": "[Gal. 5:17] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Gal. 5:17] (P)"
       },
       {
        "number": "18",
@@ -786,10 +658,7 @@
       {
        "number": "19",
        "text": "Now the works of the flesh are evident: immorality, impurity, sensuality,",
-       "marker": "[Gal. 5:19] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 5:19] (A)"
       },
       {
        "number": "20",
@@ -799,10 +668,7 @@
       {
        "number": "21",
        "text": "envy, drunkenness, carousing. I tell you beforehand, as I also said before, that those who practice such things will not inherit the kingdom of God.",
-       "marker": "[Gal. 5:21] (A)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Gal. 5:21] (A)"
       },
       {
        "number": "22",
@@ -909,10 +775,7 @@
        "number": "6",
        "text": "The one who is taught the word is to share all good things with the one who teaches.",
        "heading": "Sowing to the Spirit, Reaping Life",
-       "marker": "[Gal. 6:6] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[Gal. 6:6] (A)"
       },
       {
        "number": "7",
@@ -958,10 +821,7 @@
       {
        "number": "15",
        "text": "For neither circumcision nor uncircumcision is anything, but a new creation.",
-       "marker": "[Gal. 6:15] (P)",
-       "tags": [
-        "Doctrine: The Two Aeons"
-       ]
+       "marker": "[Gal. 6:15] (P)"
       },
       {
        "number": "16",
@@ -1116,19 +976,13 @@
       {
        "number": "17",
        "text": "For Christ did not send me to immerse but to proclaim the Evangelion, not in clever speech, so that the stake of Christ not be emptied.",
-       "marker": "[1 Cor. 1:17] (P)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 1:17] (P)"
       },
       {
        "number": "18",
        "text": "For the message about the stake is foolishness to those who are perishing, but to those who are being rescued it is the power and wisdom of God.",
        "heading": "The Message of the Stake: Foolishness to the World, Power to the Rescued",
-       "marker": "[1 Cor. 1:18] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[1 Cor. 1:18] (A)"
       },
       {
        "number": "19",
@@ -1169,10 +1023,7 @@
        "number": "26",
        "text": "Look at your calling, brothers and sisters: not many were wise by flesh, not many mighty, not many noble.",
        "heading": "The Good Father Chooses the Weak to Shame the World’s Wisdom",
-       "marker": "[1 Cor. 1:26] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[1 Cor. 1:26] (P)"
       },
       {
        "number": "27",
@@ -1187,10 +1038,7 @@
       {
        "number": "29",
        "text": "so that no one may boast.",
-       "marker": "[1 Cor. 1:29] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[1 Cor. 1:29] (A)"
       },
       {
        "number": "30",
@@ -1286,43 +1134,28 @@
        "number": "6",
        "text": "Yet we speak wisdom among the mature, a wisdom not of this aeon, nor of the rulers of this aeon, who are being nullified.",
        "heading": "The Hidden Wisdom of the Good Father Revealed",
-       "marker": "[1 Cor. 2:6] (A)",
-       "tags": [
-        "Doctrine: Rulers, Powers and the Elements"
-       ]
+       "marker": "[1 Cor. 2:6] (A)"
       },
       {
        "number": "7",
        "text": "But we speak the wisdom of God in a mystery, hidden, which God predetermined before the aeons for our glory.",
-       "marker": "[1 Cor. 2:7] (A)",
-       "tags": [
-        "Doctrine: The Two Aeons"
-       ]
+       "marker": "[1 Cor. 2:7] (A)"
       },
       {
        "number": "8",
        "text": "None of the rulers of this aeon understood it; for if they had, they would never have staked the Lord of glory.",
-       "marker": "[1 Cor. 2:8] (A)",
-       "tags": [
-        "Doctrine: Rulers, Powers and the Elements"
-       ]
+       "marker": "[1 Cor. 2:8] (A)"
       },
       {
        "number": "9",
        "text": "As it is written: “Things that eye has not seen and ear has not heard, and that have not entered into the heart of man, are what God prepared for those who love him.”",
-       "marker": "[1 Cor. 2:9] (P)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[1 Cor. 2:9] (P)"
       },
       {
        "number": "10",
        "text": "For to us God revealed them through the Spirit, for the Spirit searches all things, even the depths of God.",
        "heading": "Spiritual Discernment of the Good Father’s Gifts",
-       "marker": "[1 Cor. 2:10] (P)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[1 Cor. 2:10] (P)"
       },
       {
        "number": "11",
@@ -1465,26 +1298,17 @@
       {
        "number": "13",
        "text": "the work of each will become manifest, for the day will disclose it, because it is revealed by fire, and the fire will test the quality of each one’s work.",
-       "marker": "[1 Cor. 3:13] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[1 Cor. 3:13] (A)"
       },
       {
        "number": "14",
        "text": "If the work that someone built remains, he will receive a reward.",
-       "marker": "[1 Cor. 3:14] (A)",
-       "tags": [
-        "Doctrine: The Two Aeons"
-       ]
+       "marker": "[1 Cor. 3:14] (A)"
       },
       {
        "number": "15",
        "text": "If anyone’s work is burned, he will suffer loss, but he himself will be rescued, yet so as through fire.",
-       "marker": "[1 Cor. 3:15] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[1 Cor. 3:15] (A)"
       },
       {
        "number": "16",
@@ -1665,10 +1489,7 @@
       {
        "number": "5",
        "text": "I have handed such a one over to Satan for the destruction of the flesh, so that his spirit may be rescued on the day of the Lord.",
-       "marker": "[1 Cor. 5:5] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 5:5] (A)"
       },
       {
        "number": "6",
@@ -1679,10 +1500,7 @@
       {
        "number": "7",
        "text": "Clean out the old leaven, that you may be a new lump, since you are unleavened. For Christ our Passover was sacrificed.",
-       "marker": "[1 Cor. 5:7] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 5:7] (A)"
       },
       {
        "number": "8",
@@ -1779,10 +1597,7 @@
       {
        "number": "7",
        "text": "Already it is a defeat that you have lawsuits among yourselves. Why not rather be wronged? Why not rather be defrauded?",
-       "marker": "[1 Cor. 6:7] (P)",
-       "tags": [
-        "Doctrine: The World and Political Life"
-       ]
+       "marker": "[1 Cor. 6:7] (P)"
       },
       {
        "number": "8",
@@ -1793,10 +1608,7 @@
        "number": "9",
        "text": "Do you not know that the unrighteous will not inherit the kingdom of God? Do not be deceived; neither the immoral, nor idolaters, nor adulterers, nor sexual perverts,",
        "heading": "Liberation from the Creator’s Sinful Ways Through Christ’s Grace",
-       "marker": "[1 Cor. 6:9] (P)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[1 Cor. 6:9] (P)"
       },
       {
        "number": "10",
@@ -1853,10 +1665,7 @@
       {
        "number": "20",
        "text": "For you were purchased with a price; therefore glorify and exalt God in your body.",
-       "marker": "[1 Cor. 6:20] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[1 Cor. 6:20] (A)"
       }
      ],
      "summary": "20 authentic verses\n6 Attested by patristic source\n14 Unattested–Probable\n20 of 20 verses preserved from the canonical 1 Corinthians",
@@ -1911,10 +1720,7 @@
       {
        "number": "2",
        "text": "Yet because of immorality, let each man have his own wife, and each woman her own husband.",
-       "marker": "[1 Cor. 7:2] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:2] (A)"
       },
       {
        "number": "2a",
@@ -1924,18 +1730,12 @@
       {
        "number": "3",
        "text": "What I say is permission, not command.",
-       "marker": "[1 Cor. 7:6] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:6] (A)"
       },
       {
        "number": "4",
        "text": "I wish all men were as I am; but each has his own gift from God, one in this way and another in that.",
-       "marker": "[1 Cor. 7:7] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:7] (A)"
       },
       {
        "number": "5",
@@ -1946,18 +1746,12 @@
       {
        "number": "6",
        "text": "But if they cannot master themselves, let them marry, for it is better to marry than to burn with desire.",
-       "marker": "[1 Cor. 7:9] (P)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 7:9] (P)"
       },
       {
        "number": "7",
        "text": "To the married I give this command, not I but the Lord: that a wife not leave her husband",
-       "marker": "[1 Cor. 7:10] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:10] (A)"
       },
       {
        "number": "7a",
@@ -1983,10 +1777,7 @@
       {
        "number": "11",
        "text": "If you marry, you do not sin, and if a virgin marries, she does not sin; yet such will have trouble in this life, and I would spare you.",
-       "marker": "[1 Cor. 7:28] (P)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:28] (P)"
       },
       {
        "number": "12",
@@ -2029,10 +1820,7 @@
        "number": "19",
        "text": "A wife is bound while her husband lives; but if he dies, she is free to join whom she wishes, only in the Lord.",
        "heading": "Freedom in Christ Beyond Earthly Bonds",
-       "marker": "[1 Cor. 7:39] (A)",
-       "tags": [
-        "Doctrine: Marriage, Family and the Body"
-       ]
+       "marker": "[1 Cor. 7:39] (A)"
       },
       {
        "number": "20",
@@ -2092,26 +1880,17 @@
        "number": "1",
        "text": "We know that an idol is nothing in the world, and that there is no God except one.",
        "heading": "The Singular Good Father and Christ’s Universal Grace",
-       "marker": "[1 Cor. 8:4] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[1 Cor. 8:4] (A)"
       },
       {
        "number": "2",
        "text": "For even if there are so-called gods in the heavens and on the earth, indeed many gods and many lords,",
-       "marker": "[1 Cor. 8:5] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[1 Cor. 8:5] (A)"
       },
       {
        "number": "3",
        "text": "yet for us there is one God, the Father, from whom are all things and for whom we are, and one Lord Jesus Christ, through whom are all things and through whom we are.",
-       "marker": "[1 Cor. 8:6] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[1 Cor. 8:6] (A)"
       },
       {
        "number": "4",
@@ -2264,10 +2043,7 @@
       {
        "number": "2",
        "text": "and all were immersed into Moses in the cloud and in the sea.",
-       "marker": "[1 Cor. 10:2] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 10:2] (A)"
       },
       {
        "number": "3",
@@ -2314,10 +2090,7 @@
        "number": "10",
        "text": "The cup of blessing that we bless, is it not a sharing of the blood of the Lord? The loaf of bread that we break, is it not a sharing of the body of the Lord?",
        "heading": "The Communion of Grace Versus Demonic Offerings",
-       "marker": "[1 Cor. 10:16] (P)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 10:16] (P)"
       },
       {
        "number": "11",
@@ -2419,10 +2192,7 @@
       {
        "number": "3",
        "text": "But any woman who prays or prophesies with her head uncovered dishonors her head: it is the exact same as having her head shaved.",
-       "marker": "[1 Cor. 11:5] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 11:5] (A)"
       },
       {
        "number": "4",
@@ -2499,18 +2269,12 @@
       {
        "number": "18",
        "text": "and after giving thanks broke it and said, “This is my body for you; do this in my remembrance.”",
-       "marker": "[1 Cor. 11:24] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 11:24] (A)"
       },
       {
        "number": "19",
        "text": "Likewise after the meal he took the cup, saying, “This cup is the new covenant in my blood; do this whenever you drink in my remembrance.”",
-       "marker": "[1 Cor. 11:25] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 11:25] (A)"
       },
       {
        "number": "19a",
@@ -2531,10 +2295,7 @@
        "number": "20",
        "text": "For the one who eats and drinks without discerning the body brings judgment upon himself.",
        "heading": "Discerning the Body of Christ: Judgment and Discipline for Spiritual Growth",
-       "marker": "[1 Cor. 11:29] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 11:29] (A)"
       },
       {
        "number": "21",
@@ -2549,10 +2310,7 @@
       {
        "number": "23",
        "text": "But when we are judged, we are disciplined by the Lord so that we may not be condemned with the world.",
-       "marker": "[1 Cor. 11:32] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[1 Cor. 11:32] (A)"
       },
       {
        "number": "23a",
@@ -2688,10 +2446,7 @@
       {
        "number": "12",
        "text": "But now God has set the members, each one of them, in the body, just as he willed.",
-       "marker": "[1 Cor. 12:18] (P)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 12:18] (P)"
       },
       {
        "number": "13",
@@ -2743,10 +2498,7 @@
        "number": "22",
        "text": "And the Lord has set in the assembly: first apostles, second prophets, third teachers, then powers, then gifts of healings, helps, guidances, kinds of tongues.",
        "heading": "The Good Father’s Order and the Pursuit of Greater Grace",
-       "marker": "[1 Cor. 12:28] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 12:28] (A)"
       },
       {
        "number": "23",
@@ -2862,10 +2614,7 @@
       {
        "number": "3",
        "text": "In the Law it is written: “By other lips and by the tongues of foreigners I will speak to this people, and even so they will not listen to me, says the Lord.”",
-       "marker": "[1 Cor. 14:21] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 14:21] (A)"
       },
       {
        "number": "4",
@@ -2990,34 +2739,22 @@
        "number": "1",
        "text": "Now I make known to you, brothers, the Evangelion which I proclaimed to you, which you also received, in which you also stand,",
        "heading": "The Evangelion of Christ’s Resurrection and Paul’s Grace-Given Apostleship",
-       "marker": "[1 Cor. 15:1] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 15:1] (A)"
       },
       {
        "number": "2",
        "text": "and through which you are being rescued, if you hold firmly to the word I proclaimed to you, unless you believed in vain.",
-       "marker": "[1 Cor. 15:2] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[1 Cor. 15:2] (P)"
       },
       {
        "number": "3",
        "text": "For I handed on to you first of all that Christ died for our sins,",
-       "marker": "[1 Cor. 15:3] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[1 Cor. 15:3] (A)"
       },
       {
        "number": "4",
        "text": "that he was buried and was raised on the third day.",
-       "marker": "[1 Cor. 15:4] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[1 Cor. 15:4] (A)"
       },
       {
        "number": "5",
@@ -3073,10 +2810,7 @@
       {
        "number": "15",
        "text": "Then also those who have fallen asleep in Christ have perished.",
-       "marker": "[1 Cor. 15:18] (P)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[1 Cor. 15:18] (P)"
       },
       {
        "number": "16",
@@ -3097,10 +2831,7 @@
       {
        "number": "19",
        "text": "For just as in Adam all die, so also in Christ all will be made alive:",
-       "marker": "[1 Cor. 15:22] (A)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[1 Cor. 15:22] (A)"
       },
       {
        "number": "19a",
@@ -3115,10 +2846,7 @@
       {
        "number": "20",
        "text": "For he must reign until he has put his enemies under his feet.",
-       "marker": "[1 Cor. 15:25] (A)",
-       "tags": [
-        "Doctrine: The Two Aeons"
-       ]
+       "marker": "[1 Cor. 15:25] (A)"
       },
       {
        "number": "21",
@@ -3165,10 +2893,7 @@
       {
        "number": "29",
        "text": "And what you sow, you do not sow the body that will be, but a bare seed, perhaps of wheat or of something else.",
-       "marker": "[1 Cor. 15:37] (A)",
-       "tags": [
-        "Doctrine: The Assembly, Not a Church"
-       ]
+       "marker": "[1 Cor. 15:37] (A)"
       },
       {
        "number": "30",
@@ -3204,18 +2929,12 @@
       {
        "number": "36",
        "text": "It is sown a natural body, it is raised a spiritual body. If there is a natural body, there is also a spiritual body.",
-       "marker": "[1 Cor. 15:44] (A)",
-       "tags": [
-        "Doctrine: Extraction, Not a Repaired Earth"
-       ]
+       "marker": "[1 Cor. 15:44] (A)"
       },
       {
        "number": "37",
        "text": "So also it is written: “The first man, Adam, became a living soul.” The last Lord became a life-giving spirit.",
-       "marker": "[1 Cor. 15:45] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[1 Cor. 15:45] (A)"
       },
       {
        "number": "38",
@@ -3225,10 +2944,7 @@
       {
        "number": "39",
        "text": "The first man is from the earth, of dust; the second is the Lord from heaven.",
-       "marker": "[1 Cor. 15:47] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[1 Cor. 15:47] (A)"
       },
       {
        "number": "40",
@@ -3244,10 +2960,7 @@
        "number": "42",
        "text": "Now I say this, brothers and sisters, that flesh and blood will not inherit the kingdom of God, nor does decay inherit incorruption.",
        "heading": "The Mystery of Transformation and Victory Over Death Through Christ’s Grace",
-       "marker": "[1 Cor. 15:50] (A)",
-       "tags": [
-        "Doctrine: Incorruption and the Resurrection"
-       ]
+       "marker": "[1 Cor. 15:50] (A)"
       },
       {
        "number": "43",
@@ -3262,10 +2975,7 @@
       {
        "number": "45",
        "text": "For this perishable must put on incorruption, and this mortal must put on immortality.",
-       "marker": "[1 Cor. 15:53] (A)",
-       "tags": [
-        "Doctrine: Incorruption and the Resurrection"
-       ]
+       "marker": "[1 Cor. 15:53] (A)"
       },
       {
        "number": "46",
@@ -3616,10 +3326,7 @@
       {
        "number": "8",
        "text": "For we are an aroma of Christ among those being rescued and among those who perish.",
-       "marker": "[2 Cor. 2:15] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Cor. 2:15] (A)"
       },
       {
        "number": "9",
@@ -3660,27 +3367,18 @@
        "number": "1",
        "text": "You are our letter, written in our hearts, known and read by all people, shown to be a letter of Christ, served by us, written not with ink but with the Spirit of the living God, not on tablets of stone but on fleshy tablets of the heart.",
        "heading": "The Spirit’s Ministry of Grace, Not the Letter’s Death",
-       "marker": "[2 Cor. 3:3] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[2 Cor. 3:3] (A)"
       },
       {
        "number": "2",
        "text": "He made us sufficient as ministers of a new covenant, not of the letter but of the Spirit, for the letter kills but the Spirit makes alive.",
-       "marker": "[2 Cor. 3:6] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[2 Cor. 3:6] (A)"
       },
       {
        "number": "3",
        "text": "But if the ministry of death, in letters engraved on stones, came with glory, so that the sons of Israel could not look intently at the face of Moses because of the glory of his face that was fading,",
        "heading": "The Surpassing Glory of the Spirit’s Ministry Over the Creator’s Law",
-       "marker": "[2 Cor. 3:7] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[2 Cor. 3:7] (A)"
       },
       {
        "number": "4",
@@ -3711,10 +3409,7 @@
       {
        "number": "9",
        "text": "But the thoughts of the world were dulled, for until this very day the same veil remains at the reading of the old covenant and it is not unveiled, for it is taken away in Christ.",
-       "marker": "[2 Cor. 3:14] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[2 Cor. 3:14] (A)"
       },
       {
        "number": "10",
@@ -3769,10 +3464,7 @@
        "number": "1",
        "text": "In their case, the god of this aeon has blinded the minds of the untrusting, so that the light of the Evangelion of the glory of Christ, who is the image of God, might not shine to them.",
        "heading": "The Creator’s Blinding Influence and Christ’s Illuminating Grace",
-       "marker": "[2 Cor. 4:4] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[2 Cor. 4:4] (A)"
       },
       {
        "number": "2",
@@ -3789,10 +3481,7 @@
        "number": "4",
        "text": "We have therefore this treasure in earthen vessels, that the surpassing power may be of God and not of us.",
        "heading": "The Paradox of Weakness and Christ’s Power in Earthen Vessels",
-       "marker": "[2 Cor. 4:7] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Cor. 4:7] (A)"
       },
       {
        "number": "5",
@@ -3909,27 +3598,18 @@
       {
        "number": "8",
        "text": "We are confident, yes, well pleased rather to be absent from the body and to be present with the Lord.",
-       "marker": "[2 Cor. 5:8] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Cor. 5:8] (A)"
       },
       {
        "number": "9",
        "text": "For we must all appear before the judgment seat of Christ, so that each one may receive back what he has done in the body, whether good or evil.",
-       "marker": "[2 Cor. 5:10] (A)",
-       "tags": [
-        "Doctrine: The Bema Seat: Judgment Without Condemnation"
-       ]
+       "marker": "[2 Cor. 5:10] (A)"
       },
       {
        "number": "10",
        "text": "The love of Christ constrains us, for we have concluded that one died for all; therefore all died.",
        "heading": "Christ’s Sacrificial Love and Living for Him",
-       "marker": "[2 Cor. 5:14] (P)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[2 Cor. 5:14] (P)"
       },
       {
        "number": "11",
@@ -4150,10 +3830,7 @@
       {
        "number": "5",
        "text": "And he said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Therefore I will most gladly boast in my weakness, that the power of Christ may rest upon me.",
-       "marker": "[2 Cor. 12:9] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[2 Cor. 12:9] (A)"
       }
      ],
      "summary": "6 authentic verses\n6 Attested by patristic source\n0 Unattested–Probable\n15 Verses added by orthodox editors (set aside)\n6 of 21 verses preserved from the canonical 2 Corinthians 12",
@@ -4241,18 +3918,12 @@
        "number": "1",
        "text": "Paul, a servant of Christ Jesus, called to be an apostle, set apart for the Evangelion of God.",
        "heading": "Apostolic Commission of Grace",
-       "marker": "[Rom. 1:1] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Rom. 1:1] (P)"
       },
       {
        "number": "2",
        "text": "Through Christ we received grace and apostleship for the obedience of faith among all the nations, for the sake of his name.",
-       "marker": "[Rom. 1:5] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Rom. 1:5] (P)"
       },
       {
        "number": "3",
@@ -4274,10 +3945,7 @@
        "number": "6",
        "text": "For wrath is revealed from heaven against the ungodliness and injustice of humans who suppress the truth in injustice.",
        "heading": "The Creator’s Wrath Against Ungodliness",
-       "marker": "[Rom. 1:18] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Rom. 1:18] (A)"
       }
      ],
      "summary": "6 authentic verses\n4 Attested by patristic source\n2 Unattested–Probable\n26 Verses added by orthodox editors (set aside)\n6 of 32 verses preserved from the canonical Romans 1",
@@ -4318,10 +3986,7 @@
        "number": "3",
        "text": "All who have sinned without the Law will also perish without the Law, and all who have sinned under the Law will be judged by the Law;",
        "heading": "The Creator’s Law and Its Inevitable Condemnation",
-       "marker": "[Rom. 2:12] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Rom. 2:12] (A)"
       },
       {
        "number": "4",
@@ -4413,18 +4078,12 @@
       {
        "number": "2",
        "text": "Now we know that whatever the Law says, it speaks to those under the Law, that every mouth may be stopped and the whole world be brought under accusation before God.",
-       "marker": "[Rom. 3:19] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 3:19] (A)"
       },
       {
        "number": "3",
        "text": "Because by works of Law no flesh will be justified in his sight; for through the Law comes the recognition of sin.",
-       "marker": "[Rom. 3:20] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 3:20] (A)"
       },
       {
        "number": "4",
@@ -4440,10 +4099,7 @@
       {
        "number": "6",
        "text": "For all have sinned and fall short of the glory of God,",
-       "marker": "[Rom. 3:23] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 3:23] (P)"
       },
       {
        "number": "7",
@@ -4536,10 +4192,7 @@
        "number": "6",
        "text": "For while we were still helpless, at the right time Christ died for the ungodly.",
        "heading": "Christ’s Death: The Triumph of Grace Over Sin",
-       "marker": "[Rom. 5:6] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 5:6] (A)"
       },
       {
        "number": "6a",
@@ -4554,18 +4207,12 @@
       {
        "number": "7",
        "text": "But the Law came in so that wrongdoing might abound, and where wrongdoing abounded, grace abounded all the more;",
-       "marker": "[Rom. 5:20] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 5:20] (A)"
       },
       {
        "number": "8",
        "text": "so, as sin reigned in death, even so grace might reign in righteousness unto life through Jesus Christ our Lord.",
-       "marker": "[Rom. 5:21] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 5:21] (A)"
       }
      ],
      "summary": "10 authentic verses\n4 Attested by patristic source\n6 Unattested–Probable\n11 Verses added by orthodox editors (set aside)\n10 of 21 verses preserved from the canonical Romans",
@@ -4667,10 +4314,7 @@
        "number": "12",
        "text": "For sin shall no longer be lord over us, for we are not under Law but under grace.",
        "heading": "Grace, Not Law, as the Foundation of Freedom",
-       "marker": "[Rom. 6:14] (P)",
-       "tags": [
-        "Doctrine: Rescued, Not Saved"
-       ]
+       "marker": "[Rom. 6:14] (P)"
       },
       {
        "number": "13",
@@ -4712,10 +4356,7 @@
       {
        "number": "20",
        "text": "For the wages of sin is death, but the free gift of God is life of the aeon in Christ Jesus our Lord.",
-       "marker": "[Rom. 6:23] (P)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 6:23] (P)"
       }
      ],
      "summary": "22 authentic verses\n2 Attested by patristic source\n20 Unattested–Probable\n1 Verses added by orthodox editors (set aside)\n22 of 23 verses preserved from the canonical Romans",
@@ -4765,76 +4406,49 @@
       {
        "number": "2",
        "text": "For while we were in the flesh, the passions of sins, which came through the Law, were at work in our members to bear fruit for death.",
-       "marker": "[Rom. 7:5] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:5] (P)"
       },
       {
        "number": "3",
        "text": "But now we have been released from the Law, having died to that by which we were bound, so that we serve in newness of Spirit and not in oldness of letter.",
-       "marker": "[Rom. 7:6] (P)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 7:6] (P)"
       },
       {
        "number": "4",
        "text": "What shall we say then? Is the Law sin? May it never be! But I would not have known sin except through the Law; for I would not have known desire if the Law had not said, “You shall not covet.”",
        "heading": "The Law’s Role in Revealing Sin, Not Justifying",
-       "marker": "[Rom. 7:7] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:7] (A)"
       },
       {
        "number": "5",
        "text": "But sin, taking opportunity through the commandment, produced in me every desire; for apart from the Law, sin is dead.",
-       "marker": "[Rom. 7:8] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:8] (A)"
       },
       {
        "number": "6",
        "text": "For sin, taking opportunity through the commandment, deceived me and through it killed me.",
-       "marker": "[Rom. 7:11] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 7:11] (A)"
       },
       {
        "number": "7",
        "text": "So then, the Law is holy, and the commandment holy and just and good.",
-       "marker": "[Rom. 7:12] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 7:12] (A)"
       },
       {
        "number": "8",
        "text": "Was then that which is good made death to me? May it never be! But sin, that it might appear as sin, worked death in me through the good, so that through the commandment sin might become exceedingly sinful.",
-       "marker": "[Rom. 7:13] (P)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Rom. 7:13] (P)"
       },
       {
        "number": "9",
        "text": "For we know that the Law is spiritual, but I am flesh, sold under sin.",
        "heading": "The Flesh’s Bondage to Sin Under the Law",
-       "marker": "[Rom. 7:14] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:14] (A)"
       },
       {
        "number": "10",
        "text": "For what I am doing I do not understand; for I do not practice what I will, but what I hate, that I do.",
-       "marker": "[Rom. 7:15] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:15] (P)"
       },
       {
        "number": "11",
@@ -4849,10 +4463,7 @@
       {
        "number": "13",
        "text": "For I know that in me, that is, in my flesh, good does not dwell; for to will is present with me, but to do the good is not.",
-       "marker": "[Rom. 7:18] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:18] (A)"
       },
       {
        "number": "14",
@@ -4873,10 +4484,7 @@
        "number": "17",
        "text": "For I delight in the Law of God according to the inner man.",
        "heading": "The Inner Conflict: Spirit’s Desire vs. Flesh’s Bondage",
-       "marker": "[Rom. 7:22] (P)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Rom. 7:22] (P)"
       },
       {
        "number": "18",
@@ -4891,10 +4499,7 @@
       {
        "number": "19",
        "text": "Thanks be to God through Jesus Christ our Lord. For then with the mind I myself serve the Law of God, but with the flesh the law of sin.",
-       "marker": "[Rom. 7:25] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 7:25] (P)"
       }
      ],
      "summary": "20 authentic verses\n8 Attested by patristic source\n12 Unattested–Probable\n5 Verses added by orthodox editors (set aside)\n20 of 25 verses preserved from the canonical Romans 7",
@@ -4939,26 +4544,17 @@
        "number": "1",
        "text": "Therefore there is now no condemnation for those who are in Christ Jesus.",
        "heading": "Freedom from Condemnation Through Christ’s Grace",
-       "marker": "[Rom. 8:1] (P)",
-       "tags": [
-        "Doctrine: The Bema Seat: Judgment Without Condemnation"
-       ]
+       "marker": "[Rom. 8:1] (P)"
       },
       {
        "number": "2",
        "text": "For the law of the Spirit of life in Christ Jesus has freed us from the law of sin and of death.",
-       "marker": "[Rom. 8:2] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 8:2] (P)"
       },
       {
        "number": "3",
        "text": "For what the Law could not do, weak through the flesh, the Father sent his own Son in the likeness of sinful flesh and for sin, and he condemned sin in the flesh,",
-       "marker": "[Rom. 8:3] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Rom. 8:3] (A)"
       },
       {
        "number": "4",
@@ -4979,18 +4575,12 @@
       {
        "number": "7",
        "text": "Because the mind of flesh is hostile to God; it is not subject to his law and cannot be.",
-       "marker": "[Rom. 8:7] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 8:7] (P)"
       },
       {
        "number": "8",
        "text": "Those who are in the flesh cannot please God.",
-       "marker": "[Rom. 8:8] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Rom. 8:8] (A)"
       },
       {
        "number": "9",
@@ -5027,10 +4617,7 @@
       {
        "number": "15",
        "text": "For you have not received a spirit of slavery again to fear, but we have been received into adoption, crying “Abba, Father.”",
-       "marker": "[Rom. 8:15] (P)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 8:15] (P)"
       },
       {
        "number": "16",
@@ -5051,43 +4638,28 @@
       {
        "number": "19",
        "text": "But if we hope for what we do not see, we wait for it with endurance.",
-       "marker": "[Rom. 8:25] (P)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Rom. 8:25] (P)"
       },
       {
        "number": "20",
        "text": "Likewise the Spirit also helps our weakness, for we do not know how to pray as we should, but the Spirit intercedes for us with groanings too deep for words.",
        "heading": "The Spirit’s Intercession for the Weak",
-       "marker": "[Rom. 8:26] (P)",
-       "tags": [
-        "Doctrine: Possessed: The Spirit and Adoption"
-       ]
+       "marker": "[Rom. 8:26] (P)"
       },
       {
        "number": "21",
        "text": "We know that all things work together for good for those who love God, those called according to his purpose.",
-       "marker": "[Rom. 8:28] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 8:28] (P)"
       },
       {
        "number": "22",
        "text": "What then shall we say to these things? If God is for us, who is against us?",
-       "marker": "[Rom. 8:31] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 8:31] (P)"
       },
       {
        "number": "23",
        "text": "Who will bring charge against God’s chosen? God is the one who justifies.",
-       "marker": "[Rom. 8:33] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 8:33] (P)"
       },
       {
        "number": "24",
@@ -5103,18 +4675,12 @@
       {
        "number": "26",
        "text": "As it is written: “For your sake we are being killed all day long; we are accounted as sheep for slaughter.”",
-       "marker": "[Rom. 8:36] (P)",
-       "tags": [
-        "Doctrine: Possessed: The Spirit and Adoption"
-       ]
+       "marker": "[Rom. 8:36] (P)"
       },
       {
        "number": "27",
        "text": "Yet in all these things we prevail through him who loved us.",
-       "marker": "[Rom. 8:37] (P)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[Rom. 8:37] (P)"
       },
       {
        "number": "28",
@@ -5124,10 +4690,7 @@
       {
        "number": "29",
        "text": "nor height nor depth nor any created thing will be able to separate us from the love of God in Christ Jesus our Lord.",
-       "marker": "[Rom. 8:39] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 8:39] (P)"
       }
      ],
      "summary": "29 authentic verses\n6 Attested by patristic source\n23 Unattested–Probable\n10 Verses added by orthodox editors (set aside)\n29 of 39 verses preserved from the canonical Romans",
@@ -5187,18 +4750,12 @@
       {
        "number": "2",
        "text": "that I have great sorrow and unceasing grief in my heart,",
-       "marker": "[Rom. 9:2] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 9:2] (P)"
       },
       {
        "number": "3",
        "text": "for I could wish to be cut off from Christ for the sake of my brothers, my kinsmen according to the flesh.",
-       "marker": "[Rom. 9:3] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 9:3] (P)"
       }
      ],
      "summary": "3 authentic verses\n0 Attested by patristic source\n3 Unattested–Probable\n30 Verses added by orthodox editors (set aside)\n3 of 33 verses preserved from the canonical Romans 9",
@@ -5218,10 +4775,7 @@
        "number": "1",
        "text": "For I bear witness that they have a zeal for God, but not according to knowledge.",
        "heading": "Zeal for the Creator Without Knowledge of the Father",
-       "marker": "[Rom. 10:2] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 10:2] (A)"
       },
       {
        "number": "2",
@@ -5232,10 +4786,7 @@
        "number": "3",
        "text": "For Christ is the end of the Law for righteousness to everyone who believes.",
        "heading": "Christ: The Abolition of Law for Righteousness by Faith",
-       "marker": "[Rom. 10:4] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 10:4] (A)"
       }
      ],
      "summary": "3 authentic verses\n3 Attested by patristic source\n0 Unattested–Probable\n18 Verses added by orthodox editors (set aside)\n3 of 21 verses preserved from the canonical Romans 10",
@@ -5255,10 +4806,7 @@
        "number": "1",
        "text": "Oh, the depth of the riches and of the wisdom of God, and his ways are unfathomable!",
        "heading": "The Inscrutable Wisdom of the Good Father",
-       "marker": "[Rom. 11:33] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 11:33] (A)"
       },
       {
        "number": "2",
@@ -5268,10 +4816,7 @@
       {
        "number": "3",
        "text": "Or who has first given to him that it should be repaid to him again?",
-       "marker": "[Rom. 11:35] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Rom. 11:35] (A)"
       }
      ],
      "summary": "3 authentic verses\n3 Attested by patristic source\n0 Unattested–Probable\n33 Verses added by orthodox editors (set aside)\n3 of 36 verses preserved from the canonical Romans 11",
@@ -5311,10 +4856,7 @@
       {
        "number": "5",
        "text": "Bless those who persecute you; bless and do not curse.",
-       "marker": "[Rom. 12:14] (A)",
-       "tags": [
-        "Doctrine: Radical Love"
-       ]
+       "marker": "[Rom. 12:14] (A)"
       },
       {
        "number": "6",
@@ -5369,18 +4911,12 @@
        "number": "1",
        "text": "Owe no one anything except to love one another; for he who loves his neighbor has fulfilled the Law.",
        "heading": "Love as the Abolition of the Creator’s Law",
-       "marker": "[Rom. 13:8] (A)",
-       "tags": [
-        "Doctrine: The World and Political Life"
-       ]
+       "marker": "[Rom. 13:8] (A)"
       },
       {
        "number": "2",
        "text": "For this: You shall not commit murder, you shall not commit adultery, you shall not steal, and if there is any other commandment, it is summed up in this saying: You shall love your neighbor as yourself.",
-       "marker": "[Rom. 13:9] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Rom. 13:9] (A)"
       },
       {
        "number": "3",
@@ -5469,10 +5005,7 @@
       {
        "number": "4",
        "text": "knowing, brothers and sisters beloved by God, his choice of you,",
-       "marker": "[1 Thess. 1:4] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[1 Thess. 1:4] (P)"
       },
       {
        "number": "5",
@@ -5499,10 +5032,7 @@
       {
        "number": "9",
        "text": "and to wait for his Son from heaven, whom he raised from the dead, Christ, who rescues us from the coming wrath.",
-       "marker": "[1 Thess. 1:10] (P)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[1 Thess. 1:10] (P)"
       }
      ],
      "summary": "9 authentic verses\n1 Attested by patristic source\n8 Unattested–Probable\n1 Verses added by orthodox editors (set aside)\n9 of 10 verses preserved from the canonical 1 Thessalonians",
@@ -5821,42 +5351,27 @@
        "number": "13",
        "text": "We do not want you to be ignorant, brothers and sisters, about those who have fallen asleep, so that you will not grieve like the rest who have no hope.",
        "heading": "Hope in Christ’s Return: Liberation from Death’s Grasp",
-       "marker": "[1 Thess. 4:13] (P)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[1 Thess. 4:13] (P)"
       },
       {
        "number": "14",
        "text": "For if we believe that Christ died and was raised, so also God will bring with him those who have fallen asleep in Christ.",
-       "marker": "[1 Thess. 4:14] (P)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[1 Thess. 4:14] (P)"
       },
       {
        "number": "15",
        "text": "For we declare to you by the word of the Lord that we who are alive and remain until the presence of the Lord will not precede those who have fallen asleep.",
-       "marker": "[1 Thess. 4:15] (P)",
-       "tags": [
-        "Doctrine: Rescued, Not Saved"
-       ]
+       "marker": "[1 Thess. 4:15] (P)"
       },
       {
        "number": "16",
        "text": "For the Lord will descend from heaven by a command of God with the voice of an archangel and with the last trumpet, and the dead will be awakened first.",
-       "marker": "[1 Thess. 4:16] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[1 Thess. 4:16] (A)"
       },
       {
        "number": "17",
        "text": "Then we who remain for the presence of Christ will be caught up together with them in the clouds to meet the Lord in the air, and so we will always be with the Lord.",
-       "marker": "[1 Thess. 4:17] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[1 Thess. 4:17] (A)"
       },
       {
        "number": "18",
@@ -5948,10 +5463,7 @@
        "number": "9",
        "text": "For God has not appointed us for wrath, but for the obtaining of rescue through our Lord Jesus Christ.",
        "heading": "Rescue Through Christ’s Grace, Not Wrath",
-       "marker": "[1 Thess. 5:9] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[1 Thess. 5:9] (P)"
       },
       {
        "number": "10",
@@ -5993,10 +5505,7 @@
       {
        "number": "17",
        "text": "Pray without ceasing.",
-       "marker": "[1 Thess. 5:17] (P)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[1 Thess. 5:17] (P)"
       },
       {
        "number": "18",
@@ -6126,18 +5635,12 @@
        "number": "3",
        "text": "For it is just for the Lord to repay affliction to those who afflict you,",
        "heading": "Christ’s Just Judgment and Glorious Revelation",
-       "marker": "[2 Thess. 1:6] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Thess. 1:6] (A)"
       },
       {
        "number": "4",
        "text": "and to grant rest with us to you who are afflicted, when the Lord Jesus is revealed from heaven with his mighty messengers,",
-       "marker": "[2 Thess. 1:7] (A)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[2 Thess. 1:7] (A)"
       },
       {
        "number": "4a",
@@ -6147,10 +5650,7 @@
       {
        "number": "5",
        "text": "They will receive a ruinous, aeonic penalty, away from the presence of the Lord and from the glory of his might,",
-       "marker": "[2 Thess. 1:9] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Thess. 1:9] (A)"
       },
       {
        "number": "6",
@@ -6201,18 +5701,12 @@
        "number": "3",
        "text": "Let no one deceive you in any way, for that day will not come unless the defection comes first and the person of fault is revealed, the one bound to perishing.",
        "heading": "The Revelation of the Person of Fault Before Christ’s Coming",
-       "marker": "[2 Thess. 2:3] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[2 Thess. 2:3] (A)"
       },
       {
        "number": "4",
        "text": "He exalts himself above everything called a god and every object of reverence, so that he sits in the temple of God, displaying himself as God.",
-       "marker": "[2 Thess. 2:4] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[2 Thess. 2:4] (A)"
       },
       {
        "number": "5",
@@ -6223,26 +5717,17 @@
       {
        "number": "6",
        "text": "His coming is according to the operation of the Adversary, with all power and signs and deceptive wonders,",
-       "marker": "[2 Thess. 2:9] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[2 Thess. 2:9] (A)"
       },
       {
        "number": "7",
        "text": "and with every deception of wickedness for those who perish, because they did not receive the love of the truth so as to be rescued.",
-       "marker": "[2 Thess. 2:10] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[2 Thess. 2:10] (A)"
       },
       {
        "number": "8",
        "text": "And because of this there will be for them an impulse of error,",
-       "marker": "[2 Thess. 2:11] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[2 Thess. 2:11] (A)"
       },
       {
        "number": "9",
@@ -6376,10 +5861,7 @@
        "number": "3",
        "text": "He destined us beforehand for adoption as children through Jesus Christ to himself, according to his will of grace.",
        "heading": "The Good Father’s Gracious Adoption and Cosmic Plan",
-       "marker": "[Eph. 1:5] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Eph. 1:5] (P)"
       },
       {
        "number": "4",
@@ -6394,10 +5876,7 @@
       {
        "number": "6",
        "text": "We who first hoped in Christ have been destined and appointed to live for the praise of glory.",
-       "marker": "[Eph. 1:12] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Eph. 1:12] (A)"
       },
       {
        "number": "7",
@@ -6429,10 +5908,7 @@
       {
        "number": "12",
        "text": "far above every rule and authority and power and dominion and every name that is named, not only in this aeon but also in the one to come,",
-       "marker": "[Eph. 1:21] (P)",
-       "tags": [
-        "Doctrine: The Two Aeons"
-       ]
+       "marker": "[Eph. 1:21] (P)"
       },
       {
        "number": "13",
@@ -6487,43 +5963,28 @@
        "number": "1",
        "text": "And you were dead in your trespasses and sins,",
        "heading": "The Former State of Bondage to the Creator’s Realm",
-       "marker": "[Eph. 2:1] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Eph. 2:1] (A)"
       },
       {
        "number": "2",
        "text": "in which you once walked according to the aeon of this world, under the ruler of the power of the air, the spirit now working in the children of distrust.",
-       "marker": "[Eph. 2:2] (A)",
-       "tags": [
-        "Doctrine: Rulers, Powers and the Elements"
-       ]
+       "marker": "[Eph. 2:2] (A)"
       },
       {
        "number": "3",
        "text": "Among them all of us too once lived, in misdeeds and in the desires of the flesh, doing the will of flesh and of mind, and were by nature children of wrath like the rest.",
-       "marker": "[Eph. 2:3] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Eph. 2:3] (A)"
       },
       {
        "number": "4",
        "text": "But God, being rich in mercy, because of his great love with which he loved us,",
        "heading": "The Good Father’s Grace: New Life in Christ",
-       "marker": "[Eph. 2:4] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Eph. 2:4] (P)"
       },
       {
        "number": "5",
        "text": "even when we were dead in trespasses, made us alive together with Christ (by grace you have been rescued),",
-       "marker": "[Eph. 2:5] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Eph. 2:5] (P)"
       },
       {
        "number": "6",
@@ -6539,26 +6000,17 @@
        "number": "8",
        "text": "For by grace you have been rescued through faith, and this is not from yourselves, it is the gift of God,",
        "heading": "Rescued by Grace Through Faith, Not Works of Law",
-       "marker": "[Eph. 2:8] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Eph. 2:8] (P)"
       },
       {
        "number": "9",
        "text": "not from works, so that no one may boast.",
-       "marker": "[Eph. 2:9] (P)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Eph. 2:9] (P)"
       },
       {
        "number": "10",
        "text": "For we are his workmanship, created in Christ for good works which God prepared for us to walk in.",
-       "marker": "[Eph. 2:10] (A)",
-       "tags": [
-        "Doctrine: Election: Chosen by the Father"
-       ]
+       "marker": "[Eph. 2:10] (A)"
       },
       {
        "number": "11",
@@ -6569,10 +6021,7 @@
       {
        "number": "12",
        "text": "were in that time apart from Christ, alienated from the commonwealth of Israel, strangers to the covenants of the promise, having no hope and without God in the world.",
-       "marker": "[Eph. 2:12] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Eph. 2:12] (A)"
       },
       {
        "number": "13",
@@ -6588,10 +6037,7 @@
       {
        "number": "15",
        "text": "abolishing the Law of commandments in decrees, so that he might create the two in himself into one new humanity, making peace,",
-       "marker": "[Eph. 2:15] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Eph. 2:15] (A)"
       },
       {
        "number": "16",
@@ -6809,18 +6255,12 @@
       {
        "number": "5",
        "text": "one Lord, one faith, one immersion,",
-       "marker": "[Eph. 4:5] (A)",
-       "tags": [
-        "Doctrine: Immersion and the Supper"
-       ]
+       "marker": "[Eph. 4:5] (A)"
       },
       {
        "number": "6",
        "text": "one God and Father of all, who is over all and through all and in all.",
-       "marker": "[Eph. 4:6] (A)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Eph. 4:6] (A)"
       },
       {
        "number": "7",
@@ -6978,10 +6418,7 @@
       {
        "number": "2",
        "text": "Walk in love, just as Christ loved you and gave himself for you, an offering and a sacrifice to God, a fragrant aroma.",
-       "marker": "[Eph. 5:2] (A)",
-       "tags": [
-        "Doctrine: Staked, Not Crucified: The Purchase"
-       ]
+       "marker": "[Eph. 5:2] (A)"
       },
       {
        "number": "3",
@@ -7110,18 +6547,12 @@
       {
        "number": "5",
        "text": "For our struggle is not against flesh and blood, but against the powers and the world rulers of this darkness, against the spiritual forces of wickedness in the heavenly places.",
-       "marker": "[Eph. 6:12] (A)",
-       "tags": [
-        "Doctrine: Rulers, Powers and the Elements"
-       ]
+       "marker": "[Eph. 6:12] (A)"
       },
       {
        "number": "6",
        "text": "Therefore, put on the armor of God, so that you may be able to resist in the evil day and, after you have done all, to remain standing.",
-       "marker": "[Eph. 6:13] (P)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Eph. 6:13] (P)"
       },
       {
        "number": "6a",
@@ -7267,10 +6698,7 @@
        "number": "13",
        "text": "He rescued us from the realm of darkness and transferred us into the kingdom of his beloved Son,",
        "heading": "Redemption and Forgiveness Through Christ’s Kingdom",
-       "marker": "[Col. 1:13] (P)",
-       "tags": [
-        "Doctrine: Rescued, Not Saved"
-       ]
+       "marker": "[Col. 1:13] (P)"
       },
       {
        "number": "14",
@@ -7296,18 +6724,12 @@
       {
        "number": "18",
        "text": "For in himself all the fullness was pleased to dwell,",
-       "marker": "[Col. 1:19] (A)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[Col. 1:19] (A)"
       },
       {
        "number": "19",
        "text": "and through him to reconcile all things to himself, making peace through the blood of his stake, through him, whether things on earth or things in heaven.",
-       "marker": "[Col. 1:20] (A)",
-       "tags": [
-        "Doctrine: The Reconciliation of All Things"
-       ]
+       "marker": "[Col. 1:20] (A)"
       },
       {
        "number": "20",
@@ -7334,10 +6756,7 @@
       {
        "number": "24",
        "text": "the mystery that was hidden from aeons and generations but has now been revealed to his holy ones,",
-       "marker": "[Col. 1:26] (P)",
-       "tags": [
-        "Doctrine: The Unknown God, the Good Father"
-       ]
+       "marker": "[Col. 1:26] (P)"
       },
       {
        "number": "25",
@@ -7412,10 +6831,7 @@
        "number": "1",
        "text": "I want you to know how great a struggle I have on your behalf and for those in Laodicea and for all who have not seen my face in the flesh,",
        "heading": "Paul’s Struggle for True Understanding in Christ",
-       "marker": "[Col. 2:1] (P)",
-       "tags": [
-        "Doctrine: Our Scripture: Evangelion, Apostolikon, Canon"
-       ]
+       "marker": "[Col. 2:1] (P)"
       },
       {
        "number": "2",
@@ -7441,26 +6857,17 @@
       {
        "number": "6",
        "text": "When you were dead in your trespasses and the uncircumcision of your flesh, he made you alive together with him, having forgiven us all our trespasses,",
-       "marker": "[Col. 2:13] (A)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Col. 2:13] (A)"
       },
       {
        "number": "7",
        "text": "having canceled the certificate of debt with its decrees against us, which was hostile to us; he took it out of the way, nailing it to the stake.",
-       "marker": "[Col. 2:14] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Col. 2:14] (P)"
       },
       {
        "number": "8",
        "text": "He disarmed the rulers and the authorities and exposed them openly, triumphing over them through him.",
-       "marker": "[Col. 2:15] (P)",
-       "tags": [
-        "Doctrine: The Creator of Law, the God of This Aeon"
-       ]
+       "marker": "[Col. 2:15] (P)"
       },
       {
        "number": "9",
@@ -7471,10 +6878,7 @@
       {
        "number": "10",
        "text": "which is a shadow of what is to come, but the reality belongs to Christ.",
-       "marker": "[Col. 2:17] (A)",
-       "tags": [
-        "Doctrine: The Law and the Evangelion"
-       ]
+       "marker": "[Col. 2:17] (A)"
       },
       {
        "number": "11",
@@ -7560,10 +6964,7 @@
       {
        "number": "2",
        "text": "Set your mind on the things above, not on the things on earth.",
-       "marker": "[Col. 3:2] (P)",
-       "tags": [
-        "Doctrine: Extraction, Not a Repaired Earth"
-       ]
+       "marker": "[Col. 3:2] (P)"
       },
       {
        "number": "3",
@@ -7573,19 +6974,13 @@
       {
        "number": "4",
        "text": "When Christ, your life, appears, then you also will appear with him in glory.",
-       "marker": "[Col. 3:4] (P)",
-       "tags": [
-        "Doctrine: The Appearing: Parousia"
-       ]
+       "marker": "[Col. 3:4] (P)"
       },
       {
        "number": "5",
        "text": "Put to death, therefore, what is earthly in you: sexual immorality, impurity, passion, evil desire, and greed, which is idolatry.",
        "heading": "Casting Off the Old Self: Liberation from Fleshly Works",
-       "marker": "[Col. 3:5] (P)",
-       "tags": [
-        "Doctrine: Captive, Not Guilty"
-       ]
+       "marker": "[Col. 3:5] (P)"
       },
       {
        "number": "6",
@@ -7773,10 +7168,7 @@
        "number": "8",
        "text": "I am hard pressed between the two, having the desire to depart from this flesh and to be with the Lord, for that is far better.",
        "heading": "Desire for Liberation from the Flesh",
-       "marker": "[Phil. 1:23] (A)",
-       "tags": [
-        "Doctrine: Perishing"
-       ]
+       "marker": "[Phil. 1:23] (A)"
       }
      ],
      "summary": "8 authentic verses\n7 Attested by patristic source\n1 Unattested–Probable\n22 Verses added by orthodox editors (set aside)\n8 of 30 verses preserved from the canonical Philippians 1",
@@ -7816,53 +7208,35 @@
       {
        "number": "3",
        "text": "but emptied himself, taking the form of a slave, in the likeness of a human being.",
-       "marker": "[Phil. 2:7] (A)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Phil. 2:7] (A)"
       },
       {
        "number": "4",
        "text": "And being found in appearance a man, he humbled himself, becoming obedient unto death: death on the stake.",
-       "marker": "[Phil. 2:8] (A)",
-       "tags": [
-        "Doctrine: The Body That Suffered and Ate"
-       ]
+       "marker": "[Phil. 2:8] (A)"
       },
       {
        "number": "5",
        "text": "Therefore God highly exalted him and granted him the name above every name.",
        "heading": "The Good Father’s Exaltation of Christ",
-       "marker": "[Phil. 2:9] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Phil. 2:9] (P)"
       },
       {
        "number": "6",
        "text": "Therefore, my beloved, as you have always obeyed, not only in my presence but much more now in my absence, work out your deliverance with reverence and awe,",
        "heading": "Working Out Deliverance by Grace, Not Law",
-       "marker": "[Phil. 2:12] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Phil. 2:12] (P)"
       },
       {
        "number": "7",
        "text": "for it is God who is at work in you to will and to act for his good pleasure.",
-       "marker": "[Phil. 2:13] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Phil. 2:13] (P)"
       },
       {
        "number": "8",
        "text": "Even if I am being poured out like a drink offering upon the sacrifice and service of your faith, I rejoice and share my joy with you all.",
        "heading": "Joy in Suffering for the Evangelion of Grace",
-       "marker": "[Phil. 2:17] (P)",
-       "tags": [
-        "Doctrine: Sent, Not Born"
-       ]
+       "marker": "[Phil. 2:17] (P)"
       },
       {
        "number": "9",
@@ -7934,18 +7308,12 @@
        "number": "6",
        "text": "Our citizenship is in the heavens above, from where we eagerly await a rescuer, the Lord Jesus Christ.",
        "heading": "Heavenly Citizenship and Liberation from the Flesh",
-       "marker": "[Phil. 3:20] (A)",
-       "tags": [
-        "Doctrine: Extraction, Not a Repaired Earth"
-       ]
+       "marker": "[Phil. 3:20] (A)"
       },
       {
        "number": "7",
        "text": "He will transform our abased body to be conformed with his glorious body, by the power with which he is able to subject all things to himself.",
-       "marker": "[Phil. 3:21] (A)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Phil. 3:21] (A)"
       }
      ],
      "summary": "7 authentic verses\n7 Attested by patristic source\n0 Unattested–Probable\n14 Verses added by orthodox editors (set aside)\n7 of 21 verses preserved from the canonical Philippians 3",
@@ -7980,10 +7348,7 @@
        "number": "1",
        "text": "Do not be anxious about anything, but in everything, with prayer and petition, with thanksgiving, let your requests be made known to God.",
        "heading": "Freedom from Anxiety Through Grace",
-       "marker": "[Phil. 4:6] (P)",
-       "tags": [
-        "Doctrine: Prayer as Resistance"
-       ]
+       "marker": "[Phil. 4:6] (P)"
       },
       {
        "number": "2",

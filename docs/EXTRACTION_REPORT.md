@@ -35,7 +35,7 @@ By W. C. Muenchow IV; © 2026 True Testament Publishing; CC BY-NC-ND 4.0.
   then an end-of-book essay ("Appendix").
 - Each verse is printed as: **`TT c:v`** label, English text, the Orthodox reference
   and attestation mark in small italics (`[Lk. 3:1] (A)`), the Greek verse indented
-  beneath, and sometimes a "Doctrine:" mark.
+  beneath, and sometimes a "Doctrine:" mark naming a chapter of the "Doctrines" section.
 - Back matter: "Doctrines of the True Testament" (a topical index that re-quotes
   verses as `Evangelion 1:1 TT`) and "Patristic Witnesses" (a table of references).
 
@@ -131,7 +131,7 @@ For the BSB:
 - **True Testament**, as two collections: **Evangelion** (1 book, 16 chapters, 558
   verses) and **Letters** (the ten letters of Paul, 72 chapters, 963 verses). For each
   verse: text; section headings; the Orthodox reference + attestation mark (as the verse's
-  *marker*); doctrine marks (as *tags*); book and chapter introductions; chapter summaries
+  *marker*); book and chapter introductions; chapter summaries
   (printed wording, line by line); the 538 footnote commentaries, attached to the verses
   they discuss.
 - **Psalter**: verse text with poetic lines; psalm title; themes and description (as the
@@ -145,7 +145,9 @@ For the BSB:
 
 Front matter, the end-of-book essays, the "Doctrines" index and the "Patristic
 Witnesses" table are editorial reference material rather than scripture text; they
-remain in the original PDF. Running headers and page numbers were dropped. The Greek
+remain in the original PDF. The 309 "Doctrine:" marks printed under verses point into that
+"Doctrines" section, so they are recognised (they can never run into the verse text) but
+not exported either (since revision 2 of the files, app version 1.3.1). Running headers and page numbers were dropped. The Greek
 printed under every verse is recognised by its typography — so it can never be mistaken
 for English text — but is not included. From the BSB PDF, everything outside the New
 Testament (front matter, the Old Testament, the Weights and Measures tables) was left out,

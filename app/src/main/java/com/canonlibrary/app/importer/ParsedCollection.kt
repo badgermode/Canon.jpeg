@@ -33,6 +33,11 @@ data class ParsedMeta(
     val edition: String? = null,
     val description: String? = null,
     val source: String? = null,
+    /**
+     * Revision of a built-in text's content (1 when not stated). When a new app version ships
+     * a higher revision, the installed copy is brought up to date (see BundledLibrary).
+     */
+    val revision: Int? = null,
 )
 
 data class ParsedBook(

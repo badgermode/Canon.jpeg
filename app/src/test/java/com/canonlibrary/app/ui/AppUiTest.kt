@@ -102,6 +102,25 @@ class AppUiTest {
         }
     }
 
+    /**
+     * Opens a link near the bottom of the home screen. The screen can still be filling in (the
+     * collections, the continue-reading preview), which moves the link after it was scrolled to, so the
+     * tap is repeated until [expect] appears.
+     */
+    private fun openFromHome(link: String, expect: String) {
+        repeat(3) { attempt ->
+            val stillHome = compose.onAllNodes(hasText(link)).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasText(expect, substring = true, ignoreCase = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+            if (stillHome) compose.onNodeWithText(link).performScrollTo().performClick()
+            try {
+                waitForText(expect, substring = true, timeout = 5_000)
+                return
+            } catch (e: AssertionError) {
+                if (attempt == 2) throw e
+            }
+        }
+    }
+
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screenshots/$name.png")
 
     @Test fun readingJourney() {
@@ -190,8 +209,7 @@ class AppUiTest {
         compose.onNodeWithContentDescription("Back").performClick()
 
         waitForText("Library")
-        compose.onNodeWithText("Library").performScrollTo().performClick()
-        waitForText("Installed texts", substring = true)
+        openFromHome("Library", "Installed texts")
         waitForText("The Marcionite Psalter")
         shot("08-library")
         compose.onNodeWithContentDescription("Back").performClick()
@@ -284,8 +302,7 @@ class AppUiTest {
     @Test fun libraryWithItsOrder() {
         compose.setContent { Host() }
         waitForText("Library")
-        compose.onNodeWithText("Library").performScrollTo().performClick()
-        waitForText("Long-press a text", substring = true)
+        openFromHome("Library", "Long-press a text")
         waitForText("27 books · 260 chapters", substring = true)
         shot("21-library-order")
     }
@@ -310,8 +327,7 @@ class AppUiTest {
     @Test fun theLibraryListsTheCollections() {
         compose.setContent { Host() }
         waitForText("Library")
-        compose.onNodeWithText("Library").performScrollTo().performClick()
-        waitForText("Installed texts", substring = true)
+        openFromHome("Library", "Installed texts")
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("New collection"))
         waitForText("Evangelion · Letters")
         shot("23-library-collections")

@@ -78,9 +78,9 @@ class StudyUiTest {
         }
     }
 
-    private fun waitForText(text: String, substring: Boolean = false) {
+    private fun waitForText(text: String, substring: Boolean = false, timeout: Long = 15_000) {
         try {
-            await(what = "\"$text\"") {
+            await(timeout, "\"$text\"") {
                 compose.onAllNodes(hasText(text, substring = substring, ignoreCase = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
         } catch (e: Throwable) {
@@ -91,6 +91,25 @@ class StudyUiTest {
 
     private fun waitForDescription(text: String) = await(what = "description \"$text\"") {
         compose.onAllNodes(hasContentDescription(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /**
+     * Opens a link near the bottom of the home screen. The screen can still be filling in (the
+     * collections, the continue-reading preview), which moves the link after it was scrolled to, so the
+     * tap is repeated until [expect] appears.
+     */
+    private fun openFromHome(link: String, expect: String) {
+        repeat(3) { attempt ->
+            val stillHome = compose.onAllNodes(hasText(link)).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodes(hasText(expect, substring = true, ignoreCase = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+            if (stillHome) compose.onNodeWithText(link).performScrollTo().performClick()
+            try {
+                waitForText(expect, substring = true, timeout = 5_000)
+                return
+            } catch (e: AssertionError) {
+                if (attempt == 2) throw e
+            }
+        }
     }
 
     private fun shot(name: String) = compose.onRoot().captureRoboImage("build/screenshots/$name.png")
@@ -106,8 +125,7 @@ class StudyUiTest {
         val mainPosition = runBlocking { c.settings.position.first() }
 
         // the home screen's Study link opens the Study home with both texts
-        compose.onNodeWithText("Study").performScrollTo().performClick()
-        waitForText("Greek New Testament")
+        openFromHome("Study", "Greek New Testament")
         waitForText("Begin at Genesis 1")
         shot("30-study-home")
 
@@ -186,7 +204,7 @@ class StudyUiTest {
         // the Study home lists the sources; the screen credits every layer of the data
         compose.onNodeWithContentDescription("Back").performClick()
         waitForText("Continue reading")
-        compose.onNodeWithText("Study").performScrollTo().performClick()
+        openFromHome("Study", "Sources and licences")
         compose.onNodeWithText("Sources and licences").performScrollTo().performClick()
         waitForText("Open Scriptures Hebrew Bible", substring = true)
         waitForText("MorphGNT", substring = true)

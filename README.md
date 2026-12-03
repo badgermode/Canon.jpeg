@@ -31,6 +31,12 @@ verse number is ever invented.
 <img src="docs/screenshots/22-home-collections.png" width="200" alt="Collections on the home screen">
 <img src="docs/screenshots/23-library-collections.png" width="200" alt="Collections in the Library">
 </p>
+<p>
+<img src="docs/screenshots/30-study-home.png" width="200" alt="The Study home">
+<img src="docs/screenshots/31-study-genesis-1.png" width="200" alt="Genesis 1 in Hebrew, word by word">
+<img src="docs/screenshots/32-study-word-sheet.png" width="200" alt="A word's meaning, grammar and verses">
+<img src="docs/screenshots/35-study-john-1.png" width="200" alt="John 1 in Greek">
+</p>
 
 ---
 
@@ -111,10 +117,10 @@ begins with a verse labelled `0a`, there are 46 lettered verses such as `2:25a`,
 
 ## Install the APK on your phone
 
-A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.2.apk`](apk/Gospel-1.3.2.apk)**
+A ready-built, signed APK is in this repository: **[`apk/Gospel-1.4.0.apk`](apk/Gospel-1.4.0.apk)**
 (or build your own — see below). Android 8.0 or newer is required.
 
-1. **Get the APK onto the phone** — either open `apk/Gospel-1.3.2.apk` on GitHub in the
+1. **Get the APK onto the phone** — either open `apk/Gospel-1.4.0.apk` on GitHub in the
    phone's browser and tap the download button, or download it on a computer and copy
    it across with a USB cable (into *Download*), Nearby Share / Quick Share, or any
    file-transfer method you prefer.
@@ -128,6 +134,11 @@ A ready-built, signed APK is in this repository: **[`apk/Gospel-1.3.2.apk`](apk/
 
 To add the widget: long-press an empty part of the home screen → **Widgets** →
 **Gospel** → drag **Daily verse** onto the home screen. Resize it as you like.
+
+**Updating from version 1.3.2**: install the new APK over the old one. The database gains two
+tables for the Study texts, which are prepared in the background on first start (the Study page
+shows the progress); the APK is about 6.5 MB larger because of them. Your texts, collections,
+bookmarks, notes, highlights and reading position are not changed.
 
 **Updating from version 1.3.1**: install the new APK over the old one. The database gains two
 tables for your collections, and the *Marcionite texts* collection (Evangelion and Letters) is
@@ -385,7 +396,7 @@ installed copy is corrected in place with everything personal kept; 1.3.2 adds t
 collections (making, editing and deleting them, the dialog, the home screen's Collections box
 opening a text, backups, and the database upgrade).
 
-The Study tab adds:
+Version 1.4.0 adds the Study tab and its tests:
 
 | Test | Data | What is checked |
 |---|---|---|

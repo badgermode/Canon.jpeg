@@ -81,7 +81,7 @@ annotation snapshots), 3 = 1.3.2 (collections tables), 4 = Study (`study_words`,
 notes live here); schemas are exported to `app/schemas/` and exposed to tests through the **debug** assets
 source set (MigrationTestHelper reads them as assets). `canon.db` and the application id must never change.
 
-**Study** (`study/`, `ui/study/`, branch `claude/study-tab`, unreleased): the interlinear Hebrew Bible and
+**Study** (`study/`, `ui/study/`, branch `claude/study-tab`, released in 1.4.0): the interlinear Hebrew Bible and
 Greek NT are ordinary collections with `sourceType = "study"` and uids `study-hebrew-bible` / `study-greek-nt`
 (BSB as block text), so search, annotations and backups work unchanged. `LibraryRepository.collections` and
 "all texts" search exclude them (`allCollections` includes them, used for orphan detection). `StudyLibrary`
@@ -125,13 +125,13 @@ collections; restore merges by uid, idempotent); `widget/` (daily verse, Glance 
 ## State of the work and open decisions
 
 - All work since the initial commit is on branch `ccr-bccde619-vl0tvj`; `main` still has only the initial
-  commit (merging was offered, never requested). Latest release: 1.3.2.
-- Study tab built on `claude/study-tab` (tests J `study/StudyDataTest`, K `ui/StudyUiTest`); not released, no
-  version bump yet. Possible follow-ups: per-word Greek transliteration of the inflected form.
+  commit (merging was offered, never requested). Latest release: 1.4.0 (Study tab), on branch `claude/study-tab-bemezp`.
+- Study tab built on `claude/study-tab` (tests J `study/StudyDataTest`, K `ui/StudyUiTest`); released as 1.4.0. Possible follow-ups: per-word Greek transliteration of the inflected form.
 - Test D (Epistle to Diognetus) was never run: no copy of the text could be fetched here; the user may supply one.
 - Waiting on the user: whether to strip the "(Systematic Theology, …)" citations from 372 of the 538
   True Testament footnotes (they point into a part of the book the app leaves out).
 - Collections group whole texts; grouping individual books inside texts was offered as an extension.
 - Version history: 1.0 Canon (True Testament + Greek) → 1.1 renamed Gospel, Evangelion/Letters split, Greek dropped
   → 1.2 BSB New Testament built in → 1.3.0 import overhaul, structure-aware reader, library ordering
-  → 1.3.1 doctrine lines removed → 1.3.2 collections, default "Marcionite texts".
+  → 1.3.1 doctrine lines removed → 1.3.2 collections, default "Marcionite texts"
+  → 1.4.0 Study tab (interlinear Hebrew Bible and Greek NT).
